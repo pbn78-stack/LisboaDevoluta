@@ -6,6 +6,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 export const DataOverviewSection = (): JSX.Element => {
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSecondTooltip, setShowSecondTooltip] = useState(false);
+  const [showThirdTooltip, setShowThirdTooltip] = useState(false);
   
   // Data for the cards to enable mapping
   const overviewData = [
@@ -126,31 +127,49 @@ export const DataOverviewSection = (): JSX.Element => {
                 </TooltipContent>
               </Tooltip>
             ) : (
-              <Card
-                key={item.id}
-                className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white"
-              >
-                <CardContent className="flex flex-col items-center h-full p-0 pt-3">
-                  <img className="w-8 h-8" alt={item.alt} src={item.icon} />
-
-                  <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
-                    <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                      {item.value}
-                    </div>
-
-                    <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                      {item.description}
-                    </div>
-                  </div>
-
-                  <Button
-                    variant="link"
-                    className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
+              <Tooltip key={item.id} open={showThirdTooltip} onOpenChange={setShowThirdTooltip}>
+                <TooltipTrigger asChild>
+                  <Card
+                    className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
+                    onClick={() => setShowThirdTooltip(!showThirdTooltip)}
                   >
-                    Methodology
-                  </Button>
-                </CardContent>
-              </Card>
+                    <CardContent className="flex flex-col items-center h-full p-0 pt-3">
+                      <img className="w-8 h-8" alt={item.alt} src={item.icon} />
+
+                      <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
+                        <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                          {item.value}
+                        </div>
+
+                        <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                          {item.description}
+                        </div>
+                      </div>
+
+                      <Button
+                        variant="link"
+                        className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
+                      >
+                        Methodology
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </TooltipTrigger>
+                <TooltipContent 
+                  side="bottom" 
+                  className="max-w-[350px] p-6 bg-white border border-gray-200 rounded-2xl shadow-lg"
+                >
+                  <div className="text-gray-800">
+                    <h3 className="font-bold text-lg mb-3 text-black">Why Restoration Saves CO₂</h3>
+                    <p className="text-sm leading-relaxed mb-4">
+                      Restoring buildings, instead constructing new ones, can save thousands of tons of CO₂ by reusing materials and infrastructure. This avoids emissions from new construction and reduces the need for additional roads and utilities. Estimates are based on each ruin's condition.
+                    </p>
+                    <button className="text-sm font-medium underline text-gray-700 hover:text-gray-900">
+                      Okay, got it!
+                    </button>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
             )
           ))}
         </div>
