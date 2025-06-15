@@ -65,14 +65,18 @@ export const DataOverviewSection = (): JSX.Element => {
                     </CardContent>
                   </Card>
                 </TooltipTrigger>
-                <TooltipContent className="max-w-[300px] p-4 bg-white border border-gray-200 rounded-lg shadow-lg">
-                  <div className="text-sm text-gray-800">
-                    <p className="font-semibold mb-2">Methodology</p>
-                    <p>
-                      This number represents buildings identified through field research and community reporting. 
-                      Data is collected using standardized criteria including visible deterioration, 
-                      vacancy status, and structural condition assessments.
+                <TooltipContent 
+                  side="bottom" 
+                  className="max-w-[350px] p-6 bg-white border border-gray-200 rounded-2xl shadow-lg"
+                >
+                  <div className="text-gray-800">
+                    <h3 className="font-bold text-lg mb-3 text-black">Users marked 1217 buildings</h3>
+                    <p className="text-sm leading-relaxed mb-4">
+                      Each marked building requires verification by our project team to ensure accurate data.
                     </p>
+                    <button className="text-sm font-medium underline text-gray-700 hover:text-gray-900">
+                      Okay, got it!
+                    </button>
                   </div>
                 </TooltipContent>
               </Tooltip>
