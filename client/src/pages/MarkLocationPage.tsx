@@ -130,7 +130,7 @@ export const MarkLocationPage: React.FC = () => {
         <Button
           onClick={handleMarkLocation}
           disabled={!selectedLocation}
-          className="bg-black hover:bg-gray-800 text-white px-8 py-3 rounded-full font-['Work_Sans',Helvetica] font-semibold shadow-lg"
+          className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
         >
           MARK THE LOCATION
         </Button>
