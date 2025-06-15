@@ -9,8 +9,10 @@ import { MapSection } from "./sections/MapSection";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 import { GoogleMap } from "@/components/GoogleMap";
 import { BuildingModal } from "@/components/BuildingModal";
+import { useNavigate } from "react-router-dom";
 
 export const AutoLayout = (): JSX.Element => {
+  const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
 
@@ -182,6 +184,7 @@ export const AutoLayout = (): JSX.Element => {
             <Button
               variant="ghost"
               className="h-auto p-0 bg-transparent hover:bg-transparent"
+              onClick={() => navigate('/mark-location')}
             >
               <span className="[font-family:'Work_Sans',Helvetica] font-bold text-colors-black text-lg text-center tracking-[0] leading-normal whitespace-nowrap">
                 CONTRIBUTE RUIN
