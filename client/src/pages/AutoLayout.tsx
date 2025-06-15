@@ -7,15 +7,16 @@ import { DataOverviewSection } from "./sections/DataOverviewSection";
 import { ImportanceSection } from "./sections/ImportanceSection";
 import { MapSection } from "./sections/MapSection";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
+import { GoogleMap } from "@/components/GoogleMap";
 
 export const AutoLayout = (): JSX.Element => {
 
 
-  // Map pins data
+  // Map pins data with Lisbon coordinates
   const mapPins = [
-    { id: 1, top: "217px", left: "161px" },
-    { id: 2, top: "155px", left: "66px" },
-    { id: 3, top: "60px", left: "337px" },
+    { lat: 38.7150, lng: -9.1500, title: "Dilapidated Building 1" },
+    { lat: 38.7250, lng: -9.1300, title: "Dilapidated Building 2" },
+    { lat: 38.7300, lng: -9.1400, title: "Dilapidated Building 3" },
   ];
 
   return (
@@ -49,16 +50,13 @@ export const AutoLayout = (): JSX.Element => {
 
           <DataOverviewSection />
 
-          {/* Map section with pins */}
-          <div className="relative w-full h-[440px] bg-[url(/figmaAssets/google-maps.png)] bg-[100%_100%]">
-            {mapPins.map((pin) => (
-              <img
-                key={pin.id}
-                className={`absolute w-[53px] h-[53px] top-[${pin.top}] left-[${pin.left}] object-cover`}
-                alt="Map pin"
-                src="/figmaAssets/map-pin-6.png"
-              />
-            ))}
+          {/* Map section */}
+          <div className="relative w-full h-[440px]">
+            <GoogleMap 
+              center={{ lat: 38.7223, lng: -9.1393 }}
+              zoom={13}
+              markers={mapPins}
+            />
           </div>
 
           <MapSection />
