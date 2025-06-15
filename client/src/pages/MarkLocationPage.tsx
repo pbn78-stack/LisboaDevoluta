@@ -7,9 +7,7 @@ import { GoogleMap } from '@/components/GoogleMap';
 
 export const MarkLocationPage: React.FC = () => {
   const navigate = useNavigate();
-  const mapRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<google.maps.Map | null>(null);
-  const markerRef = useRef<google.maps.Marker | null>(null);
+  
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
 
@@ -79,11 +77,7 @@ export const MarkLocationPage: React.FC = () => {
     }
   }, []);
 
-  useEffect(() => {
-    if (userLocation) {
-      initMap();
-    }
-  }, [userLocation]);
+  
 
   const handleMarkLocation = () => {
     if (selectedLocation) {
