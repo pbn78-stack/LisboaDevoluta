@@ -94,6 +94,9 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
             const lat = event.latLng.lat();
             const lng = event.latLng.lng();
             onClick({ lat, lng });
+            
+            // Prevent zoom reset by stopping event propagation
+            event.stop();
           }
         });
       }
@@ -146,10 +149,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       selectedMarkerRef.current = new window.google.maps.Marker({
         position: selectedLocation,
         map: mapInstanceRef.current,
-        icon: {
-          url: '/figmaAssets/map-pin-6.png',
-          scaledSize: new window.google.maps.Size(40, 40)
-        },
+        // Use default Google Maps pin for user-placed locations
         title: 'Selected Location'
       });
     }
@@ -160,11 +160,20 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       <div ref={mapRef} className="w-full h-full" style={{ minHeight: '400px' }} />
       {showCenterPin && (
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
-          <img
-            src="/figmaAssets/map-pin-6.png"
-            alt="Center Pin"
-            className="w-10 h-10"
-          />
+          <svg 
+            width="32" 
+            height="40" 
+            viewBox="0 0 32 40" 
+            fill="none" 
+            xmlns="http://www.w3.org/2000/svg"
+            className="drop-shadow-lg"
+          >
+            <path 
+              d="M16 0C7.163 0 0 7.163 0 16c0 16 16 24 16 24s16-8 16-24C32 7.163 24.837 0 16 0zm0 22c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z" 
+              fill="#EA4335"
+            />
+            <circle cx="16" cy="16" r="4" fill="white"/>
+          </svg>
         </div>
       )}
     </div>
