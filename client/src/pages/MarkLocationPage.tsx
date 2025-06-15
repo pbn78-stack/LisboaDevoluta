@@ -103,25 +103,26 @@ export const MarkLocationPage: React.FC = () => {
 
   const loadGoogleMapsScript = () => {
     if (window.google && window.google.maps) {
-      if (userLocation) initMap();
-      return;
+      return Promise.resolve();
     }
 
-    const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=initGoogleMapForMarking`;
-    script.async = true;
-    script.defer = true;
-
-    (window as any).initGoogleMapForMarking = () => {
-      if (userLocation) initMap();
-    };
-
-    document.head.appendChild(script);
+    return new Promise<void>((resolve) => {
+      const script = document.createElement('script');
+      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w`;
+      script.async = true;
+      script.defer = true;
+      script.onload = () => resolve();
+      document.head.appendChild(script);
+    });
   };
 
   useEffect(() => {
-    loadGoogleMapsScript();
-  }, []);
+    if (userLocation) {
+      loadGoogleMapsScript().then(() => {
+        initMap();
+      });
+    }
+  }, [userLocation]);
 
   return (
     <div className="bg-amber-50 min-h-screen flex flex-col">
