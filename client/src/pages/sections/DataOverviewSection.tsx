@@ -7,7 +7,7 @@ export const DataOverviewSection = (): JSX.Element => {
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSecondTooltip, setShowSecondTooltip] = useState(false);
   const [showThirdTooltip, setShowThirdTooltip] = useState(false);
-  
+
   // Data for the cards to enable mapping
   const overviewData = [
     {
@@ -142,7 +142,7 @@ export const DataOverviewSection = (): JSX.Element => {
                     onClick={() => setShowThirdTooltip(!showThirdTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">
-                      <img className="w-8 h-8" alt={item.alt} src={item.icon} />
+                      <img className="w-9 h-9" alt={item.alt} src={item.icon} />
 
                       <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
                         <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
