@@ -93,7 +93,7 @@ export const ContributeRuinPage: React.FC = () => {
             <ArrowLeft className="h-6 w-6" />
           </Button>
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-            Mark Location
+            MARK EXACT LOCATION
           </h1>
           <div className="w-10" /> {/* Spacer for centering */}
         </header>
