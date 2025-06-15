@@ -150,7 +150,8 @@ export const DataOverviewSection = (): JSX.Element => {
                         </div>
 
                         <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                          {item.description}
+                          <div>of saved</div>
+                          <div>CO₂</div>
                         </div>
                       </div>
 
