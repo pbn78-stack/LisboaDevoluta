@@ -47,7 +47,7 @@ export const ProjectDescriptionSection = (): JSX.Element => {
               <div className="p-1">
                 <Card className="border-none">
                   <CardContent className="flex flex-col items-center p-0">
-                    <div className="relative w-full h-[300px] overflow-hidden">
+                    <div className="relative w-[267px] h-[300px] overflow-hidden">
                       <img
                         src={item.image}
                         alt={item.alt}
