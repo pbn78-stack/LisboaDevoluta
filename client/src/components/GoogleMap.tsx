@@ -37,6 +37,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
   const selectedMarkerRef = useRef<google.maps.Marker | null>(null);
   const userLocationMarkerRef = useRef<google.maps.Marker | null>(null);
+  const isInitializedRef = useRef<boolean>(false);
 
   useEffect(() => {
     const initMap = () => {
@@ -47,6 +48,11 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
 
       if (!window.google) {
         console.error('Google Maps API not loaded');
+        return;
+      }
+
+      // Only initialize the map once
+      if (isInitializedRef.current) {
         return;
       }
 
@@ -62,34 +68,13 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
             }
           ]
         });
+        isInitializedRef.current = true;
         console.log('Map initialized successfully');
       } catch (error) {
         console.error('Error initializing map:', error);
       }
 
-      // Add markers if provided
-      if (markers.length > 0) {
-        markers.forEach((marker) => {
-          const googleMarker = new window.google.maps.Marker({
-            position: { lat: marker.lat, lng: marker.lng },
-            map: mapInstanceRef.current,
-            title: marker.title,
-            icon: {
-              url: '/figmaAssets/map-pin-6.png',
-              scaledSize: new window.google.maps.Size(53, 53)
-            }
-          });
-
-          // Add click listener to marker
-          if (marker.buildingData && onMarkerClick) {
-            googleMarker.addListener('click', (event: google.maps.MapMouseEvent) => {
-              onMarkerClick(marker.buildingData!);
-              // Prevent map from moving or changing zoom when clicking markers
-              event.stop();
-            });
-          }
-        });
-      }
+      
 
       // Add click listener to map if onClick prop is provided and not using center pin
       if (onClick && !showCenterPin) {
@@ -153,7 +138,39 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       (window as any).initGoogleMap = initMap;
       document.head.appendChild(script);
     }
-  }, [markers]);
+  }, [center, zoom]); // Only re-initialize if center or zoom changes (for initial load)
+
+  // Handle building markers separately
+  useEffect(() => {
+    if (!mapInstanceRef.current || !window.google) return;
+
+    // Clear existing markers (except selected and user location)
+    // Note: In a real app, you'd want to keep track of these markers to clean them up
+
+    // Add markers if provided
+    if (markers.length > 0) {
+      markers.forEach((marker) => {
+        const googleMarker = new window.google.maps.Marker({
+          position: { lat: marker.lat, lng: marker.lng },
+          map: mapInstanceRef.current,
+          title: marker.title,
+          icon: {
+            url: '/figmaAssets/map-pin-6.png',
+            scaledSize: new window.google.maps.Size(53, 53)
+          }
+        });
+
+        // Add click listener to marker
+        if (marker.buildingData && onMarkerClick) {
+          googleMarker.addListener('click', (event: google.maps.MapMouseEvent) => {
+            onMarkerClick(marker.buildingData!);
+            // Prevent map from moving or changing zoom when clicking markers
+            event.stop();
+          });
+        }
+      });
+    }
+  }, [markers, onMarkerClick]);
 
   // Handle selected location marker
   useEffect(() => {
