@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -39,33 +40,44 @@ export const ProjectDescriptionSection = (): JSX.Element => {
   ];
 
   return (
-    <section className="w-full py-8">
-      <Carousel className="w-full max-w-5xl mx-auto">
-        <CarouselContent>
-          {carouselItems.map((item, index) => (
-            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-              <div className="p-1">
-                <Card className="border-none">
-                  <CardContent className="flex flex-col items-center p-0">
-                    <div className="relative w-[267px] h-[300px] overflow-hidden">
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="mt-4 mb-2 font-bold text-lg text-center font-['Work_Sans',Helvetica]">
-                      {item.caption}
+    <section className="w-full py-16 px-4">
+      <div className="max-w-7xl mx-auto">
+        <Carousel 
+          className="w-full"
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
+            {carouselItems.map((item, index) => (
+              <CarouselItem key={index} className="pl-2 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3">
+                <Card className="border-0 shadow-none bg-transparent">
+                  <CardContent className="p-0">
+                    <div className="space-y-4">
+                      <div className="aspect-[4/5] w-full overflow-hidden rounded-lg">
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="text-center">
+                        <h3 className="text-lg font-bold text-black font-['Work_Sans',sans-serif] tracking-wider">
+                          {item.caption}
+                        </h3>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="left-0" />
-        <CarouselNext className="right-0" />
-      </Carousel>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="left-4 bg-white/80 hover:bg-white" />
+          <CarouselNext className="right-4 bg-white/80 hover:bg-white" />
+        </Carousel>
+      </div>
     </section>
   );
 };
