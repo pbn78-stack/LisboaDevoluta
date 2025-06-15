@@ -22,7 +22,7 @@ export const ProjectDescriptionSection = (): JSX.Element => {
       alt: "Image of a building",
     },
     {
-      image: "/figmaAssets/business-building-high-quality.png",
+      image: "/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png",
       caption: "SOME WERE BUSINESSES",
       alt: "Image of a business building",
     },
@@ -69,3 +69,4 @@ export const ProjectDescriptionSection = (): JSX.Element => {
     </section>
   );
 };
+`
