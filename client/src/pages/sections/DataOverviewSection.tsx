@@ -5,6 +5,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 export const DataOverviewSection = (): JSX.Element => {
   const [showTooltip, setShowTooltip] = useState(false);
+  const [showSecondTooltip, setShowSecondTooltip] = useState(false);
   
   // Data for the cards to enable mapping
   const overviewData = [
@@ -81,10 +82,11 @@ export const DataOverviewSection = (): JSX.Element => {
                 </TooltipContent>
               </Tooltip>
             ) : index === 1 ? (
-              <Tooltip key={item.id}>
+              <Tooltip key={item.id} open={showSecondTooltip} onOpenChange={setShowSecondTooltip}>
                 <TooltipTrigger asChild>
                   <Card
                     className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
+                    onClick={() => setShowSecondTooltip(!showSecondTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">
                       <img className="w-8 h-8" alt={item.alt} src={item.icon} />
