@@ -11,11 +11,11 @@ export const ContributeRuinSection = (): JSX.Element => {
 
         <div className="flex flex-col items-center justify-center gap-4 w-full max-w-[342px]">
           <img
-            className="h-12 w-12"
+            className="h-10 w-10"
             src="/figmaAssets/Instagram.png"
             alt="Instagram"
           />
-          <p className="[font-family:'Work_Sans',Helvetica] font-normal text-black text-[12px] text-center tracking-[0.36px] leading-[27px] w-full">
+          <p className="[font-family:'Work_Sans',Helvetica] font-normal text-black text-[16px] text-center tracking-[0.36px] leading-[27px] w-full">
             info@lisboadevoluta.org
           </p>
         </div>
