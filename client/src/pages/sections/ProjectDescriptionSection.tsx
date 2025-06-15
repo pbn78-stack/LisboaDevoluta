@@ -23,7 +23,7 @@ export const ProjectDescriptionSection = (): JSX.Element => {
       alt: "Image of a building",
     },
     {
-      image: "/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png",
+      image: "/figmaAssets/unnamed.webp",
       caption: "SOME WERE BUSINESSES",
       alt: "Image of a business building",
     },
