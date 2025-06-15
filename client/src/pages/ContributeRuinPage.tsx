@@ -1,41 +1,89 @@
-
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Camera, X } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
+import { GoogleMap } from "@/components/GoogleMap";
 
 export const ContributeRuinPage: React.FC = () => {
   const navigate = useNavigate();
-  const [address, setAddress] = useState("");
-  const [photos, setPhotos] = useState<File[]>([]);
-  const [comments, setComments] = useState("");
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
 
-  const handlePhotoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      const newPhotos = Array.from(event.target.files);
-      setPhotos(prev => [...prev, ...newPhotos]);
+  // Get user's current location
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setUserLocation({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          });
+        },
+        (error) => {
+          console.error("Error getting location:", error);
+          // Default to Lisbon if location access is denied
+          setUserLocation({ lat: 38.7223, lng: -9.1393 });
+        }
+      );
+    } else {
+      // Default to Lisbon if geolocation is not supported
+      setUserLocation({ lat: 38.7223, lng: -9.1393 });
     }
-  };
+  }, []);
 
-  const removePhoto = (index: number) => {
-    setPhotos(prev => prev.filter((_, i) => i !== index));
-  };
+  // Sample building data - same as used in the main page
+  const buildingsData = [
+    {
+      id: "1",
+      address: "Rua Augusta 123, Lisboa",
+      photos: [
+        "/figmaAssets/screenshot-2025-06-07-123509-1.png",
+        "/figmaAssets/image-21.png",
+        "/figmaAssets/unnamed.jpg"
+      ],
+      dateAdded: "June 15, 2024",
+      timeAdded: "14:30",
+      comments: "This beautiful Art Nouveau building has been abandoned for over 10 years. The facade is still in good condition but needs restoration.",
+      coordinates: { lat: 38.7150, lng: -9.1500 }
+    },
+    {
+      id: "2",
+      address: "Travessa do Carmo 45, Lisboa",
+      photos: [
+        "/figmaAssets/image-22.png",
+        "/figmaAssets/1000015747-1.png"
+      ],
+      dateAdded: "June 12, 2024",
+      timeAdded: "09:15",
+      comments: "Former commercial building, completely gutted inside. Could house multiple families if renovated.",
+      coordinates: { lat: 38.7250, lng: -9.1300 }
+    },
+    {
+      id: "3",
+      address: "Rua do Ouro 78, Lisboa",
+      photos: [
+        "/figmaAssets/unnamed.jpg"
+      ],
+      dateAdded: "June 10, 2024",
+      timeAdded: "16:45",
+      comments: "Historic building in Chiado area. Structural issues but great potential for restoration.",
+      coordinates: { lat: 38.7300, lng: -9.1400 }
+    }
+  ];
 
-  const handleSubmit = () => {
-    // Handle form submission
-    console.log("Form submitted:", { address, photos, comments });
-    // Navigate back or show success message
-    navigate("/");
-  };
+  // Convert building data to map markers
+  const markers = buildingsData.map((building) => ({
+    lat: building.coordinates.lat,
+    lng: building.coordinates.lng,
+    title: building.address,
+    buildingData: building
+  }));
 
   return (
-    <div className="bg-amber-50 min-h-screen">
-      <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative">
+    <div className="bg-amber-50 min-h-screen flex flex-col">
+      <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative min-h-screen flex flex-col">
         {/* Header */}
-        <header className="flex items-center justify-between p-4 pt-9">
+        <header className="flex items-center justify-between p-4 pt-9 bg-amber-50 z-10">
           <Button
             variant="ghost"
             size="sm"
@@ -45,110 +93,43 @@ export const ContributeRuinPage: React.FC = () => {
             <ArrowLeft className="h-6 w-6" />
           </Button>
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-            Contribute Ruin
+            Mark Location
           </h1>
           <div className="w-10" /> {/* Spacer for centering */}
         </header>
 
-        {/* Form Content */}
-        <div className="px-4 space-y-6">
-          {/* Address Field */}
-          <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
-            <CardContent className="p-6">
-              <label className="block text-sm font-['Work_Sans',Helvetica] font-semibold text-black mb-3">
-                Address *
-              </label>
-              <Input
-                type="text"
-                placeholder="Enter the address of the ruin"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                className="w-full border-gray-300 rounded-lg font-['Work_Sans',Helvetica]"
-              />
-            </CardContent>
-          </Card>
+        {/* Map container - fills remaining space */}
+        <div className="flex-1 relative">
+          <GoogleMap
+            center={userLocation || { lat: 38.7223, lng: -9.1393 }}
+            zoom={15}
+            markers={markers}
+          />
 
-          {/* Photos Field */}
-          <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
-            <CardContent className="p-6">
-              <label className="block text-sm font-['Work_Sans',Helvetica] font-semibold text-black mb-3">
-                Photos
-              </label>
-              
-              {/* Photo Upload Area */}
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mb-4">
-                <input
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  onChange={handlePhotoUpload}
-                  className="hidden"
-                  id="photo-upload"
-                />
-                <label
-                  htmlFor="photo-upload"
-                  className="cursor-pointer flex flex-col items-center gap-2"
-                >
-                  <Camera className="h-8 w-8 text-gray-400" />
-                  <span className="text-sm font-['Work_Sans',Helvetica] text-gray-600">
-                    Tap to add photos
-                  </span>
-                  <span className="text-xs font-['Work_Sans',Helvetica] text-gray-400">
-                    Multiple photos can be selected
-                  </span>
-                </label>
-              </div>
-
-              {/* Photo Preview */}
-              {photos.length > 0 && (
-                <div className="grid grid-cols-3 gap-2">
-                  {photos.map((photo, index) => (
-                    <div key={index} className="relative">
-                      <img
-                        src={URL.createObjectURL(photo)}
-                        alt={`Preview ${index + 1}`}
-                        className="w-full h-20 object-cover rounded-lg"
-                      />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removePhoto(index)}
-                        className="absolute -top-2 -right-2 h-6 w-6 p-0 bg-red-500 hover:bg-red-600 text-white rounded-full"
-                      >
-                        <X className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Comments Field */}
-          <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
-            <CardContent className="p-6">
-              <label className="block text-sm font-['Work_Sans',Helvetica] font-semibold text-black mb-3">
-                Comments
-              </label>
-              <Textarea
-                placeholder="Add any additional information about the ruin..."
-                value={comments}
-                onChange={(e) => setComments(e.target.value)}
-                className="w-full min-h-[120px] border-gray-300 rounded-lg font-['Work_Sans',Helvetica] resize-none"
-              />
-            </CardContent>
-          </Card>
-
-          {/* Submit Button */}
-          <div className="pb-8">
-            <Button
-              onClick={handleSubmit}
-              disabled={!address.trim()}
-              className="w-full bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-4 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg"
-            >
-              SUBMIT RUIN
-            </Button>
+          {/* Instruction overlay */}
+          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs mx-4 z-10">
+            <div className="flex items-center gap-2 text-sm">
+              <MapPin className="h-4 w-4 text-blue-600" />
+              <span className="font-['Work_Sans',Helvetica] text-gray-700">
+                Tap on the map to mark the exact building location
+              </span>
+            </div>
           </div>
+
+          {/* Confirm button - positioned at bottom */}
+          {selectedLocation && (
+            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
+              <Button
+                onClick={() => {
+                  console.log("Location marked:", selectedLocation);
+                  navigate("/");
+                }}
+                className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
+              >
+                CONFIRM LOCATION
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </div>
