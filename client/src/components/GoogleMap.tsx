@@ -16,16 +16,21 @@ interface GoogleMapProps {
   zoom?: number;
   markers?: Array<{ lat: number; lng: number; title?: string; buildingData?: BuildingData }>;
   onMarkerClick?: (buildingData: BuildingData) => void;
+  onClick?: (location: { lat: number; lng: number }) => void;
+  selectedLocation?: { lat: number; lng: number };
 }
 
 export const GoogleMap: React.FC<GoogleMapProps> = ({
   center = { lat: 38.7223, lng: -9.1393 }, // Lisbon coordinates
   zoom = 13,
   markers = [],
-  onMarkerClick
+  onMarkerClick,
+  onClick,
+  selectedLocation
 }) => {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
+  const selectedMarkerRef = useRef<google.maps.Marker | null>(null);
 
   useEffect(() => {
     const initMap = () => {
@@ -64,6 +69,17 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
           }
         });
       }
+
+      // Add click listener to map if onClick prop is provided
+      if (onClick) {
+        mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
+          if (event.latLng) {
+            const lat = event.latLng.lat();
+            const lng = event.latLng.lng();
+            onClick({ lat, lng });
+          }
+        });
+      }
     };
 
     if (window.google && window.google.maps) {
@@ -79,6 +95,30 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       document.head.appendChild(script);
     }
   }, [center, zoom, markers]);
+
+  // Handle selected location marker
+  useEffect(() => {
+    if (!mapInstanceRef.current || !window.google) return;
+
+    // Remove existing selected marker
+    if (selectedMarkerRef.current) {
+      selectedMarkerRef.current.setMap(null);
+      selectedMarkerRef.current = null;
+    }
+
+    // Add new selected marker if location is provided
+    if (selectedLocation) {
+      selectedMarkerRef.current = new window.google.maps.Marker({
+        position: selectedLocation,
+        map: mapInstanceRef.current,
+        icon: {
+          url: '/figmaAssets/map-pin-6.png',
+          scaledSize: new window.google.maps.Size(40, 40)
+        },
+        title: 'Selected Location'
+      });
+    }
+  }, [selectedLocation]);
 
   return <div ref={mapRef} className="w-full h-full" />;
 };
