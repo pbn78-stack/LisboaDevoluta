@@ -9,7 +9,7 @@ import { MapSection } from "./sections/MapSection";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 
 export const AutoLayout = (): JSX.Element => {
-  
+
 
   // Map pins data
   const mapPins = [
@@ -66,7 +66,7 @@ export const AutoLayout = (): JSX.Element => {
           <ContributeRuinSection />
 
           {/* Partners section */}
-          <section className="flex flex-col items-center gap-6 pt-12 pb-32 px-6 w-full bg-amber-50">
+          <section className="flex flex-col items-center gap-6 pt-12 pb-44 px-6 w-full bg-amber-50">
             <div className="flex flex-col items-center gap-2">
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
                 Our partners
