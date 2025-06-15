@@ -182,8 +182,7 @@ export const AutoLayout = (): JSX.Element => {
         <Card className="w-[327px] fixed top-[770px] left-1/2 transform -translate-x-1/2 bg-[#ffbc12] rounded-lg overflow-hidden border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a]">
           <CardContent className="flex items-center justify-center p-4">
             <Button
-              variant="ghost"
-              className="h-auto p-0 bg-transparent hover:bg-transparent"
+              className="h-auto p-4 bg-transparent hover:bg-transparent w-full"
               onClick={() => navigate('/contribute-ruin')}
             >
               <span className="[font-family:'Work_Sans',Helvetica] font-bold text-colors-black text-lg text-center tracking-[0] leading-normal whitespace-nowrap">
