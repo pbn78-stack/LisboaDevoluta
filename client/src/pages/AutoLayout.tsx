@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactSection } from "./sections/ContactSection";
@@ -8,16 +8,69 @@ import { ImportanceSection } from "./sections/ImportanceSection";
 import { MapSection } from "./sections/MapSection";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 import { GoogleMap } from "@/components/GoogleMap";
+import { BuildingModal } from "@/components/BuildingModal";
 
 export const AutoLayout = (): JSX.Element => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
 
-
-  // Map pins data with Lisbon coordinates
-  const mapPins = [
-    { lat: 38.7150, lng: -9.1500, title: "Dilapidated Building 1" },
-    { lat: 38.7250, lng: -9.1300, title: "Dilapidated Building 2" },
-    { lat: 38.7300, lng: -9.1400, title: "Dilapidated Building 3" },
+  // Sample building data with photos and details
+  const sampleBuildingData = [
+    {
+      id: "1",
+      address: "Rua Augusta 123, Lisboa",
+      photos: [
+        "/figmaAssets/screenshot-2025-06-07-123509-1.png",
+        "/figmaAssets/image-21.png",
+        "/figmaAssets/unnamed.jpg"
+      ],
+      dateAdded: "June 15, 2024",
+      timeAdded: "14:30",
+      comments: "This beautiful Art Nouveau building has been abandoned for over 10 years. The facade is still in good condition but needs restoration.",
+      coordinates: { lat: 38.7150, lng: -9.1500 }
+    },
+    {
+      id: "2",
+      address: "Travessa do Carmo 45, Lisboa",
+      photos: [
+        "/figmaAssets/image-22.png",
+        "/figmaAssets/1000015747-1.png"
+      ],
+      dateAdded: "June 12, 2024",
+      timeAdded: "09:15",
+      comments: "Former commercial building, completely gutted inside. Could house multiple families if renovated.",
+      coordinates: { lat: 38.7250, lng: -9.1300 }
+    },
+    {
+      id: "3",
+      address: "Rua do Ouro 78, Lisboa",
+      photos: [
+        "/figmaAssets/unnamed.jpg"
+      ],
+      dateAdded: "June 10, 2024",
+      timeAdded: "16:45",
+      comments: "Historic building in Chiado area. Structural issues but great potential for restoration.",
+      coordinates: { lat: 38.7300, lng: -9.1400 }
+    }
   ];
+
+  // Map pins data with building information
+  const mapPins = sampleBuildingData.map((building) => ({
+    lat: building.coordinates.lat,
+    lng: building.coordinates.lng,
+    title: building.address,
+    buildingData: building
+  }));
+
+  const handleMarkerClick = (buildingData: any) => {
+    setSelectedBuilding(buildingData);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedBuilding(null);
+  };
 
   return (
     <div className="bg-amber-50 flex flex-row justify-center w-full">
@@ -56,6 +109,7 @@ export const AutoLayout = (): JSX.Element => {
               center={{ lat: 38.7223, lng: -9.1393 }}
               zoom={13}
               markers={mapPins}
+              onMarkerClick={handleMarkerClick}
             />
           </div>
 
@@ -135,6 +189,13 @@ export const AutoLayout = (): JSX.Element => {
             </Button>
           </CardContent>
         </Card>
+
+        {/* Building Modal */}
+        <BuildingModal
+          isOpen={isModalOpen}
+          onClose={closeModal}
+          buildingData={selectedBuilding}
+        />
       </div>
     </div>
   );
