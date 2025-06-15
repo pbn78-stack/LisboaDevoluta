@@ -109,7 +109,8 @@ export const MarkLocationPage: React.FC = () => {
           center={userLocation || { lat: 38.7223, lng: -9.1393 }}
           zoom={15}
           markers={markers}
-          onClick={setSelectedLocation}
+          showCenterPin={true}
+          onCenterChange={setSelectedLocation}
           selectedLocation={selectedLocation}
         />
         
@@ -118,7 +119,7 @@ export const MarkLocationPage: React.FC = () => {
           <div className="flex items-center gap-2 text-sm">
             <MapPin className="h-4 w-4 text-blue-600" />
             <span className="font-['Work_Sans',Helvetica] text-gray-700">
-              Tap on the map to mark the exact building location
+              Move the map to position the pin on the exact building location
             </span>
           </div>
         </div>

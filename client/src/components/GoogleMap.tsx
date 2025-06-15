@@ -18,6 +18,8 @@ interface GoogleMapProps {
   onMarkerClick?: (buildingData: BuildingData) => void;
   onClick?: (location: { lat: number; lng: number }) => void;
   selectedLocation?: { lat: number; lng: number };
+  showCenterPin?: boolean;
+  onCenterChange?: (location: { lat: number; lng: number }) => void;
 }
 
 export const GoogleMap: React.FC<GoogleMapProps> = ({
@@ -26,7 +28,9 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
   markers = [],
   onMarkerClick,
   onClick,
-  selectedLocation
+  selectedLocation,
+  showCenterPin = false,
+  onCenterChange
 }) => {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
@@ -93,6 +97,20 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
           }
         });
       }
+
+      // Add idle listener for center pin functionality
+      if (showCenterPin && onCenterChange) {
+        mapInstanceRef.current.addListener('idle', () => {
+          if (mapInstanceRef.current) {
+            const center = mapInstanceRef.current.getCenter();
+            if (center) {
+              const lat = center.lat();
+              const lng = center.lng();
+              onCenterChange({ lat, lng });
+            }
+          }
+        });
+      }
     };
 
     if (window.google && window.google.maps) {
@@ -137,5 +155,18 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     }
   }, [selectedLocation]);
 
-  return <div ref={mapRef} className="w-full h-full" style={{ minHeight: '400px' }} />;
+  return (
+    <div className="relative w-full h-full">
+      <div ref={mapRef} className="w-full h-full" style={{ minHeight: '400px' }} />
+      {showCenterPin && (
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
+          <img
+            src="/figmaAssets/map-pin-6.png"
+            alt="Center Pin"
+            className="w-10 h-10"
+          />
+        </div>
+      )}
+    </div>
+  );
 };
