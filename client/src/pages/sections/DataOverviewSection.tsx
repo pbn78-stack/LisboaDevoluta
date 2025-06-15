@@ -34,7 +34,7 @@ export const DataOverviewSection = (): JSX.Element => {
         {overviewData.map((item) => (
           <Card
             key={item.id}
-            className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg"
+            className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white"
           >
             <CardContent className="flex flex-col items-center justify-between h-full gap-4 p-3">
               <img className="w-8 h-8" alt={item.alt} src={item.icon} />
