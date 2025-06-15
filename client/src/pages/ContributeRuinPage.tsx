@@ -106,6 +106,7 @@ export const ContributeRuinPage: React.FC = () => {
             markers={markers}
             onClick={setSelectedLocation}
             selectedLocation={selectedLocation}
+            userLocation={userLocation}
           />
 
           {/* Instruction overlay */}

@@ -20,6 +20,7 @@ interface GoogleMapProps {
   selectedLocation?: { lat: number; lng: number };
   showCenterPin?: boolean;
   onCenterChange?: (location: { lat: number; lng: number }) => void;
+  userLocation?: { lat: number; lng: number };
 }
 
 export const GoogleMap: React.FC<GoogleMapProps> = ({
@@ -30,11 +31,13 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
   onClick,
   selectedLocation,
   showCenterPin = false,
-  onCenterChange
+  onCenterChange,
+  userLocation
 }) => {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
   const selectedMarkerRef = useRef<google.maps.Marker | null>(null);
+  const userLocationMarkerRef = useRef<google.maps.Marker | null>(null);
 
   useEffect(() => {
     const initMap = () => {
@@ -91,12 +94,37 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       if (onClick && !showCenterPin) {
         mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
           if (event.latLng) {
+            const currentZoom = mapInstanceRef.current?.getZoom();
             const lat = event.latLng.lat();
             const lng = event.latLng.lng();
             onClick({ lat, lng });
             
+            // Maintain zoom level after click
+            setTimeout(() => {
+              if (mapInstanceRef.current && currentZoom) {
+                mapInstanceRef.current.setZoom(currentZoom);
+              }
+            }, 50);
+            
             // Prevent zoom reset by stopping event propagation
             event.stop();
+          }
+        });
+      }
+
+      // Add user location marker if provided
+      if (userLocation) {
+        userLocationMarkerRef.current = new window.google.maps.Marker({
+          position: userLocation,
+          map: mapInstanceRef.current,
+          title: 'Your Location',
+          icon: {
+            path: window.google.maps.SymbolPath.CIRCLE,
+            scale: 8,
+            fillColor: '#4285F4',
+            fillOpacity: 1,
+            strokeColor: '#ffffff',
+            strokeWeight: 2
           }
         });
       }

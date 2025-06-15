@@ -111,6 +111,7 @@ export const MarkLocationPage: React.FC = () => {
           markers={markers}
           showCenterPin={true}
           onCenterChange={setSelectedLocation}
+          userLocation={userLocation}
         />
         
         {/* Instruction overlay */}
