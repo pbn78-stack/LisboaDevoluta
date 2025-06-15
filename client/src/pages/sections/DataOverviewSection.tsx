@@ -80,6 +80,49 @@ export const DataOverviewSection = (): JSX.Element => {
                   </div>
                 </TooltipContent>
               </Tooltip>
+            ) : index === 1 ? (
+              <Tooltip key={item.id}>
+                <TooltipTrigger asChild>
+                  <Card
+                    className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
+                  >
+                    <CardContent className="flex flex-col items-center h-full p-0 pt-3">
+                      <img className="w-8 h-8" alt={item.alt} src={item.icon} />
+
+                      <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
+                        <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                          {item.value}
+                        </div>
+
+                        <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                          {item.description}
+                        </div>
+                      </div>
+
+                      <Button
+                        variant="link"
+                        className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
+                      >
+                        Methodology
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </TooltipTrigger>
+                <TooltipContent 
+                  side="bottom" 
+                  className="max-w-[350px] p-6 bg-white border border-gray-200 rounded-2xl shadow-lg"
+                >
+                  <div className="text-gray-800">
+                    <h3 className="font-bold text-lg mb-3 text-black">Estimated Residents</h3>
+                    <p className="text-sm leading-relaxed mb-4">
+                      The potential number of residents living in these buildings is calculated by approximating household size and the number of apartments in each building, using local averages and data from nearby buildings.
+                    </p>
+                    <button className="text-sm font-medium underline text-gray-700 hover:text-gray-900">
+                      Okay, got it!
+                    </button>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
             ) : (
               <Card
                 key={item.id}
