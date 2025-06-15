@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -38,90 +38,9 @@ export const ProjectDescriptionSection = (): JSX.Element => {
     },
   ];
 
-  const [api, setApi] = useState(null);
-  const [autoPlayCompleted, setAutoPlayCompleted] = useState(false);
-
-  useEffect(() => {
-    if (!api || autoPlayCompleted) {
-      return;
-    }
-
-    let currentSlide = 0;
-    const totalSlides = carouselItems.length;
-
-    const autoPlay = () => {
-      if (currentSlide < totalSlides - 1) {
-        setTimeout(() => {
-          api.scrollNext();
-          currentSlide++;
-          autoPlay();
-        }, 1800); // Stay for 1800ms
-      } else {
-        // After showing all slides, go back to first slide and stop
-        setTimeout(() => {
-          api.scrollTo(0);
-          setAutoPlayCompleted(true);
-        }, 1800);
-      }
-    };
-
-    // Start autoplay after a brief delay
-    const timer = setTimeout(() => {
-      autoPlay();
-    }, 1800);
-
-    return () => clearTimeout(timer);
-  }, [api, autoPlayCompleted, carouselItems.length]);
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    const handleSelect = () => {
-      const currentIndex = api.selectedScrollSnap();
-      const totalSlides = carouselItems.length;
-
-      // Check if we're at the last slide and need to loop to first
-      if (currentIndex === totalSlides - 1) {
-        api.on('pointerUp', () => {
-          setTimeout(() => {
-            if (api.selectedScrollSnap() === totalSlides - 1) {
-              api.scrollTo(0);
-            }
-          }, 100);
-        });
-      }
-
-      // Check if we're at the first slide and need to loop to last
-      if (currentIndex === 0) {
-        api.on('pointerUp', () => {
-          setTimeout(() => {
-            if (api.selectedScrollSnap() === 0) {
-              api.scrollTo(totalSlides - 1);
-            }
-          }, 100);
-        });
-      }
-    };
-
-    api.on('select', handleSelect);
-
-    return () => {
-      api.off('select', handleSelect);
-    };
-  }, [api, carouselItems.length]);
-
   return (
     <section className="w-full py-8">
-      <Carousel 
-        className="w-full max-w-5xl mx-auto"
-        setApi={setApi}
-        opts={{
-          duration: 500, // 500ms transition duration
-          loop: true, // Enable infinite loop
-        }}
-      >
+      <Carousel className="w-full max-w-5xl mx-auto">
         <CarouselContent>
           {carouselItems.map((item, index) => (
             <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
