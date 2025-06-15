@@ -86,7 +86,7 @@ export const MarkLocationPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-amber-50 min-h-screen flex flex-col">
+    <div className="bg-amber-50 h-screen flex flex-col">
       {/* Header */}
       <header className="flex items-center justify-between p-4 shadow-sm" style={{ backgroundColor: '#FFFBEB' }}>
         <Button
@@ -98,13 +98,13 @@ export const MarkLocationPage: React.FC = () => {
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <h1 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black text-center flex-1">
-          Mark the Exact Building Location
+          MARK EXACT LOCATION
         </h1>
         <div className="w-8"></div> {/* Spacer for centering */}
       </header>
 
-      {/* Map container */}
-      <div className="flex-1 relative" style={{ minHeight: '400px' }}>
+      {/* Map container - fills remaining screen space */}
+      <div className="flex-1 relative">
         <GoogleMap
           center={userLocation || { lat: 38.7223, lng: -9.1393 }}
           zoom={15}
