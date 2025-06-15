@@ -90,22 +90,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         });
       }
 
-      // Add user location marker if provided
-      if (userLocation) {
-        userLocationMarkerRef.current = new window.google.maps.Marker({
-          position: userLocation,
-          map: mapInstanceRef.current,
-          title: 'Your Location',
-          icon: {
-            path: window.google.maps.SymbolPath.CIRCLE,
-            scale: 8,
-            fillColor: '#4285F4',
-            fillOpacity: 1,
-            strokeColor: '#ffffff',
-            strokeWeight: 2
-          }
-        });
-      }
+      
 
       // Add idle listener for center pin functionality
       if (showCenterPin && onCenterChange) {
@@ -195,6 +180,32 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       // The marker will appear at the clicked location without repositioning the map
     }
   }, [selectedLocation]);
+
+  // Handle user location marker separately
+  useEffect(() => {
+    if (!mapInstanceRef.current || !window.google || !userLocation) return;
+
+    // Remove existing user location marker
+    if (userLocationMarkerRef.current) {
+      userLocationMarkerRef.current.setMap(null);
+      userLocationMarkerRef.current = null;
+    }
+
+    // Add user location marker
+    userLocationMarkerRef.current = new window.google.maps.Marker({
+      position: userLocation,
+      map: mapInstanceRef.current,
+      title: 'Your Location',
+      icon: {
+        path: window.google.maps.SymbolPath.CIRCLE,
+        scale: 8,
+        fillColor: '#4285F4',
+        fillOpacity: 1,
+        strokeColor: '#ffffff',
+        strokeWeight: 2
+      }
+    });
+  }, [userLocation]);
 
   return (
     <div className="relative w-full h-full">
