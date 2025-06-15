@@ -51,8 +51,12 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         return;
       }
 
-      // Only initialize the map once
-      if (isInitializedRef.current) {
+      // Only initialize the map once, unless user location changes from null to actual location
+      if (isInitializedRef.current && mapInstanceRef.current) {
+        // If map exists and user location is now available, update center
+        if (userLocation) {
+          mapInstanceRef.current.setCenter(userLocation);
+        }
         return;
       }
 
@@ -123,7 +127,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       (window as any).initGoogleMap = initMap;
       document.head.appendChild(script);
     }
-  }, [center, zoom, userLocation]); // Re-initialize when user location becomes available
+  }, [center, zoom, userLocation]); // Re-initialize or update center when user location becomes available
 
   // Handle building markers separately
   useEffect(() => {
