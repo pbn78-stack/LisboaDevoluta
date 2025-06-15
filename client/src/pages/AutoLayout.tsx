@@ -9,39 +9,7 @@ import { MapSection } from "./sections/MapSection";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 
 export const AutoLayout = (): JSX.Element => {
-  // Partners data for mapping
-  const partners = [
-    {
-      id: 1,
-      src: "/figmaAssets/streamline-interface-presentation-podium-work-desk-notes-company.svg",
-      alt: "Streamline interface",
-    },
-    {
-      id: 2,
-      src: "/figmaAssets/arcticons-urban-company.svg",
-      alt: "Arcticons urban",
-    },
-    {
-      id: 3,
-      src: "/figmaAssets/simple-icons-theboringcompany.svg",
-      alt: "Simple icons",
-    },
-    {
-      id: 4,
-      src: "/figmaAssets/carbon-location-company-filled.svg",
-      alt: "Carbon location",
-    },
-    {
-      id: 5,
-      src: "/figmaAssets/streamline-interface-presentation-podium-work-desk-notes-company.svg",
-      alt: "Streamline interface",
-    },
-    {
-      id: 6,
-      src: "/figmaAssets/arcticons-urban-company.svg",
-      alt: "Arcticons urban",
-    },
-  ];
+  
 
   // Map pins data
   const mapPins = [
@@ -98,22 +66,60 @@ export const AutoLayout = (): JSX.Element => {
           <ContributeRuinSection />
 
           {/* Partners section */}
-          <section className="flex flex-col items-start gap-2.5 pt-8 pb-0 px-0 w-full">
-            <div className="flex flex-col w-full max-w-[342px] mx-auto items-center gap-4 pt-4 pb-0 px-0">
-              <h3 className="w-full h-6 font-bold text-sm text-center tracking-[0.42px] leading-normal [font-family:'Work_Sans',Helvetica] text-black">
-                Partners of the project
-              </h3>
+          <section className="flex flex-col items-center gap-6 pt-12 pb-8 px-6 w-full bg-amber-50">
+            <div className="flex flex-col items-center gap-2">
+              <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
+                Our partners
+              </h2>
+              <p className="font-['Work_Sans',Helvetica] font-normal text-base text-center tracking-[0.08px] leading-6 text-gray-600">
+                Organizations supporting our mission
+              </p>
+            </div>
 
-              <div className="relative w-[304px] h-6">
-                {partners.map((partner, index) => (
-                  <img
-                    key={partner.id}
-                    className={`absolute w-6 h-6 top-0 left-[${index * 14}px]`}
-                    alt={partner.alt}
-                    src={partner.src}
-                  />
-                ))}
-              </div>
+            <div className="grid grid-cols-2 gap-4 w-full max-w-[342px]">
+              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
+                <CardContent className="flex flex-col items-center gap-3 p-6">
+                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                    <span className="text-2xl">🏠</span>
+                  </div>
+                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
+                    Habitat III
+                  </span>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
+                <CardContent className="flex flex-col items-center gap-3 p-6">
+                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                    <span className="text-2xl">♻️</span>
+                  </div>
+                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
+                    Zero Waste Lisboa
+                  </span>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
+                <CardContent className="flex flex-col items-center gap-3 p-6">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <span className="text-2xl">🏛️</span>
+                  </div>
+                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
+                    Cidadãos Ativos
+                  </span>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
+                <CardContent className="flex flex-col items-center gap-3 p-6">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <span className="text-2xl">🏛️</span>
+                  </div>
+                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
+                    SOS Património
+                  </span>
+                </CardContent>
+              </Card>
             </div>
           </section>
         </div>
