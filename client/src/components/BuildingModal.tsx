@@ -63,13 +63,13 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
           </div>
 
           {/* Photo carousel */}
-          <div className="relative h-80 bg-gray-100">
+          <div className="relative h-48 bg-gray-100">
             {buildingData.photos.length > 0 ? (
               <>
                 <img
                   src={buildingData.photos[currentPhotoIndex]}
                   alt={`Building photo ${currentPhotoIndex + 1}`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
                 
                 {buildingData.photos.length > 1 && (
@@ -163,7 +163,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             </Button>
             <Button
               onClick={onClose}
-              className="bg-blue-600 hover:bg-blue-700 text-white"
+              className="bg-black hover:bg-gray-800 text-white"
             >
               Got it
             </Button>
