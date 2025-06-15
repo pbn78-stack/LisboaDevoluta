@@ -54,7 +54,7 @@ export const ProjectDescriptionSection = (): JSX.Element => {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="mt-4 mb-2 font-bold text-lg text-center font-['Work_Sans',Helvetica] tracking-[0]">
+                    <div className="mt-4 mb-2 font-bold text-lg text-center font-['Work_Sans',Helvetica]">
                       {item.caption}
                     </div>
                   </CardContent>
