@@ -22,6 +22,9 @@ export const MapSection = (): JSX.Element => {
                 how much CO₂ could be saved through restoration.{" "}
                 <span className="font-bold">All data will be made public</span>{" "}
                 to support actions by municipalities and organizations.
+              </p>
+
+              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
                 Lisbon&apos;s <span className="font-bold">housing crisis</span>{" "}
                 has been <span className="font-bold">critical for years</span>.
                 While most attention goes to{" "}
