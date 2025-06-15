@@ -86,21 +86,21 @@ export const MarkLocationPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-amber-50 h-screen flex flex-col">
+    <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative min-h-screen flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between p-4 shadow-sm" style={{ backgroundColor: '#FFFBEB' }}>
+      <header className="flex items-center justify-between p-4 pt-9 bg-amber-50 z-10">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => navigate('/')}
-          className="flex items-center"
+          className="p-2"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-6 w-6" />
         </Button>
-        <h1 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black text-center flex-1">
+        <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
           MARK EXACT LOCATION
         </h1>
-        <div className="w-8"></div> {/* Spacer for centering */}
+        <div className="w-10" /> {/* Spacer for centering */}
       </header>
 
       {/* Map container - fills remaining screen space */}
@@ -118,10 +118,25 @@ export const MarkLocationPage: React.FC = () => {
           <div className="flex items-center gap-2 text-sm">
             <MapPin className="h-4 w-4 text-blue-600" />
             <span className="font-['Work_Sans',Helvetica] text-gray-700">
-              Tap on the map or drag the pin to mark the exact building location
+              Tap on the map to mark the exact building location
             </span>
           </div>
         </div>
+
+        {/* Confirm button - positioned at bottom */}
+        {selectedLocation && (
+          <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
+            <Button
+              onClick={() => {
+                console.log("Location marked:", selectedLocation);
+                navigate("/");
+              }}
+              className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
+            >
+              MARK THE LOCATION
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Floating action button - only show when location is selected */}
