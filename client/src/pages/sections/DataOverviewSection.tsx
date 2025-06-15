@@ -36,10 +36,10 @@ export const DataOverviewSection = (): JSX.Element => {
             key={item.id}
             className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white"
           >
-            <CardContent className="flex flex-col items-center justify-between h-full gap-4 p-3">
+            <CardContent className="flex flex-col items-center h-full p-0 pt-3">
               <img className="w-8 h-8" alt={item.alt} src={item.icon} />
 
-              <div className="flex flex-col items-center gap-0.5 w-full">
+              <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
                 <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
                   {item.value}
                 </div>
@@ -51,7 +51,7 @@ export const DataOverviewSection = (): JSX.Element => {
 
               <Button
                 variant="link"
-                className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica]"
+                className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
               >
                 Methodology
               </Button>
