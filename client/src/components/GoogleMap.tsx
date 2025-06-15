@@ -52,7 +52,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     } else {
       // Load Google Maps API script
       const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${import.meta.env.VITE_GOOGLEMAPS}&callback=initGoogleMap`;
+      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=initGoogleMap`;
       script.async = true;
       script.defer = true;
 
