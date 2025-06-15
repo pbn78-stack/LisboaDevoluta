@@ -1,7 +1,15 @@
 import React from "react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
 
 export const ContributeRuinSection = (): JSX.Element => {
+  const navigate = useNavigate();
+
+  const handleContributeClick = () => {
+    navigate("/mark-location");
+  };
+
   return (
     <Card className="border-none shadow-none w-full py-8">
       <CardContent className="flex flex-col items-center gap-4 p-0">
@@ -19,6 +27,12 @@ export const ContributeRuinSection = (): JSX.Element => {
             info@lisboadevoluta.org
           </p>
         </div>
+        <Button 
+              onClick={handleContributeClick}
+              className="bg-black hover:bg-gray-800 text-white font-['Work_Sans',Helvetica] font-bold text-base tracking-[0.08px] leading-6 px-8 py-3 rounded-full"
+            >
+              Add a ruin
+            </Button>
       </CardContent>
     </Card>
   );

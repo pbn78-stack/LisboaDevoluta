@@ -1,31 +1,20 @@
-import { Switch, Route } from "wouter";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
-
-import { AutoLayout } from "@/pages/AutoLayout";
-
-function Router() {
-  return (
-    <Switch>
-      {/* Add pages below */}
-      <Route path="/" component={AutoLayout} />
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
+import { AutoLayout } from "./pages/AutoLayout";
+import { MarkLocationPage } from "./pages/MarkLocationPage";
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <Router>
+      <Routes>
+        <Route path="/" element={<AutoLayout />} />
+        <Route path="/mark-location" element={<MarkLocationPage />} />
+      </Routes>
+    </Router>
   );
 }
 
