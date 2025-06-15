@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 export const DataOverviewSection = (): JSX.Element => {
+  const [showTooltip, setShowTooltip] = useState(false);
+  
   // Data for the cards to enable mapping
   const overviewData = [
     {
@@ -29,36 +32,80 @@ export const DataOverviewSection = (): JSX.Element => {
   ];
 
   return (
-    <section className="flex flex-col items-start gap-2.5 pb-8">
-      <div className="flex w-full justify-between gap-4">
-        {overviewData.map((item) => (
-          <Card
-            key={item.id}
-            className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white"
-          >
-            <CardContent className="flex flex-col items-center h-full p-0 pt-3">
-              <img className="w-8 h-8" alt={item.alt} src={item.icon} />
+    <TooltipProvider>
+      <section className="flex flex-col items-start gap-2.5 pb-8">
+        <div className="flex w-full justify-between gap-4">
+          {overviewData.map((item, index) => (
+            index === 0 ? (
+              <Tooltip key={item.id} open={showTooltip} onOpenChange={setShowTooltip}>
+                <TooltipTrigger asChild>
+                  <Card
+                    className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
+                    onClick={() => setShowTooltip(!showTooltip)}
+                  >
+                    <CardContent className="flex flex-col items-center h-full p-0 pt-3">
+                      <img className="w-8 h-8" alt={item.alt} src={item.icon} />
 
-              <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
-                <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                  {item.value}
-                </div>
+                      <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
+                        <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                          {item.value}
+                        </div>
 
-                <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                  {item.description}
-                </div>
-              </div>
+                        <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                          {item.description}
+                        </div>
+                      </div>
 
-              <Button
-                variant="link"
-                className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
+                      <Button
+                        variant="link"
+                        className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
+                      >
+                        Methodology
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[300px] p-4 bg-white border border-gray-200 rounded-lg shadow-lg">
+                  <div className="text-sm text-gray-800">
+                    <p className="font-semibold mb-2">Methodology</p>
+                    <p>
+                      This number represents buildings identified through field research and community reporting. 
+                      Data is collected using standardized criteria including visible deterioration, 
+                      vacancy status, and structural condition assessments.
+                    </p>
+                  </div>
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <Card
+                key={item.id}
+                className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white"
               >
-                Methodology
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </section>
+                <CardContent className="flex flex-col items-center h-full p-0 pt-3">
+                  <img className="w-8 h-8" alt={item.alt} src={item.icon} />
+
+                  <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
+                    <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                      {item.value}
+                    </div>
+
+                    <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                      {item.description}
+                    </div>
+                  </div>
+
+                  <Button
+                    variant="link"
+                    className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
+                  >
+                    Methodology
+                  </Button>
+                </CardContent>
+              </Card>
+            )
+          ))}
+        </div>
+      </section>
+    </TooltipProvider>
   );
 };
