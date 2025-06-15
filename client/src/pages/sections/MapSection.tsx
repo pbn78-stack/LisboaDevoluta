@@ -56,10 +56,6 @@ export const MapSection = (): JSX.Element => {
                 </span>
                 .
               </p>
-
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                {/* Empty paragraph preserved from original code */}
-              </p>
             </div>
           </div>
         </CardContent>
