@@ -83,8 +83,10 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
 
           // Add click listener to marker
           if (marker.buildingData && onMarkerClick) {
-            googleMarker.addListener('click', () => {
+            googleMarker.addListener('click', (event: google.maps.MapMouseEvent) => {
               onMarkerClick(marker.buildingData!);
+              // Prevent map from moving or changing zoom when clicking markers
+              event.stop();
             });
           }
         });
@@ -94,19 +96,11 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       if (onClick && !showCenterPin) {
         mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
           if (event.latLng) {
-            const currentZoom = mapInstanceRef.current?.getZoom();
             const lat = event.latLng.lat();
             const lng = event.latLng.lng();
             onClick({ lat, lng });
             
-            // Maintain zoom level after click
-            setTimeout(() => {
-              if (mapInstanceRef.current && currentZoom) {
-                mapInstanceRef.current.setZoom(currentZoom);
-              }
-            }, 50);
-            
-            // Prevent zoom reset by stopping event propagation
+            // Prevent any default map behavior
             event.stop();
           }
         });
