@@ -174,6 +174,9 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         // Use default Google Maps pin for user-placed locations
         title: 'Selected Location'
       });
+      
+      // Do not move the map to the selected location - keep current view
+      // The marker will appear at the clicked location without repositioning the map
     }
   }, [selectedLocation]);
 
