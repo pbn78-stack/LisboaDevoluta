@@ -51,10 +51,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
       <Card className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-hidden">
         <CardContent className="p-0">
           {/* Header with close button */}
-          <div className="flex justify-between items-center p-4 border-b">
-            <h3 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
-              Building Details
-            </h3>
+          <div className="flex justify-end items-center p-4">
             <Button
               variant="ghost"
               size="sm"
@@ -66,7 +63,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
           </div>
 
           {/* Photo carousel */}
-          <div className="relative h-64 bg-gray-100">
+          <div className="relative h-80 bg-gray-100">
             {buildingData.photos.length > 0 ? (
               <>
                 <img
@@ -154,6 +151,22 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                 </p>
               </div>
             )}
+          </div>
+
+          {/* Bottom action buttons */}
+          <div className="flex justify-between items-center p-4 border-t">
+            <Button
+              variant="outline"
+              className="text-red-600 border-red-600 hover:bg-red-50"
+            >
+              Report
+            </Button>
+            <Button
+              onClick={onClose}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Got it
+            </Button>
           </div>
         </CardContent>
       </Card>
