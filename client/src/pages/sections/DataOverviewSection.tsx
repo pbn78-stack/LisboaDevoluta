@@ -39,7 +39,7 @@ export const DataOverviewSection = (): JSX.Element => {
         <div className="flex w-full justify-between gap-4">
           {overviewData.map((item, index) => (
             index === 0 ? (
-              <Tooltip key={item.id} open={showTooltip} onOpenChange={setShowTooltip}>
+              <Tooltip key={item.id} open={showTooltip}>
                 <TooltipTrigger asChild>
                   <Card
                     className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
@@ -70,20 +70,24 @@ export const DataOverviewSection = (): JSX.Element => {
                 <TooltipContent 
                   side="bottom" 
                   className="max-w-[350px] p-6 bg-white border border-gray-200 rounded-2xl shadow-lg"
+                  onPointerDownOutside={() => setShowTooltip(false)}
                 >
                   <div className="text-gray-800">
                     <h3 className="font-bold text-lg mb-3 text-black">Users marked 1217 buildings</h3>
                     <p className="text-sm leading-relaxed mb-4">
                       Each marked building requires verification by our project team to ensure accurate data.
                     </p>
-                    <button className="text-sm font-medium underline text-gray-700 hover:text-gray-900">
+                    <button 
+                      className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
+                      onClick={() => setShowTooltip(false)}
+                    >
                       Okay, got it!
                     </button>
                   </div>
                 </TooltipContent>
               </Tooltip>
             ) : index === 1 ? (
-              <Tooltip key={item.id} open={showSecondTooltip} onOpenChange={setShowSecondTooltip}>
+              <Tooltip key={item.id} open={showSecondTooltip}>
                 <TooltipTrigger asChild>
                   <Card
                     className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
@@ -114,20 +118,24 @@ export const DataOverviewSection = (): JSX.Element => {
                 <TooltipContent 
                   side="bottom" 
                   className="max-w-[350px] p-6 bg-white border border-gray-200 rounded-2xl shadow-lg"
+                  onPointerDownOutside={() => setShowSecondTooltip(false)}
                 >
                   <div className="text-gray-800">
                     <h3 className="font-bold text-lg mb-3 text-black">Estimated Residents</h3>
                     <p className="text-sm leading-relaxed mb-4">
                       The potential number of residents living in these buildings is calculated by approximating household size and the number of apartments in each building, using local averages and data from nearby buildings.
                     </p>
-                    <button className="text-sm font-medium underline text-gray-700 hover:text-gray-900">
+                    <button 
+                      className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
+                      onClick={() => setShowSecondTooltip(false)}
+                    >
                       Okay, got it!
                     </button>
                   </div>
                 </TooltipContent>
               </Tooltip>
             ) : (
-              <Tooltip key={item.id} open={showThirdTooltip} onOpenChange={setShowThirdTooltip}>
+              <Tooltip key={item.id} open={showThirdTooltip}>
                 <TooltipTrigger asChild>
                   <Card
                     className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
@@ -158,13 +166,17 @@ export const DataOverviewSection = (): JSX.Element => {
                 <TooltipContent 
                   side="bottom" 
                   className="max-w-[350px] p-6 bg-white border border-gray-200 rounded-2xl shadow-lg"
+                  onPointerDownOutside={() => setShowThirdTooltip(false)}
                 >
                   <div className="text-gray-800">
                     <h3 className="font-bold text-lg mb-3 text-black">Why Restoration Saves CO₂</h3>
                     <p className="text-sm leading-relaxed mb-4">
                       Restoring buildings, instead constructing new ones, can save thousands of tons of CO₂ by reusing materials and infrastructure. This avoids emissions from new construction and reduces the need for additional roads and utilities. Estimates are based on each ruin's condition.
                     </p>
-                    <button className="text-sm font-medium underline text-gray-700 hover:text-gray-900">
+                    <button 
+                      className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
+                      onClick={() => setShowThirdTooltip(false)}
+                    >
                       Okay, got it!
                     </button>
                   </div>
