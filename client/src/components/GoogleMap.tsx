@@ -137,5 +137,5 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     }
   }, [selectedLocation]);
 
-  return <div ref={mapRef} className="w-full h-full" style={{ minHeight: '400px' }} />;
+  return <div ref={mapRef} className="w-full h-full" />;
 };
