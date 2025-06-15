@@ -127,10 +127,7 @@ export const MarkLocationPage: React.FC = () => {
         {selectedLocation && (
           <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
             <Button
-              onClick={() => {
-                console.log("Location marked:", selectedLocation);
-                navigate("/");
-              }}
+              onClick={handleMarkLocation}
               className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
             >
               MARK THE LOCATION
@@ -138,18 +135,6 @@ export const MarkLocationPage: React.FC = () => {
           </div>
         )}
       </div>
-
-      {/* Floating action button - only show when location is selected */}
-      {selectedLocation && (
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-          <Button
-            onClick={handleMarkLocation}
-            className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
-          >
-            MARK THE LOCATION
-          </Button>
-        </div>
-      )}
     </div>
   );
 };

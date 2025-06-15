@@ -87,8 +87,8 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         });
       }
 
-      // Add click listener to map if onClick prop is provided
-      if (onClick) {
+      // Add click listener to map if onClick prop is provided and not using center pin
+      if (onClick && !showCenterPin) {
         mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
           if (event.latLng) {
             const lat = event.latLng.lat();
