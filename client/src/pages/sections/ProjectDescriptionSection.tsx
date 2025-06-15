@@ -69,4 +69,3 @@ export const ProjectDescriptionSection = (): JSX.Element => {
     </section>
   );
 };
-`
