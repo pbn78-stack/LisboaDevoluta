@@ -126,20 +126,19 @@ export const MarkLocationPage: React.FC = () => {
   return (
     <div className="bg-amber-50 min-h-screen flex flex-col">
       {/* Header */}
-      <header className="flex items-center justify-between p-4 bg-white shadow-sm">
+      <header className="flex items-center justify-between p-4 shadow-sm" style={{ backgroundColor: '#FFFBEB' }}>
         <Button
           variant="ghost"
           size="sm"
           onClick={() => navigate('/')}
-          className="flex items-center gap-2"
+          className="flex items-center"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back
         </Button>
-        <h1 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
+        <h1 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black text-center flex-1">
           Mark the Exact Building Location
         </h1>
-        <div className="w-16"></div> {/* Spacer for centering */}
+        <div className="w-8"></div> {/* Spacer for centering */}
       </header>
 
       {/* Map container */}
