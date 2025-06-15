@@ -58,7 +58,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
 
       try {
         mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
-          center,
+          center: userLocation || center,
           zoom,
           styles: [
             {
@@ -123,7 +123,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       (window as any).initGoogleMap = initMap;
       document.head.appendChild(script);
     }
-  }, [center, zoom]); // Only re-initialize if center or zoom changes (for initial load)
+  }, [center, zoom, userLocation]); // Re-initialize when user location becomes available
 
   // Handle building markers separately
   useEffect(() => {
