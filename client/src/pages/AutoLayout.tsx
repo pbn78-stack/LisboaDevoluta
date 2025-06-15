@@ -184,7 +184,6 @@ export const AutoLayout = (): JSX.Element => {
             <Button
               variant="ghost"
               className="h-auto p-0 bg-transparent hover:bg-transparent"
-              onClick={() => navigate('/mark-location')}
             >
               <span className="[font-family:'Work_Sans',Helvetica] font-bold text-colors-black text-lg text-center tracking-[0] leading-normal whitespace-nowrap">
                 CONTRIBUTE RUIN
