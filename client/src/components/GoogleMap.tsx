@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef } from 'react';
 
 interface BuildingData {
@@ -45,7 +44,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         console.error('Map container ref not available');
         return;
       }
-      
+
       if (!window.google) {
         console.error('Google Maps API not loaded');
         return;
@@ -99,7 +98,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
             const lat = event.latLng.lat();
             const lng = event.latLng.lng();
             onClick({ lat, lng });
-            
+
             // Prevent any default map behavior
             event.stop();
           }
@@ -146,7 +145,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=initGoogleMap`;
       script.async = true;
       script.defer = true;
-      
+
       script.onerror = (error) => {
         console.error('Failed to load Google Maps API:', error);
       };
@@ -154,7 +153,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       (window as any).initGoogleMap = initMap;
       document.head.appendChild(script);
     }
-  }, [center, zoom, markers]);
+  }, [markers]);
 
   // Handle selected location marker
   useEffect(() => {
@@ -174,7 +173,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         // Use default Google Maps pin for user-placed locations
         title: 'Selected Location'
       });
-      
+
       // Do not move the map to the selected location - keep current view
       // The marker will appear at the clicked location without repositioning the map
     }

@@ -101,7 +101,7 @@ export const ContributeRuinPage: React.FC = () => {
         {/* Map container - fills remaining space */}
         <div className="flex-1 relative">
           <GoogleMap
-            center={userLocation || { lat: 38.7223, lng: -9.1393 }}
+            center={{ lat: 38.7223, lng: -9.1393 }}
             zoom={15}
             markers={markers}
             onClick={setSelectedLocation}
