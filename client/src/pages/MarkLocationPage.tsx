@@ -104,7 +104,7 @@ export const MarkLocationPage: React.FC = () => {
       </header>
 
       {/* Map container */}
-      <div className="flex-1 relative">
+      <div className="flex-1 relative" style={{ minHeight: '400px' }}>
         <GoogleMap
           center={userLocation || { lat: 38.7223, lng: -9.1393 }}
           zoom={15}

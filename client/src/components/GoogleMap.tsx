@@ -34,19 +34,32 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
 
   useEffect(() => {
     const initMap = () => {
-      if (!mapRef.current || !window.google) return;
+      if (!mapRef.current) {
+        console.error('Map container ref not available');
+        return;
+      }
+      
+      if (!window.google) {
+        console.error('Google Maps API not loaded');
+        return;
+      }
 
-      mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
-        center,
-        zoom,
-        styles: [
-          {
-            featureType: "poi",
-            elementType: "labels",
-            stylers: [{ visibility: "off" }]
-          }
-        ]
-      });
+      try {
+        mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
+          center,
+          zoom,
+          styles: [
+            {
+              featureType: "poi",
+              elementType: "labels",
+              stylers: [{ visibility: "off" }]
+            }
+          ]
+        });
+        console.log('Map initialized successfully');
+      } catch (error) {
+        console.error('Error initializing map:', error);
+      }
 
       // Add markers if provided
       if (markers.length > 0) {
@@ -90,6 +103,10 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=initGoogleMap`;
       script.async = true;
       script.defer = true;
+      
+      script.onerror = (error) => {
+        console.error('Failed to load Google Maps API:', error);
+      };
 
       (window as any).initGoogleMap = initMap;
       document.head.appendChild(script);
@@ -120,5 +137,5 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     }
   }, [selectedLocation]);
 
-  return <div ref={mapRef} className="w-full h-full" />;
+  return <div ref={mapRef} className="w-full h-full" style={{ minHeight: '400px' }} />;
 };
