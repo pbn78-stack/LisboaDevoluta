@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import { GoogleMap } from '@/components/GoogleMap';
 
 export const MarkLocationPage: React.FC = () => {
   const navigate = useNavigate();
@@ -11,6 +12,44 @@ export const MarkLocationPage: React.FC = () => {
   const markerRef = useRef<google.maps.Marker | null>(null);
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
+
+  // Sample building data - same as used in the main page
+  const buildingsData = [
+    {
+      id: "1",
+      address: "Rua Augusta, 123, Lisbon",
+      photos: ["/figmaAssets/image-21.png", "/figmaAssets/image-22.png"],
+      dateAdded: "15 Jun 2025",
+      timeAdded: "14:30",
+      comments: "Large building with potential for 20+ apartments",
+      coordinates: { lat: 38.7223, lng: -9.1393 }
+    },
+    {
+      id: "2", 
+      address: "Avenida da Liberdade, 456, Lisbon",
+      photos: ["/figmaAssets/image.png"],
+      dateAdded: "14 Jun 2025",
+      timeAdded: "16:45",
+      comments: "Historic building requiring restoration",
+      coordinates: { lat: 38.7250, lng: -9.1400 }
+    },
+    {
+      id: "3",
+      address: "Rua do Carmo, 789, Lisbon", 
+      photos: ["/figmaAssets/1000015747-1.png"],
+      dateAdded: "13 Jun 2025",
+      timeAdded: "10:15",
+      comments: "Small residential building with garden",
+      coordinates: { lat: 38.7200, lng: -9.1350 }
+    }
+  ];
+
+  const markers = buildingsData.map(building => ({
+    lat: building.coordinates.lat,
+    lng: building.coordinates.lng,
+    title: building.address,
+    buildingData: building
+  }));
 
   useEffect(() => {
     // Get user's current location
@@ -46,52 +85,6 @@ export const MarkLocationPage: React.FC = () => {
     }
   }, [userLocation]);
 
-  const initMap = () => {
-    if (!mapRef.current || !window.google || !userLocation) return;
-
-    mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
-      center: userLocation,
-      zoom: 18,
-      styles: [
-        {
-          featureType: "poi",
-          elementType: "labels",
-          stylers: [{ visibility: "off" }]
-        }
-      ]
-    });
-
-    // Create draggable marker
-    markerRef.current = new window.google.maps.Marker({
-      position: userLocation,
-      map: mapInstanceRef.current,
-      draggable: true,
-      icon: {
-        url: '/figmaAssets/map-pin-6.png',
-        scaledSize: new window.google.maps.Size(40, 40)
-      }
-    });
-
-    // Add click listener to map to move marker
-    mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
-      const newPosition = {
-        lat: event.latLng!.lat(),
-        lng: event.latLng!.lng()
-      };
-      setSelectedLocation(newPosition);
-      markerRef.current?.setPosition(newPosition);
-    });
-
-    // Add drag listener to marker
-    markerRef.current.addListener('dragend', (event: google.maps.MapMouseEvent) => {
-      const newPosition = {
-        lat: event.latLng!.lat(),
-        lng: event.latLng!.lng()
-      };
-      setSelectedLocation(newPosition);
-    });
-  };
-
   const handleMarkLocation = () => {
     if (selectedLocation) {
       // Here you would typically save the location or navigate to next step
@@ -100,29 +93,6 @@ export const MarkLocationPage: React.FC = () => {
       navigate('/');
     }
   };
-
-  const loadGoogleMapsScript = () => {
-    if (window.google && window.google.maps) {
-      return Promise.resolve();
-    }
-
-    return new Promise<void>((resolve) => {
-      const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w`;
-      script.async = true;
-      script.defer = true;
-      script.onload = () => resolve();
-      document.head.appendChild(script);
-    });
-  };
-
-  useEffect(() => {
-    if (userLocation) {
-      loadGoogleMapsScript().then(() => {
-        initMap();
-      });
-    }
-  }, [userLocation]);
 
   return (
     <div className="bg-amber-50 min-h-screen flex flex-col">
@@ -144,10 +114,14 @@ export const MarkLocationPage: React.FC = () => {
 
       {/* Map container */}
       <div className="flex-1 relative">
-        <div ref={mapRef} className="w-full h-full" />
+        <GoogleMap
+          center={userLocation || { lat: 38.7223, lng: -9.1393 }}
+          zoom={15}
+          markers={markers}
+        />
         
         {/* Instruction overlay */}
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs mx-4">
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs mx-4 z-10">
           <div className="flex items-center gap-2 text-sm">
             <MapPin className="h-4 w-4 text-blue-600" />
             <span className="font-['Work_Sans',Helvetica] text-gray-700">
