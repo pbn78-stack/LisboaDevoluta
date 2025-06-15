@@ -59,21 +59,18 @@ export const MarkLocationPage: React.FC = () => {
             lng: position.coords.longitude
           };
           setUserLocation(location);
-          setSelectedLocation(location);
         },
         (error) => {
           console.error('Error getting location:', error);
           // Default to Lisbon if location access is denied
           const defaultLocation = { lat: 38.7223, lng: -9.1393 };
           setUserLocation(defaultLocation);
-          setSelectedLocation(defaultLocation);
         }
       );
     } else {
       // Default to Lisbon if geolocation is not supported
       const defaultLocation = { lat: 38.7223, lng: -9.1393 };
       setUserLocation(defaultLocation);
-      setSelectedLocation(defaultLocation);
     }
   }, []);
 
@@ -112,6 +109,8 @@ export const MarkLocationPage: React.FC = () => {
           center={userLocation || { lat: 38.7223, lng: -9.1393 }}
           zoom={15}
           markers={markers}
+          onClick={setSelectedLocation}
+          selectedLocation={selectedLocation}
         />
         
         {/* Instruction overlay */}
@@ -125,16 +124,17 @@ export const MarkLocationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating action button */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-        <Button
-          onClick={handleMarkLocation}
-          disabled={!selectedLocation}
-          className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
-        >
-          MARK THE LOCATION
-        </Button>
-      </div>
+      {/* Floating action button - only show when location is selected */}
+      {selectedLocation && (
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+          <Button
+            onClick={handleMarkLocation}
+            className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
+          >
+            MARK THE LOCATION
+          </Button>
+        </div>
+      )}
     </div>
   );
 };
