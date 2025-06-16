@@ -116,7 +116,37 @@ export const AutoLayout = (): JSX.Element => {
           </div>
 
           <MapSection />
-          <ContactSection />
+          {/* Contact Us Section - Enhanced styling */}
+          <section className="flex flex-col items-center gap-6 pt-12 pb-8 px-6 w-full bg-white">
+            <div className="flex flex-col items-center gap-4 max-w-[342px] w-full">
+              <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
+                CONTACT US
+              </h2>
+              
+              <div className="flex flex-col items-center gap-6 w-full">
+                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg">
+                  <img
+                    className="w-10 h-10 filter brightness-0 invert"
+                    src="/figmaAssets/Instagram.png"
+                    alt="Instagram"
+                  />
+                </div>
+                
+                <div className="text-center">
+                  <p className="font-['Work_Sans',Helvetica] font-semibold text-lg text-black mb-2">
+                    Get in touch with us
+                  </p>
+                  <a 
+                    href="mailto:info@lisboadevoluta.org"
+                    className="font-['Work_Sans',Helvetica] font-normal text-blue-600 hover:text-blue-800 text-base underline transition-colors"
+                  >
+                    info@lisboadevoluta.org
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <ContributeRuinSection />
 
           {/* Partners section */}
@@ -138,6 +168,10 @@ export const AutoLayout = (): JSX.Element => {
                       src="/figmaAssets/JUST A CHANGE.png" 
                       alt="Just A Change Logo" 
                       className="w-10 h-10 object-contain"
+                      onError={(e) => {
+                        console.error('Image failed to load:', e);
+                        e.currentTarget.style.display = 'none';
+                      }}
                     />
                   </div>
                   <span className="font-['Work_Sans',Helvetica] font-semibold text-[17.5px] text-center text-white">
