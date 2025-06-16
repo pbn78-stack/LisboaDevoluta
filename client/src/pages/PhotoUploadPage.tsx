@@ -1,14 +1,13 @@
-
 import React, { useState, useRef } from 'react';
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Camera, Image, X } from "lucide-react";
+import { ArrowLeft, Camera, Plus } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 
 export const PhotoUploadPage: React.FC = () => {
   const navigate = useNavigate();
   const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
+  const [comments, setComments] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
@@ -25,32 +24,16 @@ export const PhotoUploadPage: React.FC = () => {
     }
   };
 
-  const handleCameraCapture = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files;
-    if (files && files[0]) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          setUploadedPhotos(prev => [...prev, e.target!.result as string]);
-        }
-      };
-      reader.readAsDataURL(files[0]);
-    }
-  };
-
-  const removePhoto = (index: number) => {
-    setUploadedPhotos(prev => prev.filter((_, i) => i !== index));
-  };
-
   const handleSubmit = () => {
     console.log('Photos uploaded:', uploadedPhotos);
-    // Here you would typically upload the photos to your backend
+    console.log('Comments:', comments);
+    // Here you would typically upload the photos and comments to your backend
     navigate('/');
   };
 
   return (
-    <div className="bg-amber-50 min-h-screen flex flex-col">
-      <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative min-h-screen flex flex-col">
+    <div className="bg-amber-50 h-screen flex flex-col">
+      <div className="bg-amber-50 w-full max-w-[390px] mx-auto h-full flex flex-col">
         {/* Header */}
         <header className="flex items-center justify-between p-4 pt-9 bg-amber-50 z-10">
           <Button
@@ -62,94 +45,79 @@ export const PhotoUploadPage: React.FC = () => {
             <ArrowLeft className="h-6 w-6" />
           </Button>
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-            ADD PHOTOS
+            Add Photo
           </h1>
           <div className="w-10" /> {/* Spacer for centering */}
         </header>
 
         {/* Content */}
-        <div className="flex-1 p-4 flex flex-col">
-          {/* Instructions */}
-          <div className="text-center mb-6">
-            <p className="font-['Work_Sans',Helvetica] text-gray-700 text-sm">
-              Add photos of the building to help others identify it
-            </p>
-          </div>
+        <div className="flex-1 p-4 flex flex-col gap-6">
+          {/* Photos Section */}
+          <div className="bg-white rounded-lg p-4">
+            <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-sm mb-3">
+              Photos
+            </h3>
 
-          {/* Photo upload options */}
-          <div className="space-y-4 mb-6">
-            {/* Camera capture button */}
-            <Button
-              onClick={() => cameraInputRef.current?.click()}
-              className="w-full bg-white hover:bg-gray-50 text-black border-2 border-gray-300 py-6 rounded-lg flex items-center justify-center gap-3"
-            >
-              <Camera className="h-6 w-6" />
-              <span className="font-['Work_Sans',Helvetica] font-semibold">Take Photo</span>
-            </Button>
-
-            {/* Gallery selection button */}
-            <Button
-              onClick={() => fileInputRef.current?.click()}
-              className="w-full bg-white hover:bg-gray-50 text-black border-2 border-gray-300 py-6 rounded-lg flex items-center justify-center gap-3"
-            >
-              <Image className="h-6 w-6" />
-              <span className="font-['Work_Sans',Helvetica] font-semibold">Choose from Gallery</span>
-            </Button>
-          </div>
-
-          {/* Photo preview grid */}
-          {uploadedPhotos.length > 0 && (
-            <div className="mb-6">
-              <h3 className="font-['Work_Sans',Helvetica] font-semibold text-lg mb-3">
-                Photos ({uploadedPhotos.length})
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
+            {uploadedPhotos.length > 0 ? (
+              <div className="grid grid-cols-3 gap-2 mb-4">
                 {uploadedPhotos.map((photo, index) => (
                   <div key={index} className="relative">
                     <img
                       src={photo}
                       alt={`Uploaded photo ${index + 1}`}
-                      className="w-full h-32 object-cover rounded-lg border-2 border-gray-200"
+                      className="w-full h-20 object-cover rounded-lg border border-gray-200"
                     />
-                    <Button
-                      onClick={() => removePhoto(index)}
-                      className="absolute -top-2 -right-2 h-6 w-6 p-0 bg-red-500 hover:bg-red-600 text-white rounded-full"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
                   </div>
                 ))}
               </div>
-            </div>
-          )}
+            ) : null}
 
-          {/* Submit button */}
-          <div className="mt-auto">
-            <Button
-              onClick={handleSubmit}
-              disabled={uploadedPhotos.length === 0}
-              className="w-full bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-4 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+            {/* Add photo button */}
+            <div 
+              onClick={() => fileInputRef.current?.click()}
+              className="border-2 border-dashed border-gray-300 rounded-lg p-8 flex flex-col items-center justify-center cursor-pointer hover:border-gray-400 transition-colors"
             >
-              SUBMIT BUILDING ({uploadedPhotos.length} photo{uploadedPhotos.length !== 1 ? 's' : ''})
-            </Button>
+              <Camera className="h-8 w-8 text-gray-400 mb-2" />
+              <span className="font-['Work_Sans',Helvetica] text-gray-500 text-sm text-center">
+                Tap to add photos
+              </span>
+              <span className="font-['Work_Sans',Helvetica] text-gray-400 text-xs text-center mt-1">
+                Multiple photos can be selected
+              </span>
+            </div>
+          </div>
+
+          {/* Comments Section */}
+          <div className="bg-white rounded-lg p-4">
+            <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-sm mb-3">
+              Comments
+            </h3>
+            <textarea
+              value={comments}
+              onChange={(e) => setComments(e.target.value)}
+              placeholder="Add any additional information about the ruin..."
+              className="w-full h-24 p-3 border border-gray-200 rounded-lg resize-none font-['Work_Sans',Helvetica] text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-gray-400"
+            />
           </div>
         </div>
 
-        {/* Hidden file inputs */}
+        {/* Submit button - fixed at bottom */}
+        <div className="p-4">
+          <Button
+            onClick={handleSubmit}
+            className="w-full h-16 bg-[#ffbc12] hover:bg-[#e6a610] text-black rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg"
+          >
+            SUBMIT RUIN
+          </Button>
+        </div>
+
+        {/* Hidden file input */}
         <input
           ref={fileInputRef}
           type="file"
           accept="image/*"
           multiple
           onChange={handleFileUpload}
-          className="hidden"
-        />
-        <input
-          ref={cameraInputRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={handleCameraCapture}
           className="hidden"
         />
       </div>
