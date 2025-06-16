@@ -66,6 +66,9 @@ const translations: Record<Language, Record<string, string>> = {
     // Photo upload page
     'photo.title': 'ADICIONAR FOTOS',
     'photo.upload': 'Carregue fotos para documentar este edifício',
+    'photo.photos': 'Fotos',
+    'photo.take': 'Tirar uma foto',
+    'photo.gallery': 'Adicionar da galeria',
     'photo.comments': 'Comentários',
     'photo.comments.placeholder': 'Adicione comentários sobre o edifício...',
     
@@ -134,6 +137,9 @@ const translations: Record<Language, Record<string, string>> = {
     // Photo upload page
     'photo.title': 'ADD PHOTOS',
     'photo.upload': 'Upload photos to document this building',
+    'photo.photos': 'Photos',
+    'photo.take': 'Take a photo',
+    'photo.gallery': 'Add from gallery',
     'photo.comments': 'Comments',
     'photo.comments.placeholder': 'Add any comments about the building...',
     

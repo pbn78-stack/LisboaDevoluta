@@ -119,7 +119,7 @@ export const PhotoUploadPage: React.FC = () => {
           {/* Photos Section */}
           <div className="bg-white rounded-lg p-6">
             <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-lg mb-4">
-              Photos
+              {t('photo.photos')}
             </h3>
 
             {/* Photo options - side by side */}
@@ -152,7 +152,7 @@ export const PhotoUploadPage: React.FC = () => {
               >
                 <Camera className="h-8 w-8 text-gray-400 mb-2" />
                 <span className="font-['Work_Sans',Helvetica] text-gray-500 text-sm text-center">
-                  Take a photo
+                  {t('photo.take')}
                 </span>
               </div>
 
@@ -163,7 +163,7 @@ export const PhotoUploadPage: React.FC = () => {
               >
                 <Plus className="h-8 w-8 text-gray-400 mb-2" />
                 <span className="font-['Work_Sans',Helvetica] text-gray-500 text-sm text-center">
-                  Add from gallery
+                  {t('photo.gallery')}
                 </span>
               </div>
             </div>
