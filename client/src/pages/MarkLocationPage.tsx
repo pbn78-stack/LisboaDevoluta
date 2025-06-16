@@ -77,7 +77,7 @@ export const MarkLocationPage: React.FC = () => {
   const handleMarkLocation = () => {
     if (selectedLocation) {
       console.log('Selected location:', selectedLocation);
-      navigate('/');
+      navigate('/upload-photos');
     }
   };
 
