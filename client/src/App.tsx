@@ -11,14 +11,20 @@ import { PhotoUploadPage } from './pages/PhotoUploadPage';
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<AutoLayout />} />
-        <Route path="/contribute" element={<ContributeRuinPage />} />
-          <Route path="/mark-location" element={<MarkLocationPage />} />
-          <Route path="/upload-photos" element={<PhotoUploadPage />} />
-      </Routes>
-    </Router>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Router>
+          <Routes>
+            <Route path="/" element={<AutoLayout />} />
+            <Route path="/contribute" element={<ContributeRuinPage />} />
+            <Route path="/mark-location" element={<MarkLocationPage />} />
+            <Route path="/upload-photos" element={<PhotoUploadPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <Toaster />
+        </Router>
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 }
 
