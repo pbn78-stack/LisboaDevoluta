@@ -100,9 +100,9 @@ export const DataOverviewSection = (): JSX.Element => {
                   onPointerDownOutside={() => setShowTooltip(false)}
                 >
                   <div className="text-gray-800">
-                    <h3 className="font-bold text-lg mb-3 text-black">Approved Buildings</h3>
+                    <h3 className="font-bold text-lg mb-3 text-black">Users marked {calculatedData.markedBuildings} buildings</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      This shows the number of buildings that have been marked by users and approved by our admin team. Each building undergoes verification to ensure accurate data.
+                      Each marked building requires verification by our project team to ensure accurate data.
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
