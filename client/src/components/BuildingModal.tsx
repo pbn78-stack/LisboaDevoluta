@@ -163,7 +163,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             </Button>
             <Button
               onClick={onClose}
-              className="bg-blue-600 hover:bg-blue-700 text-white"
+              className="bg-black hover:bg-gray-800 text-white"
             >
               Got it
             </Button>
