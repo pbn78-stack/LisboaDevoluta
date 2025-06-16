@@ -145,6 +145,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Debug route to check database contents
+  app.get("/api/debug/buildings", async (req, res) => {
+    try {
+      const { debugDatabase } = await import("./debug");
+      const result = await debugDatabase();
+      res.json(result);
+    } catch (error) {
+      res.status(500).json({ error: "Debug failed" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
