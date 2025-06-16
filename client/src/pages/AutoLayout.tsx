@@ -20,6 +20,7 @@ export const AutoLayout = (): JSX.Element => {
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
   const [approvedBuildingData, setApprovedBuildingData] = useState<any[]>([]);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showCopiedMessage, setShowCopiedMessage] = useState(false);
 
   // Check for successful submission on component mount
   useEffect(() => {
@@ -136,18 +137,26 @@ export const AutoLayout = (): JSX.Element => {
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
                 {t('contact.title')}
               </h2>
-              <Button
-                onClick={() => {
-                  navigator.clipboard.writeText(t('contact.email'));
-                  // Optional: You could add a toast notification here to confirm the copy
-                }}
-                className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-['Work_Sans',Helvetica] font-semibold px-12 py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
-              >
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
-                </svg>
-                {t('contact.email')}
-              </Button>
+              <div className="relative w-full">
+                <Button
+                  onClick={() => {
+                    navigator.clipboard.writeText(t('contact.email'));
+                    setShowCopiedMessage(true);
+                    setTimeout(() => setShowCopiedMessage(false), 2000);
+                  }}
+                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-['Work_Sans',Helvetica] font-semibold px-12 py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
+                >
+                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                  </svg>
+                  {t('contact.email')}
+                </Button>
+                {showCopiedMessage && (
+                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 bg-black text-white px-3 py-1 rounded text-sm">
+                    Copied
+                  </div>
+                )}
+              </div>
             </div>
           </section>
 
@@ -155,7 +164,7 @@ export const AutoLayout = (): JSX.Element => {
           <section className="flex flex-col items-center gap-3 pt-3 pb-8 px-6 w-full">
             <div className="flex flex-col items-center gap-6 max-w-[342px] w-full">
               <Button
-                onClick={() => window.open('https://instagram.com', '_blank')}
+                onClick={() => window.open('https://www.instagram.com/lisboadevoluta', '_blank')}
                 className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-['Work_Sans',Helvetica] font-semibold px-12 py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
