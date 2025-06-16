@@ -52,7 +52,7 @@ export const SubmitBuildingPage: React.FC = () => {
     try {
       const buildingData = {
         address,
-        coordinates: { lat: 38.7223, lng: -9.1393 }, // Default coordinates for Lisbon
+        coordinates: selectedLocation || coordinates, // Use selected location or current location
         photos: [],
         comments: comments || undefined,
       };
@@ -128,7 +128,10 @@ export const SubmitBuildingPage: React.FC = () => {
                   center={userLocation || { lat: 38.7223, lng: -9.1393 }}
                   zoom={15}
                   markers={[]}
-                  onClick={setSelectedLocation}
+                  onClick={(location) => {
+                    setSelectedLocation(location);
+                    setCoordinates(location);
+                  }}
                   selectedLocation={selectedLocation}
                   userLocation={userLocation}
                 />
