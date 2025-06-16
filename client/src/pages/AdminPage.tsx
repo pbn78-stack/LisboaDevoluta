@@ -7,6 +7,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { AdminLogin } from '@/components/AdminLogin';
 
 interface BuildingData {
   id: string;
