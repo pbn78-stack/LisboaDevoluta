@@ -32,9 +32,12 @@ export const AdminPage: React.FC = () => {
         setLoading(true);
         
         // Fetch pending buildings
+        console.log('Fetching pending buildings...');
         const buildingsResponse = await fetch('/api/buildings/pending');
+        console.log('Buildings response status:', buildingsResponse.status);
         if (buildingsResponse.ok) {
           const buildings = await buildingsResponse.json();
+          console.log('Raw buildings data:', buildings);
           // Transform API data to match component structure
           const transformedBuildings = buildings.map((building: any) => ({
             id: building.id.toString(),
@@ -53,7 +56,10 @@ export const AdminPage: React.FC = () => {
             coordinates: building.coordinates,
             status: building.status
           }));
+          console.log('Transformed buildings:', transformedBuildings);
           setPendingBuildings(transformedBuildings);
+        } else {
+          console.error('Failed to fetch buildings:', buildingsResponse.status);
         }
 
         // Fetch pending reports
