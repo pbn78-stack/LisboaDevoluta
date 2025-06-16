@@ -53,8 +53,8 @@ export const PhotoUploadPage: React.FC = () => {
         {/* Content */}
         <div className="flex-1 p-4 flex flex-col gap-6">
           {/* Photos Section */}
-          <div className="bg-white rounded-lg p-6 flex-1">
-            <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-sm mb-4">
+          <div className="bg-white rounded-lg p-6">
+            <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-lg mb-4">
               Photos
             </h3>
 
@@ -129,15 +129,22 @@ export const PhotoUploadPage: React.FC = () => {
           </div>
 
           {/* Comments Section */}
-          <div className="bg-white rounded-lg p-6 flex-1">
-            <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-sm mb-4">
+          <div className="bg-white rounded-lg p-6">
+            <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-lg mb-4">
               Comments
             </h3>
             <textarea
               value={comments}
-              onChange={(e) => setComments(e.target.value)}
+              onChange={(e) => {
+                setComments(e.target.value);
+                // Auto-resize textarea
+                const textarea = e.target as HTMLTextAreaElement;
+                textarea.style.height = 'auto';
+                textarea.style.height = `${Math.min(textarea.scrollHeight, window.innerHeight - 300)}px`;
+              }}
               placeholder="Add any additional information about the ruin..."
-              className="w-full h-40 p-4 border border-gray-200 rounded-lg resize-none font-['Work_Sans',Helvetica] text-base text-gray-700 placeholder-gray-400 focus:outline-none focus:border-gray-400"
+              className="w-full min-h-[100px] max-h-[calc(100vh-300px)] p-4 border border-gray-200 rounded-lg resize-none font-['Work_Sans',Helvetica] text-base text-gray-700 placeholder-gray-400 focus:outline-none focus:border-gray-400 overflow-y-auto"
+              style={{ height: 'auto' }}
             />
           </div>
         </div>
