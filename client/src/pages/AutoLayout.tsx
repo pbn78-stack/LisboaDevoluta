@@ -131,16 +131,16 @@ export const AutoLayout = (): JSX.Element => {
             </div>
 
             <div className="flex flex-col gap-4 w-full max-w-[342px]">
-              <Card className="rounded-xl border border-gray-200 shadow-sm" style={{ backgroundColor: '#95BC85' }}>
+              <Card className="rounded-xl border border-gray-200 shadow-[0px_8px_16px_4px_rgba(0,0,0,0.15)]" style={{ backgroundColor: '#95BC85' }}>
                 <CardContent className="flex flex-col items-center gap-3 p-6">
                   <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
                     <img 
-                      src="/attached_assets/JUST A CHANGE_1750079701250.webp" 
+                      src="/figmaAssets/JUST A CHANGE.png" 
                       alt="Just A Change Logo" 
                       className="w-10 h-10 object-contain"
                     />
                   </div>
-                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-white">
+                  <span className="font-['Work_Sans',Helvetica] font-semibold text-[17.5px] text-center text-white">
                     JUST A CHANGE
                   </span>
                 </CardContent>
