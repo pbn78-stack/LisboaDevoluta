@@ -7,6 +7,7 @@ export const PhotoUploadPage: React.FC = () => {
   const navigate = useNavigate();
   const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
   const [comments, setComments] = useState<string>('');
+  const [isUploading, setIsUploading] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,6 +31,9 @@ export const PhotoUploadPage: React.FC = () => {
       alert('Please upload at least one photo before submitting.');
       return;
     }
+
+    // Set loading state
+    setIsUploading(true);
 
     try {
       console.log('Photos uploaded:', uploadedPhotos);
@@ -82,6 +86,9 @@ export const PhotoUploadPage: React.FC = () => {
     } catch (error) {
       console.error('Error submitting building:', error);
       alert('An error occurred while submitting the building.');
+    } finally {
+      // Reset loading state
+      setIsUploading(false);
     }
   };
 
@@ -207,14 +214,14 @@ export const PhotoUploadPage: React.FC = () => {
         <div className="p-4">
           <Button
             onClick={handleSubmit}
-            disabled={uploadedPhotos.length === 0}
+            disabled={uploadedPhotos.length === 0 || isUploading}
             className={`w-full h-16 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg ${
-              uploadedPhotos.length === 0 
+              uploadedPhotos.length === 0 || isUploading
                 ? 'bg-gray-300 text-gray-500 cursor-not-allowed hover:bg-gray-300' 
                 : 'bg-[#ffbc12] hover:bg-[#e6a610] text-black'
             }`}
           >
-            {uploadedPhotos.length === 0 ? 'UPLOAD AT LEAST ONE PHOTO' : 'SUBMIT RUIN'}
+            {isUploading ? 'UPLOADING...' : uploadedPhotos.length === 0 ? 'UPLOAD AT LEAST ONE PHOTO' : 'SUBMIT RUIN'}
           </Button>
         </div>
 
