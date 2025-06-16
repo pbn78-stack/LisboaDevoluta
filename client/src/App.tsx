@@ -1,31 +1,28 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { queryClient } from "./lib/queryClient";
+import { Switch, Route } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
 import { AutoLayout } from "./pages/AutoLayout";
+import { ContributeRuinPage } from "./pages/ContributeRuinPage";
 import { MarkLocationPage } from "./pages/MarkLocationPage";
 import { PhotoUploadPage } from "./pages/PhotoUploadPage";
-import { ContributeRuinPage } from "./pages/ContributeRuinPage";
+import { SubmitBuildingPage } from "./pages/SubmitBuildingPage";
 import { AdminPage } from "./pages/AdminPage";
+import NotFound from "./pages/not-found";
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Router>
-          <Routes>
-            <Route path="/" element={<AutoLayout />} />
-            <Route path="/contribute" element={<ContributeRuinPage />} />
-            <Route path="/mark-location" element={<MarkLocationPage />} />
-            <Route path="/upload-photos" element={<PhotoUploadPage />} />
-            <Route path="/admin" element={<AdminPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <Toaster />
-        </Router>
-      </TooltipProvider>
+      <Switch>
+        <Route path="/" component={AutoLayout} />
+        <Route path="/contribute-ruin" component={ContributeRuinPage} />
+        <Route path="/mark-location" component={MarkLocationPage} />
+        <Route path="/upload-photos" component={PhotoUploadPage} />
+        <Route path="/submit-building" component={SubmitBuildingPage} />
+        <Route path="/admin" component={AdminPage} />
+        <Route component={NotFound} />
+      </Switch>
+      <Toaster />
     </QueryClientProvider>
   );
 }
