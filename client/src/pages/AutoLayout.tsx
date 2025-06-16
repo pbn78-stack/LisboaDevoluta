@@ -20,6 +20,7 @@ export const AutoLayout = (): JSX.Element => {
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
   const [approvedBuildingData, setApprovedBuildingData] = useState<any[]>([]);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false); // Added loading state
 
   // Check for successful submission on component mount
   useEffect(() => {
@@ -31,10 +32,11 @@ export const AutoLayout = (): JSX.Element => {
     }
   }, []);
 
-  // Load approved buildings from API
-  React.useEffect(() => {
+  // Fetch approved buildings data
+  useEffect(() => {
     const fetchApprovedBuildings = async () => {
       try {
+        setIsLoading(true);
         const response = await fetch('/api/buildings/approved');
         if (response.ok) {
           const buildings = await response.json();
@@ -58,9 +60,67 @@ export const AutoLayout = (): JSX.Element => {
             co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
           }));
           setApprovedBuildingData(transformedBuildings);
+        } else {
+          console.error('Failed to fetch approved buildings:', response.status, response.statusText);
+          // Retry once after a short delay
+          setTimeout(() => {
+            fetch('/api/buildings/approved')
+              .then(res => res.ok ? res.json() : [])
+              .then(buildings => {
+                  const transformedBuildings = buildings.map((building: any) => ({
+                    id: building.id.toString(),
+                    address: building.address,
+                    photos: building.photos || [],
+                    dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
+                      year: 'numeric', 
+                      month: 'short', 
+                      day: 'numeric' 
+                    }),
+                    timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
+                      hour: '2-digit', 
+                      minute: '2-digit' 
+                    }),
+                    comments: building.comments || '',
+                    coordinates: building.coordinates,
+                    residents: building.estimatedResidents || 0,
+                    co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
+                  }));
+                  setApprovedBuildingData(transformedBuildings);
+              })
+              .catch(err => console.error('Retry failed:', err));
+          }, 1000);
         }
       } catch (error) {
         console.error('Error fetching approved buildings:', error);
+        // Retry once after a short delay
+        setTimeout(() => {
+          fetch('/api/buildings/approved')
+            .then(res => res.ok ? res.json() : [])
+            .then(buildings => {
+                  const transformedBuildings = buildings.map((building: any) => ({
+                    id: building.id.toString(),
+                    address: building.address,
+                    photos: building.photos || [],
+                    dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
+                      year: 'numeric', 
+                      month: 'short', 
+                      day: 'numeric' 
+                    }),
+                    timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
+                      hour: '2-digit', 
+                      minute: '2-digit' 
+                    }),
+                    comments: building.comments || '',
+                    coordinates: building.coordinates,
+                    residents: building.estimatedResidents || 0,
+                    co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
+                  }));
+                  setApprovedBuildingData(transformedBuildings);
+            })
+            .catch(err => console.error('Retry failed:', err));
+        }, 1000);
+      } finally {
+        setIsLoading(false);
       }
     };
 
