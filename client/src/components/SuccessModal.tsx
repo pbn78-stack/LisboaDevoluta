@@ -1,8 +1,8 @@
-
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { X } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface SuccessModalProps {
   isOpen: boolean;
@@ -10,6 +10,8 @@ interface SuccessModalProps {
 }
 
 export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose }) => {
+  const { t } = useLanguage();
+
   if (!isOpen) return null;
 
   const handleInstagramClick = () => {
@@ -35,17 +37,17 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose }) =
           <div className="text-center space-y-4">
             {/* Celebration Icon */}
             <div className="text-6xl mb-4">🎉</div>
-            
+
             {/* Title */}
             <h2 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-              You are helping to improve Lisbon, thank you!
+              {t.successTitle}
             </h2>
-            
+
             {/* Review message */}
             <p className="font-['Work_Sans',Helvetica] text-sm text-gray-600 leading-relaxed">
-              Our project team will review your submission and add it to the map once verified.
+              {t.successMessage}
             </p>
-            
+
             {/* Instagram prompt */}
             <div className="pt-2">
               <p className="font-['Work_Sans',Helvetica] text-sm text-gray-700 mb-3">
