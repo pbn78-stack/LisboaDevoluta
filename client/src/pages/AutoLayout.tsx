@@ -85,11 +85,9 @@ export const AutoLayout = (): JSX.Element => {
               alt="Map pin"
               src="/figmaAssets/map-pin-6.png"
             />
-            <img
-              className="w-[218px] h-[24.58px] object-cover"
-              alt="Element"
-              src="/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png"
-            />
+            <h1 className="text-[20px] font-medium tracking-[0.1em] text-black" style={{ fontFamily: 'Solway, serif', fontWeight: 500 }}>
+              RUINS of LISBON
+            </h1>
           </header>
 
           {/* Main content sections */}
