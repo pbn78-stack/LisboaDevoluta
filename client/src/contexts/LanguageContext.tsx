@@ -27,22 +27,22 @@ const translations: Record<Language, Record<string, string>> = {
     'loading': 'A carregar...',
     
     // Home page
-    'home.title': 'Mapeamento de Edifícios',
+    'home.title': 'Mapeamento das devolutas',
     'home.subtitle': 'Descubra e documente edifícios na sua área',
     
     // Submit building page
-    'submit.title': 'SUBMETER EDIFÍCIO',
+    'submit.title': 'ADICIONA UMA DEVOLUTA',
     'submit.address': 'Morada',
-    'submit.address.placeholder': 'Introduza a morada do edifício',
+    'submit.address.placeholder': 'Introduza a morada da devoluta',
     'submit.location': 'Localização',
     'submit.location.help': 'Toque para selecionar a localização',
     'submit.location.selected': 'Localização selecionada',
     'submit.comments': 'Comentários',
-    'submit.comments.placeholder': 'Descreva a condição do edifício, história ou outros detalhes relevantes',
-    'submit.button': 'Submeter Edifício',
+    'submit.comments.placeholder': 'Descreva a condição da devoluta, história ou outros detalhes relevantes',
+    'submit.button': 'ADICIONA UMA DEVOLUTA',
     'submit.submitting': 'A submeter...',
-    'submit.success': 'Edifício submetido com sucesso! Será revisto por um administrador.',
-    'submit.error': 'Falha ao submeter edifício. Tente novamente.',
+    'submit.success': 'Devoluta submetida com sucesso! Será revista por um administrador.',
+    'submit.error': 'Falha ao submeter devoluta. Tente novamente.',
     
     // Admin page
     'admin.title': 'PORTAL ADMIN',
@@ -67,11 +67,11 @@ const translations: Record<Language, Record<string, string>> = {
     'photo.title': 'Adicionar Foto',
     'photo.upload': 'Carregar Fotos',
     'photo.comments': 'Comentários',
-    'photo.comments.placeholder': 'Adicione comentários sobre as fotos...',
+    'photo.comments.placeholder': 'Adicione comentários sobre a devoluta...',
     
     // Mark location page
     'location.title': 'MARCAR LOCALIZAÇÃO',
-    'location.help': 'Toque no mapa para marcar a localização do edifício',
+    'location.help': 'Toque no mapa para marcar a localização dadevoluta',
     'location.selected': 'Localização selecionada',
     'location.continue': 'Continuar',
     
