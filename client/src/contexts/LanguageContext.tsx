@@ -135,6 +135,30 @@ const translations: Record<Language, Record<string, string>> = {
     'map.importance.para3': 'Reabilitar devolutas pode ser uma solução a longo prazo — especialmente se acompanhada por alterações políticas.',
     'map.importance.para4': 'Atualmente, a câmara não tem uma visão clara do problema e promove a construção massiva na periferia — destruindo ecossistemas, aumentando riscos de cheias e criando habitação cara que não serve a maioria dos cidadãos.',
 
+    // Building Modal
+    'modal.building.address': 'Morada',
+    'modal.building.added.on': 'Adicionado em',
+    'modal.building.comments': 'Comentários',
+    'modal.building.no.photos': 'Sem fotos disponíveis',
+    'modal.building.report': 'Denunciar',
+    'modal.building.got.it': 'Entendi',
+    'modal.report.title': 'Denunciar Edifício',
+    'modal.report.reason': 'Motivo da denúncia',
+    'modal.report.placeholder': 'Por favor descreva por que está a denunciar este edifício...',
+    'modal.report.cancel': 'Cancelar',
+    'modal.report.submit': 'Submeter Denúncia',
+    'modal.report.submitting': 'A submeter...',
+    'modal.report.success': 'Denúncia submetida com sucesso. Obrigado pelo seu feedback.',
+    'modal.report.error.reason': 'Por favor introduza um motivo para denunciar este edifício.',
+    'modal.report.error.failed': 'Falha ao submeter denúncia. Tente novamente.',
+    'modal.report.error.general': 'Ocorreu um erro ao submeter a denúncia.',
+    
+    // Success Modal
+    'success.title': 'Está a ajudar a melhorar Lisboa, obrigado!',
+    'success.review': 'A nossa equipa irá rever a sua submissão e adicioná-la ao mapa assim que verificada.',
+    'success.stay.updated': 'Mantenha-se atualizado com o nosso progresso:',
+    'success.instagram': 'Siga-nos no Instagram',
+
     // Error messages
     'error.general': 'Ocorreu um erro. Tente novamente.',
     'error.network': 'Erro de rede. Verifique a sua ligação.',
@@ -262,6 +286,30 @@ const translations: Record<Language, Record<string, string>> = {
     'map.importance.para2': 'Lisbon\'s housing crisis has been critical for years. While most attention goes to Airbnb and short-term rentals, freeing up those units offers only a short-term fix.',
     'map.importance.para3': 'Reconstructing abandoned buildings, however, could be part of a long-term solution—especially if supported by policy changes.',
     'map.importance.para4': 'Today, the municipality lacks a clear picture of the problem and instead promotes mass construction on the outskirts—destroying ecosystems, increasing flood risks, and offering high-priced housing that doesn\'t serve average citizens.',
+
+    // Building Modal
+    'modal.building.address': 'Address',
+    'modal.building.added.on': 'Added on',
+    'modal.building.comments': 'Comments',
+    'modal.building.no.photos': 'No photos available',
+    'modal.building.report': 'Report',
+    'modal.building.got.it': 'Got it',
+    'modal.report.title': 'Report Building',
+    'modal.report.reason': 'Reason for reporting',
+    'modal.report.placeholder': 'Please describe why you\'re reporting this building...',
+    'modal.report.cancel': 'Cancel',
+    'modal.report.submit': 'Submit Report',
+    'modal.report.submitting': 'Submitting...',
+    'modal.report.success': 'Report submitted successfully. Thank you for your feedback.',
+    'modal.report.error.reason': 'Please enter a reason for reporting this building.',
+    'modal.report.error.failed': 'Failed to submit report. Please try again.',
+    'modal.report.error.general': 'An error occurred while submitting the report.',
+    
+    // Success Modal
+    'success.title': 'You are helping to improve Lisbon, thank you!',
+    'success.review': 'Our project team will review your submission and add it to the map once verified.',
+    'success.stay.updated': 'Stay updated with our progress:',
+    'success.instagram': 'Follow us on Instagram',
 
     // Error messages
     'error.general': 'An error occurred. Please try again.',

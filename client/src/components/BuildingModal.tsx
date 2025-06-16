@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface BuildingData {
   id: string;
@@ -28,6 +29,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
   onClose,
   buildingData
 }) => {
+  const { t } = useLanguage();
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [reportReason, setReportReason] = useState('');
@@ -54,7 +56,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
 
   const handleReportSubmit = async () => {
     if (!reportReason.trim()) {
-      alert('Please enter a reason for reporting this building.');
+      alert(t('modal.report.error.reason'));
       return;
     }
 
@@ -72,18 +74,18 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
       });
 
       if (response.ok) {
-        alert('Report submitted successfully. Thank you for your feedback.');
+        alert(t('modal.report.success'));
         setReportReason('');
         setIsReportModalOpen(false);
         onClose();
       } else {
         const errorData = await response.text();
         console.error('Failed to submit report:', errorData);
-        alert('Failed to submit report. Please try again.');
+        alert(t('modal.report.error.failed'));
       }
     } catch (error) {
       console.error('Error submitting report:', error);
-      alert('An error occurred while submitting the report.');
+      alert(t('modal.report.error.general'));
     } finally {
       setIsSubmittingReport(false);
     }
@@ -151,7 +153,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               </>
             ) : (
               <div className="flex items-center justify-center h-full text-gray-500">
-                <span className="font-['Work_Sans',Helvetica]">No photos available</span>
+                <span className="font-['Work_Sans',Helvetica]">{t('modal.building.no.photos')}</span>
               </div>
             )}
           </div>
@@ -161,7 +163,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             {/* Address */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                Address
+                {t('modal.building.address')}
               </h4>
               <Button
                 variant="link"
@@ -176,7 +178,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             {/* Date and time */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                Added on
+                {t('modal.building.added.on')}
               </h4>
               <p className="font-['Work_Sans',Helvetica] text-sm text-black">
                 {buildingData.dateAdded} at {buildingData.timeAdded}
@@ -187,7 +189,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             {buildingData.comments && (
               <div>
                 <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                  Comments
+                  {t('modal.building.comments')}
                 </h4>
                 <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
                   {buildingData.comments}
@@ -203,13 +205,13 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               className="text-red-600 border-red-600 hover:bg-red-50"
               onClick={() => setIsReportModalOpen(true)}
             >
-              Report
+              {t('modal.building.report')}
             </Button>
             <Button
               onClick={onClose}
               className="bg-black hover:bg-gray-800 text-white"
             >
-              Got it
+              {t('modal.building.got.it')}
             </Button>
           </div>
         </CardContent>
@@ -222,7 +224,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             <CardContent className="p-6">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
-                  Report Building
+                  {t('modal.report.title')}
                 </h3>
                 <Button
                   variant="ghost"
@@ -240,13 +242,13 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="report-reason" className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
-                    Reason for reporting
+                    {t('modal.report.reason')}
                   </Label>
                   <Textarea
                     id="report-reason"
                     value={reportReason}
                     onChange={(e) => setReportReason(e.target.value)}
-                    placeholder="Please describe why you're reporting this building..."
+                    placeholder={t('modal.report.placeholder')}
                     className="mt-1 min-h-[100px]"
                     maxLength={500}
                   />
@@ -263,14 +265,14 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                       setReportReason('');
                     }}
                   >
-                    Cancel
+                    {t('modal.report.cancel')}
                   </Button>
                   <Button
                     onClick={handleReportSubmit}
                     disabled={isSubmittingReport || !reportReason.trim()}
                     className="bg-red-600 hover:bg-red-700 text-white"
                   >
-                    {isSubmittingReport ? 'Submitting...' : 'Submit Report'}
+                    {isSubmittingReport ? t('modal.report.submitting') : t('modal.report.submit')}
                   </Button>
                 </div>
               </div>
