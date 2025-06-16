@@ -1,7 +1,8 @@
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import { users, buildings, reports, type InsertUser, type User, type Building, type InsertBuilding, type Report, type InsertReport, type UpdateBuilding } from "../shared/schema";
+import { users, buildings, reports, type InsertUser, type User, type Building, type InsertBuilding, type Report, type InsertReport, type UpdateBuilding, adminUsers } from "../shared/schema";
 import { eq, and, desc } from "drizzle-orm";
+import bcrypt from "bcrypt";
 
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL environment variable is not set");
@@ -49,7 +50,7 @@ export const storage = {
 
   updateBuilding: async (id: number, updates: Partial<UpdateBuilding>, reviewerId?: number): Promise<Building | undefined> => {
     const updateData: any = { ...updates };
-    
+
     // Set review timestamp for status changes
     if (updates.status && (updates.status === 'approved' || updates.status === 'rejected')) {
       updateData.reviewedAt = new Date();
@@ -67,7 +68,7 @@ export const storage = {
     try {
       // First delete any reports associated with this building
       await db.delete(reports).where(eq(reports.buildingId, id));
-      
+
       // Then delete the building
       const result = await db.delete(buildings).where(eq(buildings.id, id));
       return result.length > 0;
@@ -96,7 +97,7 @@ export const storage = {
       status,
       resolvedAt: new Date()
     };
-    
+
     // Only set resolvedBy if resolverId is provided
     if (resolverId !== undefined) {
       updateData.resolvedBy = resolverId;
@@ -123,4 +124,24 @@ export const storage = {
       totalCo2Saved
     };
   },
+
+  async createAdminUser(username: string, password: string) {
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const [result] = await db.insert(adminUsers).values({
+      username,
+      password: hashedPassword
+    }).returning();
+    return result;
+  },
+
+  async authenticateAdmin(username: string, password: string) {
+    const [user] = await db.select().from(adminUsers).where(eq(adminUsers.username, username));
+
+    if (!user) {
+      return null;
+    }
+
+    const isValid = await bcrypt.compare(password, user.password);
+    return isValid ? user : null;
+  }
 };

@@ -3,7 +3,78 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertBuildingSchema, insertReportSchema, updateBuildingSchema } from "../shared/schema";
 
+// Extend session interface to include isAdminAuthenticated
+declare module 'express-session' {
+  interface SessionData {
+    isAdminAuthenticated?: boolean;
+    adminUserId?: number;
+  }
+}
+
+// Middleware to check admin authentication
+const requireAdminAuth = (req: any, res: any, next: any) => {
+  if (req.session?.isAdminAuthenticated) {
+    next();
+  } else {
+    res.status(401).json({ error: "Admin authentication required" });
+  }
+};
+
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Admin authentication routes
+  app.post("/api/admin/login", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ error: "Username and password required" });
+      }
+
+      const admin = await storage.authenticateAdmin(username, password);
+      
+      if (admin) {
+        req.session.isAdminAuthenticated = true;
+        req.session.adminUserId = admin.id;
+        res.json({ success: true, message: "Authentication successful" });
+      } else {
+        res.status(401).json({ error: "Invalid credentials" });
+      }
+    } catch (error) {
+      console.error("Admin login error:", error);
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
+
+  app.post("/api/admin/logout", (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ error: "Logout failed" });
+      }
+      res.json({ success: true, message: "Logged out successfully" });
+    });
+  });
+
+  app.get("/api/admin/check-auth", (req, res) => {
+    res.json({ 
+      isAuthenticated: !!req.session?.isAdminAuthenticated 
+    });
+  });
+
+  // Initialize admin user if none exists
+  app.post("/api/admin/init", async (req, res) => {
+    try {
+      // Check if any admin users exist
+      const existingAdmin = await storage.authenticateAdmin("peter", "dummy");
+      
+      // Create default admin if none exists
+      const admin = await storage.createAdminUser("peter", "Jedendva345!");
+      res.json({ success: true, message: "Admin user created" });
+    } catch (error) {
+      // Admin might already exist
+      res.status(400).json({ error: "Admin user might already exist" });
+    }
+  });
+
   // Building routes
 
   // Submit a new building
@@ -38,7 +109,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Specific route for pending buildings - must come before dynamic route
-  app.get("/api/buildings/pending", async (req, res) => {
+  app.get("/api/buildings/pending", requireAdminAuth, async (req, res) => {
     try {
       const buildings = await storage.getBuildingsByStatus("pending");
       res.json(buildings);
@@ -63,7 +134,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Update building (approve/reject with admin data)
-  app.put("/api/buildings/:id", async (req, res) => {
+  app.put("/api/buildings/:id", requireAdminAuth, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       console.log("Update building request:", { id, body: req.body });
@@ -89,7 +160,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Delete building
-  app.delete("/api/buildings/:id", async (req, res) => {
+  app.delete("/api/buildings/:id", requireAdminAuth, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const deleted = await storage.deleteBuilding(id);
@@ -117,7 +188,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get reports by status (for admin)
-  app.get("/api/reports/:status", async (req, res) => {
+  app.get("/api/reports/:status", requireAdminAuth, async (req, res) => {
     try {
       const status = req.params.status as "pending" | "resolved" | "dismissed";
       if (!["pending", "resolved", "dismissed"].includes(status)) {
@@ -132,7 +203,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Update report status (resolve/dismiss for admin)
-  app.put("/api/reports/:id", async (req, res) => {
+  app.put("/api/reports/:id", requireAdminAuth, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const { status, resolverId } = req.body;

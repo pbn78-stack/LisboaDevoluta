@@ -3,8 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import { AdminLogin } from '@/components/AdminLogin';
 
 interface BuildingData {
   id: string;
@@ -26,9 +27,35 @@ export const AdminPage: React.FC = () => {
   const [pendingBuildings, setPendingBuildings] = useState<BuildingData[]>([]);
   const [reportedBuildings, setReportedBuildings] = useState<BuildingData[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+
+  // Check authentication status on mount
+  useEffect(() => {
+    const checkAuthStatus = async () => {
+      try {
+        // First, try to initialize admin user (will fail if already exists)
+        await fetch('/api/admin/init', { method: 'POST' });
+        
+        // Then check if currently authenticated
+        const response = await fetch('/api/admin/check-auth');
+        const data = await response.json();
+        setIsAuthenticated(data.isAuthenticated);
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        setIsAuthenticated(false);
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+
+    checkAuthStatus();
+  }, []);
 
   // Fetch pending buildings and reports from API
   useEffect(() => {
+    if (!isAuthenticated) return;
+    
     const fetchData = async () => {
       try {
         setLoading(true);
@@ -158,7 +185,7 @@ export const AdminPage: React.FC = () => {
     };
 
     fetchData();
-  }, []);
+  }, [isAuthenticated]);
 
   const AdditionCard: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
@@ -558,6 +585,37 @@ export const AdminPage: React.FC = () => {
     );
   };
 
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      setIsAuthenticated(false);
+      setPendingBuildings([]);
+      setReportedBuildings([]);
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
+  };
+
+  const handleLoginSuccess = () => {
+    setIsAuthenticated(true);
+  };
+
+  // Show loading spinner while checking auth
+  if (checkingAuth) {
+    return (
+      <div className="bg-amber-50 min-h-screen flex items-center justify-center">
+        <div className="text-center py-8 text-gray-500">
+          Checking authentication...
+        </div>
+      </div>
+    );
+  }
+
+  // Show login form if not authenticated
+  if (!isAuthenticated) {
+    return <AdminLogin onLoginSuccess={handleLoginSuccess} />;
+  }
+
   return (
     <div className="bg-amber-50 min-h-screen">
       <div className="bg-amber-50 w-full max-w-[390px] mx-auto min-h-screen flex flex-col">
@@ -574,7 +632,15 @@ export const AdminPage: React.FC = () => {
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
             ADMIN PORTAL
           </h1>
-          <div className="w-10" />
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleLogout}
+            className="p-2"
+            title="Logout"
+          >
+            <LogOut className="h-5 w-5" />
+          </Button>
         </header>
 
         {/* Tab navigation */}
