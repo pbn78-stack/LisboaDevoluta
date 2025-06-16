@@ -130,47 +130,18 @@ export const AutoLayout = (): JSX.Element => {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 w-full max-w-[342px]">
-              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
+            <div className="flex flex-col gap-4 w-full max-w-[342px]">
+              <Card className="rounded-xl border border-gray-200 shadow-sm" style={{ backgroundColor: '#95BC85' }}>
                 <CardContent className="flex flex-col items-center gap-3 p-6">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                    <span className="text-2xl">🏠</span>
+                  <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+                    <img 
+                      src="/attached_assets/JUST A CHANGE_1750079701250.webp" 
+                      alt="Just A Change Logo" 
+                      className="w-10 h-10 object-contain"
+                    />
                   </div>
-                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
-                    Habitat III
-                  </span>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
-                <CardContent className="flex flex-col items-center gap-3 p-6">
-                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                    <span className="text-2xl">♻️</span>
-                  </div>
-                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
-                    Zero Waste Lisboa
-                  </span>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
-                <CardContent className="flex flex-col items-center gap-3 p-6">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <span className="text-2xl">🏛️</span>
-                  </div>
-                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
-                    Cidadãos Ativos
-                  </span>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-white rounded-xl border border-gray-200 shadow-sm">
-                <CardContent className="flex flex-col items-center gap-3 p-6">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <span className="text-2xl">🏛️</span>
-                  </div>
-                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-black">
-                    SOS Património
+                  <span className="font-['Work_Sans',Helvetica] font-semibold text-sm text-center text-white">
+                    JUST A CHANGE
                   </span>
                 </CardContent>
               </Card>
