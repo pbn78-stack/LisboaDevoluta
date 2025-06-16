@@ -1,5 +1,5 @@
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
@@ -76,37 +76,32 @@ export const MarkLocationPage: React.FC = () => {
 
   const handleMarkLocation = () => {
     if (selectedLocation) {
-      // Here you would typically save the location or navigate to next step
       console.log('Selected location:', selectedLocation);
-      // For now, navigate back to main page
       navigate('/');
     }
   };
 
   return (
-    <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative min-h-screen flex flex-col">
-      {/* Header with back button only */}
-      <header className="flex items-center p-4 pt-9 bg-amber-50">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => navigate('/')}
-          className="p-2"
-        >
-          <ArrowLeft className="h-6 w-6" />
-        </Button>
-      </header>
+    <div className="bg-amber-50 min-h-screen flex flex-col">
+      <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative min-h-screen flex flex-col">
+        {/* Header - back button only */}
+        <header className="flex items-center justify-between p-4 pt-9 bg-amber-50 z-10">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate("/")}
+            className="p-2"
+          >
+            <ArrowLeft className="h-6 w-6" />
+          </Button>
+          <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
+            MARK EXACT LOCATION
+          </h1>
+          <div className="w-10" /> {/* Spacer for centering */}
+        </header>
 
-      {/* Title outside header */}
-      <div className="px-4 pb-6">
-        <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black text-center">
-          Mark the Exact Location
-        </h1>
-      </div>
-
-      {/* Map container */}
-      <div className="px-4">
-        <div className="w-full h-[400px] relative">
+        {/* Map container - fills remaining space */}
+        <div className="flex-1 relative">
           <GoogleMap
             center={userLocation || { lat: 38.7223, lng: -9.1393 }}
             zoom={15}
@@ -125,22 +120,18 @@ export const MarkLocationPage: React.FC = () => {
               </span>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Button positioned exactly 32px under the map */}
-      <div className="px-4 mt-8">
-        <Button
-          onClick={handleMarkLocation}
-          disabled={!selectedLocation}
-          className={`${
-            selectedLocation 
-              ? 'bg-[#ffbc12] hover:bg-[#e6a610] text-black' 
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          } px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold`}
-        >
-          CONFIRM LOCATION
-        </Button>
+          {/* Confirm button - positioned at bottom, always visible */}
+          <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
+            <Button
+              onClick={handleMarkLocation}
+              disabled={!selectedLocation}
+              className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
+            >
+              CONFIRM LOCATION
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   );
