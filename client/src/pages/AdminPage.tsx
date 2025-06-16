@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -18,30 +18,130 @@ interface BuildingData {
   reportReason?: string;
 }
 
-// Empty arrays - data will be populated from real submissions
-const samplePendingBuildings: BuildingData[] = [];
-
-const sampleReportedBuildings: BuildingData[] = [];
-
 export const AdminPage: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'additions' | 'reports'>('additions');
-  const [pendingBuildings, setPendingBuildings] = useState(samplePendingBuildings);
-  const [reportedBuildings, setReportedBuildings] = useState(sampleReportedBuildings);
+  const [pendingBuildings, setPendingBuildings] = useState<BuildingData[]>([]);
+  const [reportedBuildings, setReportedBuildings] = useState<BuildingData[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch pending buildings and reports from API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        
+        // Fetch pending buildings
+        const buildingsResponse = await fetch('/api/buildings/pending');
+        if (buildingsResponse.ok) {
+          const buildings = await buildingsResponse.json();
+          // Transform API data to match component structure
+          const transformedBuildings = buildings.map((building: any) => ({
+            id: building.id.toString(),
+            address: building.address,
+            photos: building.photos || [],
+            dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'short', 
+              day: 'numeric' 
+            }),
+            timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
+              hour: '2-digit', 
+              minute: '2-digit' 
+            }),
+            comments: building.comments || '',
+            coordinates: building.coordinates,
+            status: building.status
+          }));
+          setPendingBuildings(transformedBuildings);
+        }
+
+        // Fetch pending reports
+        const reportsResponse = await fetch('/api/reports/pending');
+        if (reportsResponse.ok) {
+          const reports = await reportsResponse.json();
+          // Transform reports data - we'll need to get building info for each report
+          const reportedBuildingsData = await Promise.all(
+            reports.map(async (report: any) => {
+              // For now, we'll create a placeholder structure
+              // In a real implementation, you'd fetch the building details
+              return {
+                id: `report-${report.id}`,
+                address: `Building ID: ${report.buildingId}`,
+                photos: [],
+                dateAdded: new Date(report.reportedAt).toLocaleDateString('en-US', { 
+                  year: 'numeric', 
+                  month: 'short', 
+                  day: 'numeric' 
+                }),
+                timeAdded: new Date(report.reportedAt).toLocaleTimeString('en-US', { 
+                  hour: '2-digit', 
+                  minute: '2-digit' 
+                }),
+                comments: '',
+                coordinates: { lat: 0, lng: 0 },
+                status: 'reported' as const,
+                reportReason: report.reason
+              };
+            })
+          );
+          setReportedBuildings(reportedBuildingsData);
+        }
+      } catch (error) {
+        console.error('Error fetching admin data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   const AdditionCard: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
     const [residents, setResidents] = useState('');
     const [co2Saved, setCo2Saved] = useState('');
 
-    const handleApprove = () => {
-      console.log('Approved building:', building.id, { residents, co2Saved });
-      setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+    const handleApprove = async () => {
+      try {
+        const response = await fetch(`/api/buildings/${building.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            status: 'approved',
+            estimatedResidents: residents ? parseInt(residents) : undefined,
+            co2Saved: co2Saved ? parseFloat(co2Saved) : undefined,
+          }),
+        });
+
+        if (response.ok) {
+          setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+          console.log('Approved building:', building.id, { residents, co2Saved });
+        } else {
+          console.error('Failed to approve building');
+        }
+      } catch (error) {
+        console.error('Error approving building:', error);
+      }
     };
 
-    const handleDelete = () => {
-      console.log('Deleted building:', building.id);
-      setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+    const handleDelete = async () => {
+      try {
+        const response = await fetch(`/api/buildings/${building.id}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+          console.log('Deleted building:', building.id);
+        } else {
+          console.error('Failed to delete building');
+        }
+      } catch (error) {
+        console.error('Error deleting building:', error);
+      }
     };
 
     return (
@@ -352,7 +452,11 @@ export const AdminPage: React.FC = () => {
 
         {/* Content */}
         <div className="flex-1 px-4 pb-6">
-          {activeTab === 'additions' ? (
+          {loading ? (
+            <div className="text-center py-8 text-gray-500">
+              Loading...
+            </div>
+          ) : activeTab === 'additions' ? (
             <div>
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
                 Pending Additions
