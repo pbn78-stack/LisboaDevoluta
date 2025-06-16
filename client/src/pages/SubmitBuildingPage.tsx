@@ -45,7 +45,13 @@ export const SubmitBuildingPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!address) return;
+    console.log('Form submitted. Address:', address);
+    console.log('Selected location:', selectedLocation);
+    console.log('Comments:', comments);
+    if (!address) {
+      console.log('No address provided, returning early');
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -58,6 +64,7 @@ export const SubmitBuildingPage: React.FC = () => {
       };
 
       console.log('Submitting building data:', buildingData);
+      console.log('JSON body:', JSON.stringify(buildingData));
 
       const response = await fetch('/api/buildings', {
         method: 'POST',
@@ -68,6 +75,7 @@ export const SubmitBuildingPage: React.FC = () => {
       });
 
       console.log('Response status:', response.status);
+      console.log('Response headers:', Object.fromEntries(response.headers.entries()));
       const responseData = await response.text();
       console.log('Response data:', responseData);
 
@@ -132,8 +140,8 @@ export const SubmitBuildingPage: React.FC = () => {
                     setSelectedLocation(location);
                     setCoordinates(location);
                   }}
-                  selectedLocation={selectedLocation}
-                  userLocation={userLocation}
+                  selectedLocation={selectedLocation ?? undefined}
+                  userLocation={userLocation ?? undefined}
                 />
                 <div className="absolute top-2 left-2 bg-white rounded-lg shadow-lg p-2 max-w-xs z-10">
                   <div className="flex items-center gap-2 text-xs">
