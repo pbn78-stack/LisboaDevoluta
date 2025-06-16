@@ -106,7 +106,7 @@ export const MarkLocationPage: React.FC = () => {
         {/* Centered content container */}
         <div className="flex-1 flex flex-col justify-center items-center px-4">
           {/* Map container with fixed height */}
-          <div className="relative w-full h-[400px] mb-8">
+          <div className="relative w-full h-[800px] mb-8">
             <GoogleMap
               center={userLocation || { lat: 38.7223, lng: -9.1393 }}
               zoom={15}
