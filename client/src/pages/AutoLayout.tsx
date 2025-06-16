@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactSection } from "./sections/ContactSection";
-import { ContributeRuinSection } from "./sections/ContributeRuinSection";
 import { DataOverviewSection } from "./sections/DataOverviewSection";
 import { ImportanceSection } from "./sections/ImportanceSection";
 import { MapSection } from "./sections/MapSection";
@@ -81,7 +80,7 @@ export const AutoLayout = (): JSX.Element => {
 
           <MapSection />
           {/* Contact Us Section */}
-          <section className="flex flex-col items-center gap-4 pt-12 pb-6 px-6 w-full bg-white">
+          <section className="flex flex-col items-center gap-4 pt-12 pb-6 px-6 w-full">
             <div className="flex flex-col items-center gap-2 max-w-[342px] w-full">
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
                 CONTACT US
@@ -96,7 +95,7 @@ export const AutoLayout = (): JSX.Element => {
           </section>
 
           {/* Follow Us Section */}
-          <section className="flex flex-col items-center gap-4 pt-6 pb-8 px-6 w-full bg-white">
+          <section className="flex flex-col items-center gap-4 pt-6 pb-8 px-6 w-full">
             <div className="flex flex-col items-center gap-4 max-w-[342px] w-full">
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
                 FOLLOW US
@@ -110,8 +109,6 @@ export const AutoLayout = (): JSX.Element => {
               </div>
             </div>
           </section>
-
-          <ContributeRuinSection />
 
           {/* Partners section */}
           <section className="flex flex-col items-center gap-6 pt-12 pb-44 px-6 w-full bg-amber-50">
