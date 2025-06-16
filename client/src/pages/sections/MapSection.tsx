@@ -15,21 +15,25 @@ export const MapSection = (): JSX.Element => {
             </h2>
 
             <div className="flex flex-col gap-4">
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                {t('map.importance.para1')}
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('map.importance.para1') }}
+              />
 
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                {t('map.importance.para2')}
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('map.importance.para2') }}
+              />
 
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                {t('map.importance.para3')}
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('map.importance.para3') }}
+              />
 
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                {t('map.importance.para4')}
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('map.importance.para4') }}
+              />
             </div>
           </div>
         </CardContent>

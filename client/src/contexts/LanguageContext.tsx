@@ -130,10 +130,10 @@ const translations: Record<Language, Record<string, string>> = {
     
     // MapSection (Why is this project important)
     'map.importance.title': 'Por que é este projeto importante?',
-    'map.importance.para1': 'Este projeto visa mapear todos os edifícios devolutos em Lisboa cidade, estimar quantas pessoas poderiam habitá-los e quanto CO₂ poderia ser poupado através da reabilitação. Todos os dados serão públicos para apoiar ações de câmaras e organizações.',
-    'map.importance.para2': 'A crise da habitação em Lisboa é grave há anos. Embora a atenção se concentre no Airbnb e nas rendas de curta duração, libertar essas unidades oferece apenas uma solução temporária.',
-    'map.importance.para3': 'Reabilitar devolutas pode ser uma solução a longo prazo — especialmente se acompanhada por alterações políticas.',
-    'map.importance.para4': 'Atualmente, a câmara não tem uma visão clara do problema e promove a construção massiva na periferia — destruindo ecossistemas, aumentando riscos de cheias e criando habitação cara que não serve a maioria dos cidadãos.',
+    'map.importance.para1': 'Este projeto visa <strong>mapear todos os edifícios devolutos</strong> em Lisboa cidade, estimar quantas pessoas poderiam habitá-los e quanto CO₂ poderia ser poupado através da reabilitação. <strong>Todos os dados serão públicos</strong> para apoiar ações de câmaras e organizações.',
+    'map.importance.para2': '<strong>A crise da habitação</strong> em Lisboa é <strong>grave há anos</strong>. Embora a atenção se concentre no <strong>Airbnb</strong> e <strong>nas rendas de curta duração</strong>, libertar essas unidades oferece apenas uma solução temporária.',
+    'map.importance.para3': '<strong>Reabilitar devolutas</strong> pode ser <strong>uma solução a longo prazo</strong> — especialmente se acompanhada por alterações políticas.',
+    'map.importance.para4': 'Atualmente, <strong>a câmara não tem uma visão clara do problema</strong> e promove a <strong>construção massiva</strong> na periferia — destruindo ecossistemas, aumentando riscos de cheias e criando habitação cara que <strong>não serve a maioria dos cidadãos</strong>.',
 
     // Building Modal
     'modal.building.address': 'Morada',
