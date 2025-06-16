@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -88,7 +87,7 @@ export const AdminPage: React.FC = () => {
               alt={`Building photo ${currentPhotoIndex + 1}`}
               className="w-full h-full object-contain"
             />
-            
+
             {building.photos.length > 1 && (
               <>
                 <button
@@ -128,9 +127,14 @@ export const AdminPage: React.FC = () => {
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
                 Address
               </h4>
-              <p className="font-['Work_Sans',Helvetica] text-sm text-black">
+              <a
+                href={`https://www.google.com/maps?q=${building.coordinates.lat},${building.coordinates.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-['Work_Sans',Helvetica] text-sm text-blue-600 hover:text-blue-800 underline"
+              >
                 {building.address}
-              </p>
+              </a>
             </div>
 
             {/* Date and time */}
@@ -230,7 +234,7 @@ export const AdminPage: React.FC = () => {
               alt={`Building photo ${currentPhotoIndex + 1}`}
               className="w-full h-full object-contain"
             />
-            
+
             {building.photos.length > 1 && (
               <>
                 <button
@@ -270,9 +274,14 @@ export const AdminPage: React.FC = () => {
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
                 Address
               </h4>
-              <p className="font-['Work_Sans',Helvetica] text-sm text-black">
+              <a
+                href={`https://www.google.com/maps?q=${building.coordinates.lat},${building.coordinates.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-['Work_Sans',Helvetica] text-sm text-blue-600 hover:text-blue-800 underline"
+              >
                 {building.address}
-              </p>
+              </a>
             </div>
 
             {/* Date and time */}
