@@ -85,8 +85,8 @@ export const MarkLocationPage: React.FC = () => {
 
   return (
     <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative min-h-screen flex flex-col">
-      {/* Header - Only back button */}
-      <header className="flex items-center justify-start p-4 pt-9 bg-amber-50 z-10">
+      {/* Header with back button only */}
+      <header className="flex items-center p-4 pt-9 bg-amber-50">
         <Button
           variant="ghost"
           size="sm"
@@ -97,16 +97,16 @@ export const MarkLocationPage: React.FC = () => {
         </Button>
       </header>
 
-      {/* Title above map */}
+      {/* Title */}
       <div className="px-4 pb-4">
         <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black text-center">
-          MARK EXACT LOCATION
+          Mark the Exact Location
         </h1>
       </div>
 
-      {/* Centered map container */}
-      <div className="flex-1 flex items-center justify-center px-4">
-        <div className="w-full h-[400px] relative">
+      {/* Map container - takes most of the remaining space */}
+      <div className="flex-1 px-4 pb-4">
+        <div className="w-full h-full relative">
           <GoogleMap
             center={userLocation || { lat: 38.7223, lng: -9.1393 }}
             zoom={15}
@@ -128,18 +128,18 @@ export const MarkLocationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Submit button below map */}
-      <div className="p-4 pb-6">
+      {/* Bottom button */}
+      <div className="p-4">
         <Button
           onClick={handleMarkLocation}
           disabled={!selectedLocation}
-          className={`w-full py-3 rounded-lg border-2 border-solid border-[#18191f] font-['Work_Sans',Helvetica] font-bold ${
+          className={`w-full py-4 rounded-lg border-2 border-solid border-[#18191f] font-['Work_Sans',Helvetica] font-bold text-lg ${
             selectedLocation 
               ? 'bg-[#ffbc12] hover:bg-[#e6a610] text-black shadow-[0px_16px_16px_6px_#0c0c0d1a]' 
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}
         >
-          SUBMIT LOCATION
+          MARK THE LOCATION
         </Button>
       </div>
     </div>
