@@ -4,9 +4,12 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 import { GoogleMap } from '@/components/GoogleMap';
+import { useLanguage } from '../contexts/LanguageContext';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export const MarkLocationPage: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -74,9 +77,9 @@ export const MarkLocationPage: React.FC = () => {
             <ArrowLeft className="h-6 w-6" />
           </Button>
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-            MARK EXACT LOCATION
+            {t('location.title')}
           </h1>
-          <div className="w-10" /> {/* Spacer for centering */}
+          <LanguageSwitcher />
         </header>
 
         {/* Map container - fills remaining space */}
@@ -95,7 +98,7 @@ export const MarkLocationPage: React.FC = () => {
             <div className="flex items-center gap-2 text-sm">
               <MapPin className="h-4 w-4 text-blue-600" />
               <span className="font-['Work_Sans',Helvetica] text-gray-700">
-                Move the map to position the pin on the exact building location
+                {t('location.help')}
               </span>
             </div>
           </div>
@@ -107,7 +110,7 @@ export const MarkLocationPage: React.FC = () => {
               disabled={!selectedLocation}
               className="w-[342px] h-16 bg-[#ffbc12] hover:bg-[#e6a610] text-black rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg"
             >
-              CONFIRM LOCATION
+              {t('location.continue')}
             </Button>
           </div>
         </div>

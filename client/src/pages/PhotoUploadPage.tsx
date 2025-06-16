@@ -1,7 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Camera, Plus, X } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { ArrowLeft, Camera, X } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../contexts/LanguageContext';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export const PhotoUploadPage: React.FC = () => {
   const navigate = useNavigate();
@@ -9,6 +12,7 @@ export const PhotoUploadPage: React.FC = () => {
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { t } = useLanguage();
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
@@ -38,11 +42,11 @@ export const PhotoUploadPage: React.FC = () => {
     try {
       console.log('Photos uploaded:', uploadedPhotos);
       console.log('Comments:', comments);
-      
+
       // Get location data from localStorage (set by MarkLocationPage)
       const locationData = localStorage.getItem('selectedLocation');
       const selectedLocation = locationData ? JSON.parse(locationData) : null;
-      
+
       if (!selectedLocation) {
         alert('Location data missing. Please go back and select a location.');
         return;
@@ -50,7 +54,7 @@ export const PhotoUploadPage: React.FC = () => {
 
       // Get address from localStorage if available
       const addressData = localStorage.getItem('selectedAddress') || 'Address not provided';
-      
+
       const buildingData = {
         address: addressData,
         coordinates: selectedLocation,
@@ -71,11 +75,11 @@ export const PhotoUploadPage: React.FC = () => {
       if (response.ok) {
         const result = await response.json();
         console.log('Building submitted successfully:', result);
-        
+
         // Clear localStorage
         localStorage.removeItem('selectedLocation');
         localStorage.removeItem('selectedAddress');
-        
+
         navigate('/?submission=success');
       } else {
         const errorData = await response.text();
@@ -94,7 +98,7 @@ export const PhotoUploadPage: React.FC = () => {
   return (
     <div className="bg-amber-50 h-screen flex flex-col">
       <div className="bg-amber-50 w-full max-w-[390px] mx-auto h-full flex flex-col">
-        {/* Header */}
+        {/* Header with title */}
         <header className="flex items-center justify-between p-4 pt-9 bg-amber-50 z-10">
           <Button
             variant="ghost"
@@ -105,9 +109,9 @@ export const PhotoUploadPage: React.FC = () => {
             <ArrowLeft className="h-6 w-6" />
           </Button>
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-            Add Photo
+            {t('photo.title')}
           </h1>
-          <div className="w-10" /> {/* Spacer for centering */}
+          <LanguageSwitcher />
         </header>
 
         {/* Content */}
@@ -191,7 +195,7 @@ export const PhotoUploadPage: React.FC = () => {
           {/* Comments Section */}
           <div className="bg-white rounded-lg p-6">
             <h3 className="font-['Work_Sans',Helvetica] font-semibold text-black text-lg mb-4">
-              Comments
+              {t('photo.comments')}
             </h3>
             <textarea
               value={comments}
@@ -202,7 +206,7 @@ export const PhotoUploadPage: React.FC = () => {
                 textarea.style.height = 'auto';
                 textarea.style.height = `${Math.min(textarea.scrollHeight, window.innerHeight - 300)}px`;
               }}
-              placeholder="Add any additional information about the ruin..."
+              placeholder={t('photo.comments.placeholder')}
               className="w-full min-h-[100px] max-h-[calc(100vh-300px)] p-4 border border-gray-200 rounded-lg resize-none font-['Work_Sans',Helvetica] text-base text-gray-700 placeholder-gray-400 focus:outline-none focus:border-gray-400 overflow-y-auto"
               style={{ height: 'auto' }}
             />

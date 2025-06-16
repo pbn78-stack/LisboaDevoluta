@@ -64,16 +64,16 @@ const translations: Record<Language, Record<string, string>> = {
     'admin.delete.error': 'Falha ao eliminar edifício. Tente novamente.',
     
     // Photo upload page
-    'photo.title': 'Adicionar Foto',
-    'photo.upload': 'Carregar Fotos',
+    'photo.title': 'ADICIONAR FOTOS',
+    'photo.upload': 'Carregue fotos para documentar este edifício',
     'photo.comments': 'Comentários',
-    'photo.comments.placeholder': 'Adicione comentários sobre a devoluta...',
+    'photo.comments.placeholder': 'Adicione comentários sobre o edifício...',
     
     // Mark location page
     'location.title': 'MARCAR LOCALIZAÇÃO',
-    'location.help': 'Toque no mapa para marcar a localização dadevoluta',
+    'location.help': 'Mova o mapa para posicionar o pin na localização exata do edifício',
     'location.selected': 'Localização selecionada',
-    'location.continue': 'Continuar',
+    'location.continue': 'CONFIRMAR LOCALIZAÇÃO',
     
     // Error messages
     'error.general': 'Ocorreu um erro. Tente novamente.',
@@ -132,16 +132,16 @@ const translations: Record<Language, Record<string, string>> = {
     'admin.delete.error': 'Failed to delete building. Please try again.',
     
     // Photo upload page
-    'photo.title': 'Add Photo',
-    'photo.upload': 'Upload Photos',
+    'photo.title': 'ADD PHOTOS',
+    'photo.upload': 'Upload photos to document this building',
     'photo.comments': 'Comments',
-    'photo.comments.placeholder': 'Add comments about the photos...',
+    'photo.comments.placeholder': 'Add any comments about the building...',
     
     // Mark location page
     'location.title': 'MARK LOCATION',
-    'location.help': 'Tap on the map to mark the building location',
+    'location.help': 'Move the map to position the pin on the exact building location',
     'location.selected': 'Location selected',
-    'location.continue': 'Continue',
+    'location.continue': 'CONFIRM LOCATION',
     
     // Error messages
     'error.general': 'An error occurred. Please try again.',
