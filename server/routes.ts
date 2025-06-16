@@ -71,9 +71,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const updates = updateBuildingSchema.parse(req.body);
       console.log("Parsed updates:", updates);
       
-      const reviewerId = 1; // TODO: Get from authentication
-      
-      const updatedBuilding = await storage.updateBuilding(id, updates, reviewerId);
+      const updatedBuilding = await storage.updateBuilding(id, updates);
       if (!updatedBuilding) {
         return res.status(404).json({ error: "Building not found" });
       }
