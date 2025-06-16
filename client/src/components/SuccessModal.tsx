@@ -38,7 +38,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose }) =
             
             {/* Title */}
             <h2 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-              You are helping to improve Lisbon! Thank you
+              You are helping to improve Lisbon, thank you!
             </h2>
             
             {/* Review message */}
