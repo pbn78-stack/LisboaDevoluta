@@ -179,7 +179,7 @@ export const AutoLayout = (): JSX.Element => {
         </div>
 
         {/* Fixed contribute button */}
-        <Card className="w-[327px] sm:w-[342px] md:w-[360px] fixed top-[778px] sm:top-[790px] md:top-[800px] left-1/2 transform -translate-x-1/2 bg-[#ffbc12] rounded-lg overflow-hidden border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a]">
+        <Card className="w-[327px] sm:w-[342px] md:w-[360px] fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#ffbc12] rounded-lg overflow-hidden border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a]">
           <CardContent className="p-0">
             <Button
               className="w-full h-full p-4 bg-transparent hover:bg-transparent rounded-lg border-none shadow-none"
