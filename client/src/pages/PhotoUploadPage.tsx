@@ -25,6 +25,12 @@ export const PhotoUploadPage: React.FC = () => {
   };
 
   const handleSubmit = async () => {
+    // Validate that at least one photo is uploaded
+    if (uploadedPhotos.length === 0) {
+      alert('Please upload at least one photo before submitting.');
+      return;
+    }
+
     try {
       console.log('Photos uploaded:', uploadedPhotos);
       console.log('Comments:', comments);
@@ -201,9 +207,14 @@ export const PhotoUploadPage: React.FC = () => {
         <div className="p-4">
           <Button
             onClick={handleSubmit}
-            className="w-full h-16 bg-[#ffbc12] hover:bg-[#e6a610] text-black rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg"
+            disabled={uploadedPhotos.length === 0}
+            className={`w-full h-16 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg ${
+              uploadedPhotos.length === 0 
+                ? 'bg-gray-300 text-gray-500 cursor-not-allowed hover:bg-gray-300' 
+                : 'bg-[#ffbc12] hover:bg-[#e6a610] text-black'
+            }`}
           >
-            SUBMIT RUIN
+            {uploadedPhotos.length === 0 ? 'UPLOAD AT LEAST ONE PHOTO' : 'SUBMIT RUIN'}
           </Button>
         </div>
 
