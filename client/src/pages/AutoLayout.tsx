@@ -137,11 +137,14 @@ export const AutoLayout = (): JSX.Element => {
                 {t('contact.title')}
               </h2>
               <Button
-                onClick={() => window.open('mailto:info@lisboadevoluta.org', '_self')}
+                onClick={() => {
+                  navigator.clipboard.writeText(t('contact.email'));
+                  // Optional: You could add a toast notification here to confirm the copy
+                }}
                 className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-['Work_Sans',Helvetica] font-semibold px-12 py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/>
+                  <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
                 </svg>
                 {t('contact.email')}
               </Button>
