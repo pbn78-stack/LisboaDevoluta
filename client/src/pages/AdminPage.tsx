@@ -145,18 +145,28 @@ export const AdminPage: React.FC = () => {
 
     const handleDelete = async () => {
       try {
+        console.log('Attempting to delete building:', building.id);
         const response = await fetch(`/api/buildings/${building.id}`, {
           method: 'DELETE',
         });
 
         if (response.ok) {
           setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
-          console.log('Deleted building:', building.id);
+          console.log('Successfully deleted building:', building.id);
+          alert('Building deleted successfully!');
+        } else if (response.status === 404) {
+          // Building not found - might have been already deleted
+          console.log('Building not found, removing from local state:', building.id);
+          setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+          alert('Building was already deleted.');
         } else {
-          console.error('Failed to delete building');
+          const errorData = await response.text();
+          console.error('Failed to delete building:', response.status, errorData);
+          alert('Failed to delete building. Please try again.');
         }
       } catch (error) {
         console.error('Error deleting building:', error);
+        alert('An error occurred while deleting the building.');
       }
     };
 
