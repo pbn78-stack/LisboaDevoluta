@@ -69,7 +69,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                 <img
                   src={buildingData.photos[currentPhotoIndex]}
                   alt={`Building photo ${currentPhotoIndex + 1}`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
                 
                 {buildingData.photos.length > 1 && (
