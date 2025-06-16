@@ -128,18 +128,18 @@ export const MarkLocationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Button positioned 32px under the map - always visible */}
-      <div className="px-4" style={{ paddingTop: '32px' }}>
+      {/* Button positioned exactly 32px under the map */}
+      <div className="px-4 mt-8">
         <Button
           onClick={handleMarkLocation}
           disabled={!selectedLocation}
-          className={`w-full px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold ${
+          className={`${
             selectedLocation 
               ? 'bg-[#ffbc12] hover:bg-[#e6a610] text-black' 
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+          } px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold`}
         >
-          MARK THE LOCATION
+          CONFIRM LOCATION
         </Button>
       </div>
     </div>
