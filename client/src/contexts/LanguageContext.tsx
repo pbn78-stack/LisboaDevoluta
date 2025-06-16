@@ -64,7 +64,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Contact section
     'contact.title': 'CONTACTE-NOS',
-    'contact.email': 'info@lisboadevoluta.org',
+    'contact.email': 'lisboadevolutainfo@gmail.com',
     
     // Social section
     'social.instagram': 'Siga-nos no Instagram',
@@ -216,7 +216,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Contact section
     'contact.title': 'CONTACT US',
-    'contact.email': 'info@lisboadevoluta.org',
+    'contact.email': 'lisboadevolutainfo@gmail.com',
     
     // Social section
     'social.instagram': 'Follow us on Instagram',
