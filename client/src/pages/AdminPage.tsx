@@ -18,43 +18,10 @@ interface BuildingData {
   reportReason?: string;
 }
 
-// Sample data for demonstration
-const samplePendingBuildings: BuildingData[] = [
-  {
-    id: "pending-1",
-    address: "Rua do Norte, 456, Lisbon",
-    photos: ["/figmaAssets/image-21.png", "/figmaAssets/image-22.png"],
-    dateAdded: "16 Jun 2025",
-    timeAdded: "09:30",
-    comments: "Old residential building with multiple floors, looks abandoned for years",
-    coordinates: { lat: 38.7180, lng: -9.1420 },
-    status: 'pending'
-  },
-  {
-    id: "pending-2",
-    address: "Avenida Central, 789, Lisbon",
-    photos: ["/figmaAssets/image.png"],
-    dateAdded: "15 Jun 2025",
-    timeAdded: "14:15",
-    comments: "Historic building requiring urgent restoration",
-    coordinates: { lat: 38.7210, lng: -9.1380 },
-    status: 'pending'
-  }
-];
+// Empty arrays - data will be populated from real submissions
+const samplePendingBuildings: BuildingData[] = [];
 
-const sampleReportedBuildings: BuildingData[] = [
-  {
-    id: "reported-1",
-    address: "Rua Augusta, 123, Lisbon",
-    photos: ["/figmaAssets/1000015747-1.png"],
-    dateAdded: "14 Jun 2025",
-    timeAdded: "16:45",
-    comments: "This building appears to be in good condition, not abandoned",
-    coordinates: { lat: 38.7223, lng: -9.1393 },
-    status: 'reported',
-    reportReason: "Building is not actually abandoned - there are lights and activity inside"
-  }
-];
+const sampleReportedBuildings: BuildingData[] = [];
 
 export const AdminPage: React.FC = () => {
   const navigate = useNavigate();
