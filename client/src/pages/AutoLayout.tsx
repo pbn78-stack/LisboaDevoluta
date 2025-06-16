@@ -214,6 +214,7 @@ export const AutoLayout = (): JSX.Element => {
         isOpen={showSuccessModal} 
         onClose={() => setShowSuccessModal(false)} 
       />
+      </div>
     </div>
   );
 };
