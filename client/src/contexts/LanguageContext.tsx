@@ -41,9 +41,9 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Data section
     'data.our.title': 'Os dados que recolhemos',
-    'data.marked.buildings': 'devolutas marcadas',
-    'data.potential.residents': 'residentes potenciais',
-    'data.saved.co2': 'de CO2 poupado',
+    'data.marked_buildings': 'devolutas marcadas',
+    'data.potential_residents': 'residentes potenciais',
+    'data.saved_co2': 'de CO2 poupado',
     'data.methodology': 'Metodologia',
     'data.tooltip.buildings.title': 'Utilizadores marcaram {count} devolutas',
     'data.tooltip.buildings.text': 'Cada devoluta marcada precisa ser verificada pela nossa equipa para garantir a precisão dos dados.',
@@ -169,9 +169,9 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Data section
     'data.our.title': 'Our data',
-    'data.marked.buildings': 'marked buildings',
-    'data.potential.residents': 'potential residents',
-    'data.saved.co2': 'of saved CO2',
+    'data.marked_buildings': 'marked buildings',
+    'data.potential_residents': 'potential residents',
+    'data.saved_co2': 'of saved CO2',
     'data.methodology': 'Methodology',
     'data.tooltip.buildings.title': 'Users marked {count} buildings',
     'data.tooltip.buildings.text': 'Each marked building requires verification by our project team to ensure accurate data.',
