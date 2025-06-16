@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,26 +45,39 @@ export const SubmitBuildingPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!address) return;
+
     setIsSubmitting(true);
 
     try {
+      const buildingData = {
+        address,
+        coordinates: { lat: 38.7223, lng: -9.1393 }, // Default coordinates for Lisbon
+        photos: [],
+        comments: comments || undefined,
+      };
+
+      console.log('Submitting building data:', buildingData);
+
       const response = await fetch('/api/buildings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          address,
-          coordinates: selectedLocation || coordinates,
-          photos,
-          comments,
-        }),
+        body: JSON.stringify(buildingData),
       });
+
+      console.log('Response status:', response.status);
+      const responseData = await response.text();
+      console.log('Response data:', responseData);
 
       if (response.ok) {
         alert('Building submitted successfully! It will be reviewed by an admin.');
+        setAddress('');
+        setComments('');
         navigate('/');
       } else {
+        console.error('Failed to submit building:', responseData);
         alert('Failed to submit building. Please try again.');
       }
     } catch (error) {

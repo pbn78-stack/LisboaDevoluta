@@ -9,11 +9,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Submit a new building
   app.post("/api/buildings", async (req, res) => {
     try {
+      console.log("Received building submission:", req.body);
       const buildingData = insertBuildingSchema.parse(req.body);
+      console.log("Validated building data:", buildingData);
+      
       const newBuilding = await storage.insertBuilding(buildingData);
+      console.log("Inserted building:", newBuilding);
+      
       res.status(201).json(newBuilding);
     } catch (error) {
-      res.status(400).json({ error: "Invalid building data" });
+      console.error("Error submitting building:", error);
+      if (error instanceof Error) {
+        res.status(400).json({ error: error.message });
+      } else {
+        res.status(400).json({ error: "Invalid building data" });
+      }
     }
   });
 
