@@ -166,18 +166,23 @@ export const AdminPage: React.FC = () => {
     const [co2Saved, setCo2Saved] = useState('');
 
     const handleApprove = async () => {
+      // Validate required fields
+      if (!residents || !co2Saved) {
+        alert('Please fill in both Number of Residents and CO₂ Saved before approving.');
+        return;
+      }
+
+      if (isNaN(parseInt(residents)) || isNaN(parseFloat(co2Saved))) {
+        alert('Please enter valid numbers for both fields.');
+        return;
+      }
+
       try {
         const updateData: any = {
-          status: 'approved'
+          status: 'approved',
+          estimatedResidents: parseInt(residents),
+          co2Saved: parseFloat(co2Saved)
         };
-
-        // Only include numeric values if they are valid numbers
-        if (residents && !isNaN(parseInt(residents))) {
-          updateData.estimatedResidents = parseInt(residents);
-        }
-        if (co2Saved && !isNaN(parseFloat(co2Saved))) {
-          updateData.co2Saved = parseFloat(co2Saved);
-        }
 
         console.log('Sending approval data:', updateData);
 
@@ -356,7 +361,12 @@ export const AdminPage: React.FC = () => {
               </Button>
               <Button
                 onClick={handleApprove}
-                className="bg-green-600 hover:bg-green-700 text-white"
+                disabled={!residents || !co2Saved || isNaN(parseInt(residents)) || isNaN(parseFloat(co2Saved))}
+                className={`${
+                  !residents || !co2Saved || isNaN(parseInt(residents)) || isNaN(parseFloat(co2Saved))
+                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed hover:bg-gray-300'
+                    : 'bg-green-600 hover:bg-green-700 text-white'
+                }`}
               >
                 Approve
               </Button>
