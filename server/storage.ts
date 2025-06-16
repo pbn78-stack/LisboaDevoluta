@@ -49,14 +49,11 @@ export const storage = {
 
   updateBuilding: async (id: number, updates: Partial<UpdateBuilding>, reviewerId?: number): Promise<Building | undefined> => {
     const updateData: any = { ...updates };
-    // Only set reviewer fields if reviewerId is provided and valid
-    if (reviewerId && reviewerId > 0) {
-      // First check if the user exists
-      const reviewer = await db.select().from(users).where(eq(users.id, reviewerId)).limit(1);
-      if (reviewer.length > 0) {
-        updateData.reviewedBy = reviewerId;
-        updateData.reviewedAt = new Date();
-      }
+    
+    // Set review timestamp for status changes
+    if (updates.status && (updates.status === 'approved' || updates.status === 'rejected')) {
+      updateData.reviewedAt = new Date();
+      // Don't set reviewedBy since we don't have user authentication
     }
 
     const [updatedBuilding] = await db.update(buildings)

@@ -7,7 +7,7 @@ import NotFound from "@/pages/not-found";
 import { AutoLayout } from "./pages/AutoLayout";
 import { MarkLocationPage } from "./pages/MarkLocationPage";
 import { PhotoUploadPage } from "./pages/PhotoUploadPage";
-import { ContributeRuinPage } from "./pages/ContributeRuinPage";
+import { SubmitBuildingPage } from "./pages/SubmitBuildingPage";
 import { AdminPage } from "./pages/AdminPage";
 
 function App() {
@@ -17,7 +17,7 @@ function App() {
         <Router>
           <Routes>
             <Route path="/" element={<AutoLayout />} />
-            <Route path="/contribute" element={<ContributeRuinPage />} />
+            <Route path="/contribute" element={<SubmitBuildingPage />} />
             <Route path="/mark-location" element={<MarkLocationPage />} />
             <Route path="/upload-photos" element={<PhotoUploadPage />} />
             <Route path="/admin" element={<AdminPage />} />
