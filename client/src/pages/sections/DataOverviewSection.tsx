@@ -1,33 +1,60 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+interface ApprovedBuilding {
+  id: string;
+  residents: number;
+  co2Saved: number;
+}
 
 export const DataOverviewSection = (): JSX.Element => {
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSecondTooltip, setShowSecondTooltip] = useState(false);
   const [showThirdTooltip, setShowThirdTooltip] = useState(false);
 
+  // Sample approved buildings data - this would come from your backend/state management
+  const approvedBuildings: ApprovedBuilding[] = [
+    // Currently empty as no buildings are approved yet
+    // Example structure:
+    // { id: "1", residents: 25, co2Saved: 120 },
+    // { id: "2", residents: 18, co2Saved: 95 }
+  ];
+
+  // Calculate totals from approved buildings
+  const calculatedData = useMemo(() => {
+    const totalBuildings = approvedBuildings.length;
+    const totalResidents = approvedBuildings.reduce((sum, building) => sum + building.residents, 0);
+    const totalCo2Saved = approvedBuildings.reduce((sum, building) => sum + building.co2Saved, 0);
+
+    return {
+      markedBuildings: totalBuildings.toLocaleString(),
+      potentialResidents: totalResidents.toLocaleString(),
+      co2Saved: `${totalCo2Saved}t`
+    };
+  }, [approvedBuildings]);
+
   // Data for the cards to enable mapping
   const overviewData = [
     {
       id: 1,
       icon: "/figmaAssets/frame.svg",
-      value: "1.217",
+      value: calculatedData.markedBuildings,
       description: "marked buildings",
       alt: "Frame",
     },
     {
       id: 2,
       icon: "/figmaAssets/frame-1.svg",
-      value: "6.085",
+      value: calculatedData.potentialResidents,
       description: "potential residents",
       alt: "Frame",
     },
     {
       id: 3,
       icon: "/figmaAssets/ic-baseline-co2.svg",
-      value: "57.199t",
+      value: calculatedData.co2Saved,
       description: "of saved CO2",
       alt: "Ic baseline",
     },
@@ -73,9 +100,9 @@ export const DataOverviewSection = (): JSX.Element => {
                   onPointerDownOutside={() => setShowTooltip(false)}
                 >
                   <div className="text-gray-800">
-                    <h3 className="font-bold text-lg mb-3 text-black">Users marked 1217 buildings</h3>
+                    <h3 className="font-bold text-lg mb-3 text-black">Approved Buildings</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      Each marked building requires verification by our project team to ensure accurate data.
+                      This shows the number of buildings that have been marked by users and approved by our admin team. Each building undergoes verification to ensure accurate data.
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
@@ -123,7 +150,7 @@ export const DataOverviewSection = (): JSX.Element => {
                   <div className="text-gray-800">
                     <h3 className="font-bold text-lg mb-3 text-black">Estimated Residents</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      The potential number of residents living in these buildings is calculated by approximating household size and the number of apartments in each building, using local averages and data from nearby buildings.
+                      The total number of potential residents is calculated from the sum of all residents estimates provided by our admin team for each approved building restoration project.
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
@@ -172,7 +199,7 @@ export const DataOverviewSection = (): JSX.Element => {
                   <div className="text-gray-800">
                     <h3 className="font-bold text-lg mb-3 text-black">Why Restoration Saves CO₂</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      Restoring buildings, instead constructing new ones, can save thousands of tons of CO₂ by reusing materials and infrastructure. This avoids emissions from new construction and reduces the need for additional roads and utilities. Estimates are based on each ruin's condition.
+                      Restoring buildings, instead constructing new ones, can save thousands of tons of CO₂ by reusing materials and infrastructure. The total shown is the sum of CO₂ savings estimated by our admin team for each approved building based on its condition and restoration potential.
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
