@@ -16,48 +16,12 @@ export const AutoLayout = (): JSX.Element => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
 
-  // Sample building data with photos and details
-  const sampleBuildingData = [
-    {
-      id: "1",
-      address: "Rua Augusta 123, Lisboa",
-      photos: [
-        "/figmaAssets/screenshot-2025-06-07-123509-1.png",
-        "/figmaAssets/image-21.png",
-        "/figmaAssets/unnamed.jpg"
-      ],
-      dateAdded: "June 15, 2024",
-      timeAdded: "14:30",
-      comments: "This beautiful Art Nouveau building has been abandoned for over 10 years. The facade is still in good condition but needs restoration.",
-      coordinates: { lat: 38.7150, lng: -9.1500 }
-    },
-    {
-      id: "2",
-      address: "Travessa do Carmo 45, Lisboa",
-      photos: [
-        "/figmaAssets/image-22.png",
-        "/figmaAssets/1000015747-1.png"
-      ],
-      dateAdded: "June 12, 2024",
-      timeAdded: "09:15",
-      comments: "Former commercial building, completely gutted inside. Could house multiple families if renovated.",
-      coordinates: { lat: 38.7250, lng: -9.1300 }
-    },
-    {
-      id: "3",
-      address: "Rua do Ouro 78, Lisboa",
-      photos: [
-        "/figmaAssets/unnamed.jpg"
-      ],
-      dateAdded: "June 10, 2024",
-      timeAdded: "16:45",
-      comments: "Historic building in Chiado area. Structural issues but great potential for restoration.",
-      coordinates: { lat: 38.7300, lng: -9.1400 }
-    }
-  ];
+  // Building data will be loaded from approved submissions only
+  // This array will be populated with buildings approved by admin
+  const approvedBuildingData: any[] = [];
 
-  // Map pins data with building information
-  const mapPins = sampleBuildingData.map((building) => ({
+  // Map pins data with building information - empty until buildings are approved
+  const mapPins = approvedBuildingData.map((building) => ({
     lat: building.coordinates.lat,
     lng: building.coordinates.lng,
     title: building.address,

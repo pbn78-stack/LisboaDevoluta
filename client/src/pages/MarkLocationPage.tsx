@@ -11,38 +11,10 @@ export const MarkLocationPage: React.FC = () => {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
 
-  // Sample building data - same as used in the main page
-  const buildingsData = [
-    {
-      id: "1",
-      address: "Rua Augusta, 123, Lisbon",
-      photos: ["/figmaAssets/image-21.png", "/figmaAssets/image-22.png"],
-      dateAdded: "15 Jun 2025",
-      timeAdded: "14:30",
-      comments: "Large building with potential for 20+ apartments",
-      coordinates: { lat: 38.7223, lng: -9.1393 }
-    },
-    {
-      id: "2", 
-      address: "Avenida da Liberdade, 456, Lisbon",
-      photos: ["/figmaAssets/image.png"],
-      dateAdded: "14 Jun 2025",
-      timeAdded: "16:45",
-      comments: "Historic building requiring restoration",
-      coordinates: { lat: 38.7250, lng: -9.1400 }
-    },
-    {
-      id: "3",
-      address: "Rua do Carmo, 789, Lisbon", 
-      photos: ["/figmaAssets/1000015747-1.png"],
-      dateAdded: "13 Jun 2025",
-      timeAdded: "10:15",
-      comments: "Small residential building with garden",
-      coordinates: { lat: 38.7200, lng: -9.1350 }
-    }
-  ];
+  // Building data will be loaded from approved submissions only
+  const approvedBuildingsData: any[] = [];
 
-  const markers = buildingsData.map(building => ({
+  const markers = approvedBuildingsData.map(building => ({
     lat: building.coordinates.lat,
     lng: building.coordinates.lng,
     title: building.address,
