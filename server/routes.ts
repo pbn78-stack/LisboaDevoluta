@@ -27,7 +27,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get buildings by status (for admin)
+  // Get all approved buildings (for public map) - must come before dynamic route
+  app.get("/api/buildings/approved/all", async (req, res) => {
+    try {
+      const buildings = await storage.getAllApprovedBuildings();
+      res.json(buildings);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch approved buildings" });
+    }
+  });
+
+  // Specific route for pending buildings - must come before dynamic route
+  app.get("/api/buildings/pending", async (req, res) => {
+    try {
+      const buildings = await storage.getBuildingsByStatus("pending");
+      res.json(buildings);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch pending buildings" });
+    }
+  });
+
+  // Get buildings by status (for admin) - dynamic route comes last
   app.get("/api/buildings/:status", async (req, res) => {
     try {
       const status = req.params.status as "pending" | "approved" | "rejected";
@@ -39,26 +59,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(buildings);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch buildings" });
-    }
-  });
-
-  // Specific route for pending buildings
-  app.get("/api/buildings/pending", async (req, res) => {
-    try {
-      const buildings = await storage.getBuildingsByStatus("pending");
-      res.json(buildings);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to fetch pending buildings" });
-    }
-  });
-
-  // Get all approved buildings (for public map)
-  app.get("/api/buildings/approved/all", async (req, res) => {
-    try {
-      const buildings = await storage.getAllApprovedBuildings();
-      res.json(buildings);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to fetch approved buildings" });
     }
   });
 

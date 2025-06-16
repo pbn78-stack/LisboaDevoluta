@@ -30,7 +30,7 @@ export const storage = {
 
   // Building operations
   insertBuilding: async (building: InsertBuilding): Promise<Building> => {
-    const [newBuilding] = await db.insert(buildings).values(building).returning();
+    const [newBuilding] = await db.insert(buildings).values(building as any).returning();
     return newBuilding;
   },
 
@@ -65,7 +65,7 @@ export const storage = {
 
   deleteBuilding: async (id: number): Promise<boolean> => {
     const result = await db.delete(buildings).where(eq(buildings.id, id));
-    return result.rowCount > 0;
+    return result.length > 0;
   },
 
   // Report operations
