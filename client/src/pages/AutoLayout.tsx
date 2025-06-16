@@ -183,7 +183,7 @@ export const AutoLayout = (): JSX.Element => {
           <CardContent className="p-0">
             <Button
               className="w-full h-full p-4 bg-transparent hover:bg-transparent rounded-lg border-none shadow-none"
-              onClick={() => navigate('/contribute-ruin')}
+              onClick={() => navigate('/mark-location')}
             >
               <span className="[font-family:'Work_Sans',Helvetica] font-bold text-colors-black text-lg text-center tracking-[0] leading-normal whitespace-nowrap">
                 CONTRIBUTE RUIN
