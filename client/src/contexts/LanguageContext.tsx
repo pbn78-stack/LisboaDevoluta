@@ -71,6 +71,9 @@ const translations: Record<Language, Record<string, string>> = {
     'photo.gallery': 'Adicionar da galeria',
     'photo.comments': 'Comentários',
     'photo.comments.placeholder': 'Adicione comentários sobre o edifício...',
+    'photo.upload.required': 'CARREGUE PELO MENOS UMA FOTO',
+    'photo.uploading': 'A CARREGAR...',
+    'photo.submit': 'SUBMETER DEVOLUTA',
     
     // Mark location page
     'location.title': 'MARCAR LOCALIZAÇÃO',
@@ -142,6 +145,9 @@ const translations: Record<Language, Record<string, string>> = {
     'photo.gallery': 'Add from gallery',
     'photo.comments': 'Comments',
     'photo.comments.placeholder': 'Add any comments about the building...',
+    'photo.upload.required': 'UPLOAD AT LEAST ONE PHOTO',
+    'photo.uploading': 'UPLOADING...',
+    'photo.submit': 'SUBMIT RUIN',
     
     // Mark location page
     'location.title': 'MARK LOCATION',

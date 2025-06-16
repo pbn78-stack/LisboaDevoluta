@@ -224,7 +224,7 @@ export const PhotoUploadPage: React.FC = () => {
                 : 'bg-[#ffbc12] hover:bg-[#e6a610] text-black'
             }`}
           >
-            {isUploading ? 'UPLOADING...' : uploadedPhotos.length === 0 ? 'UPLOAD AT LEAST ONE PHOTO' : 'SUBMIT RUIN'}
+            {isUploading ? t('photo.uploading') : uploadedPhotos.length === 0 ? t('photo.upload.required') : t('photo.submit')}
           </Button>
         </div>
 
