@@ -1,0 +1,418 @@
+
+import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { useNavigate } from 'react-router-dom';
+
+interface BuildingData {
+  id: string;
+  address: string;
+  photos: string[];
+  dateAdded: string;
+  timeAdded: string;
+  comments: string;
+  coordinates: { lat: number; lng: number };
+  status: 'pending' | 'approved' | 'reported';
+  reportReason?: string;
+}
+
+// Sample data for demonstration
+const samplePendingBuildings: BuildingData[] = [
+  {
+    id: "pending-1",
+    address: "Rua do Norte, 456, Lisbon",
+    photos: ["/figmaAssets/image-21.png", "/figmaAssets/image-22.png"],
+    dateAdded: "16 Jun 2025",
+    timeAdded: "09:30",
+    comments: "Old residential building with multiple floors, looks abandoned for years",
+    coordinates: { lat: 38.7180, lng: -9.1420 },
+    status: 'pending'
+  },
+  {
+    id: "pending-2",
+    address: "Avenida Central, 789, Lisbon",
+    photos: ["/figmaAssets/image.png"],
+    dateAdded: "15 Jun 2025",
+    timeAdded: "14:15",
+    comments: "Historic building requiring urgent restoration",
+    coordinates: { lat: 38.7210, lng: -9.1380 },
+    status: 'pending'
+  }
+];
+
+const sampleReportedBuildings: BuildingData[] = [
+  {
+    id: "reported-1",
+    address: "Rua Augusta, 123, Lisbon",
+    photos: ["/figmaAssets/1000015747-1.png"],
+    dateAdded: "14 Jun 2025",
+    timeAdded: "16:45",
+    comments: "This building appears to be in good condition, not abandoned",
+    coordinates: { lat: 38.7223, lng: -9.1393 },
+    status: 'reported',
+    reportReason: "Building is not actually abandoned - there are lights and activity inside"
+  }
+];
+
+export const AdminPage: React.FC = () => {
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState<'additions' | 'reports'>('additions');
+  const [pendingBuildings, setPendingBuildings] = useState(samplePendingBuildings);
+  const [reportedBuildings, setReportedBuildings] = useState(sampleReportedBuildings);
+
+  const AdditionCard: React.FC<{ building: BuildingData }> = ({ building }) => {
+    const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+    const [residents, setResidents] = useState('');
+    const [co2Saved, setCo2Saved] = useState('');
+
+    const handleApprove = () => {
+      console.log('Approved building:', building.id, { residents, co2Saved });
+      setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+    };
+
+    const handleDelete = () => {
+      console.log('Deleted building:', building.id);
+      setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+    };
+
+    return (
+      <Card className="bg-amber-50 rounded-2xl max-w-md w-full mb-4">
+        <CardContent className="p-0">
+          {/* Photo carousel */}
+          <div className="relative h-64 bg-gray-100 rounded-t-2xl overflow-hidden">
+            <img
+              src={building.photos[currentPhotoIndex]}
+              alt={`Building photo ${currentPhotoIndex + 1}`}
+              className="w-full h-full object-contain"
+            />
+            
+            {building.photos.length > 1 && (
+              <>
+                <button
+                  onClick={() => setCurrentPhotoIndex(prev => 
+                    prev === 0 ? building.photos.length - 1 : prev - 1
+                  )}
+                  className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 rounded-full p-1 hover:bg-opacity-100"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={() => setCurrentPhotoIndex(prev => 
+                    prev === building.photos.length - 1 ? 0 : prev + 1
+                  )}
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 rounded-full p-1 hover:bg-opacity-100"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+                <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
+                  {building.photos.map((_, index) => (
+                    <div
+                      key={index}
+                      className={`w-2 h-2 rounded-full ${
+                        index === currentPhotoIndex ? 'bg-white' : 'bg-white bg-opacity-50'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Content */}
+          <div className="p-4 space-y-4">
+            {/* Address */}
+            <div>
+              <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
+                Address
+              </h4>
+              <p className="font-['Work_Sans',Helvetica] text-sm text-black">
+                {building.address}
+              </p>
+            </div>
+
+            {/* Date and time */}
+            <div>
+              <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
+                Added on
+              </h4>
+              <p className="font-['Work_Sans',Helvetica] text-sm text-black">
+                {building.dateAdded} at {building.timeAdded}
+              </p>
+            </div>
+
+            {/* Comments */}
+            {building.comments && (
+              <div>
+                <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
+                  Comments
+                </h4>
+                <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
+                  {building.comments}
+                </p>
+              </div>
+            )}
+
+            {/* Admin input fields */}
+            <div className="space-y-3">
+              <div>
+                <Label htmlFor={`residents-${building.id}`} className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
+                  Number of Residents
+                </Label>
+                <Input
+                  id={`residents-${building.id}`}
+                  type="number"
+                  value={residents}
+                  onChange={(e) => setResidents(e.target.value)}
+                  placeholder="Enter estimated residents"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor={`co2-${building.id}`} className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
+                  CO₂ Saved (t)
+                </Label>
+                <Input
+                  id={`co2-${building.id}`}
+                  type="number"
+                  value={co2Saved}
+                  onChange={(e) => setCo2Saved(e.target.value)}
+                  placeholder="Enter CO₂ saved in tons"
+                  className="mt-1"
+                />
+              </div>
+            </div>
+
+            {/* Action buttons */}
+            <div className="flex justify-between items-center pt-2">
+              <Button
+                onClick={handleDelete}
+                variant="outline"
+                className="text-red-600 border-red-600 hover:bg-red-50"
+              >
+                Delete
+              </Button>
+              <Button
+                onClick={handleApprove}
+                className="bg-green-600 hover:bg-green-700 text-white"
+              >
+                Approve
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  };
+
+  const ReportCard: React.FC<{ building: BuildingData }> = ({ building }) => {
+    const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+
+    const handleResolve = () => {
+      console.log('Resolved report - keeping building:', building.id);
+      setReportedBuildings(prev => prev.filter(b => b.id !== building.id));
+    };
+
+    const handleDelete = () => {
+      console.log('Deleted reported building:', building.id);
+      setReportedBuildings(prev => prev.filter(b => b.id !== building.id));
+    };
+
+    return (
+      <Card className="bg-amber-50 rounded-2xl max-w-md w-full mb-4">
+        <CardContent className="p-0">
+          {/* Photo carousel */}
+          <div className="relative h-64 bg-gray-100 rounded-t-2xl overflow-hidden">
+            <img
+              src={building.photos[currentPhotoIndex]}
+              alt={`Building photo ${currentPhotoIndex + 1}`}
+              className="w-full h-full object-contain"
+            />
+            
+            {building.photos.length > 1 && (
+              <>
+                <button
+                  onClick={() => setCurrentPhotoIndex(prev => 
+                    prev === 0 ? building.photos.length - 1 : prev - 1
+                  )}
+                  className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 rounded-full p-1 hover:bg-opacity-100"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={() => setCurrentPhotoIndex(prev => 
+                    prev === building.photos.length - 1 ? 0 : prev + 1
+                  )}
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 rounded-full p-1 hover:bg-opacity-100"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+                <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
+                  {building.photos.map((_, index) => (
+                    <div
+                      key={index}
+                      className={`w-2 h-2 rounded-full ${
+                        index === currentPhotoIndex ? 'bg-white' : 'bg-white bg-opacity-50'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Content */}
+          <div className="p-4 space-y-4">
+            {/* Address */}
+            <div>
+              <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
+                Address
+              </h4>
+              <p className="font-['Work_Sans',Helvetica] text-sm text-black">
+                {building.address}
+              </p>
+            </div>
+
+            {/* Date and time */}
+            <div>
+              <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
+                Added on
+              </h4>
+              <p className="font-['Work_Sans',Helvetica] text-sm text-black">
+                {building.dateAdded} at {building.timeAdded}
+              </p>
+            </div>
+
+            {/* Original Comments */}
+            {building.comments && (
+              <div>
+                <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
+                  Original Comments
+                </h4>
+                <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
+                  {building.comments}
+                </p>
+              </div>
+            )}
+
+            {/* Report Reason */}
+            {building.reportReason && (
+              <div>
+                <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-red-600 mb-1">
+                  Report Reason
+                </h4>
+                <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
+                  {building.reportReason}
+                </p>
+              </div>
+            )}
+
+            {/* Action buttons */}
+            <div className="flex justify-between items-center pt-2">
+              <Button
+                onClick={handleDelete}
+                variant="outline"
+                className="text-red-600 border-red-600 hover:bg-red-50"
+              >
+                Delete
+              </Button>
+              <Button
+                onClick={handleResolve}
+                className="bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                Resolve
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  };
+
+  return (
+    <div className="bg-amber-50 min-h-screen">
+      <div className="bg-amber-50 w-full max-w-[390px] mx-auto min-h-screen flex flex-col">
+        {/* Header */}
+        <header className="flex items-center justify-between p-4 pt-9 bg-amber-50 z-10">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate("/")}
+            className="p-2"
+          >
+            <ArrowLeft className="h-6 w-6" />
+          </Button>
+          <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
+            ADMIN PORTAL
+          </h1>
+          <div className="w-10" />
+        </header>
+
+        {/* Tab navigation */}
+        <div className="flex bg-white mx-4 rounded-lg mb-4">
+          <button
+            onClick={() => setActiveTab('additions')}
+            className={`flex-1 py-3 px-4 rounded-lg font-['Work_Sans',Helvetica] font-semibold text-sm transition-colors ${
+              activeTab === 'additions'
+                ? 'bg-[#ffbc12] text-black'
+                : 'text-gray-600 hover:text-black'
+            }`}
+          >
+            Additions ({pendingBuildings.length})
+          </button>
+          <button
+            onClick={() => setActiveTab('reports')}
+            className={`flex-1 py-3 px-4 rounded-lg font-['Work_Sans',Helvetica] font-semibold text-sm transition-colors ${
+              activeTab === 'reports'
+                ? 'bg-[#ffbc12] text-black'
+                : 'text-gray-600 hover:text-black'
+            }`}
+          >
+            Reports ({reportedBuildings.length})
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 px-4 pb-6">
+          {activeTab === 'additions' ? (
+            <div>
+              <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
+                Pending Additions
+              </h2>
+              {pendingBuildings.length === 0 ? (
+                <div className="text-center py-8 text-gray-500">
+                  No pending additions to review
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {pendingBuildings.map(building => (
+                    <AdditionCard key={building.id} building={building} />
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div>
+              <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
+                Reported Buildings
+              </h2>
+              {reportedBuildings.length === 0 ? (
+                <div className="text-center py-8 text-gray-500">
+                  No reports to review
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {reportedBuildings.map(building => (
+                    <ReportCard key={building.id} building={building} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

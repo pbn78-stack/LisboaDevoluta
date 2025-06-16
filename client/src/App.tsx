@@ -5,9 +5,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { AutoLayout } from "./pages/AutoLayout";
-import { ContributeRuinPage } from './pages/ContributeRuinPage';
-import { MarkLocationPage } from './pages/MarkLocationPage';
-import { PhotoUploadPage } from './pages/PhotoUploadPage';
+import { MarkLocationPage } from "./pages/MarkLocationPage";
+import { PhotoUploadPage } from "./pages/PhotoUploadPage";
+import { ContributeRuinPage } from "./pages/ContributeRuinPage";
+import { AdminPage } from "./pages/AdminPage";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
             <Route path="/contribute" element={<ContributeRuinPage />} />
             <Route path="/mark-location" element={<MarkLocationPage />} />
             <Route path="/upload-photos" element={<PhotoUploadPage />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Toaster />
