@@ -1,0 +1,185 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+export type Language = 'pt' | 'en';
+
+interface LanguageContextType {
+  language: Language;
+  setLanguage: (lang: Language) => void;
+  t: (key: string) => string;
+}
+
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+// Translation keys - you'll provide the Portuguese translations
+const translations: Record<Language, Record<string, string>> = {
+  pt: {
+    // Navigation and common
+    'nav.home': 'Início',
+    'nav.contribute': 'Contribuir',
+    'nav.admin': 'Admin',
+    'button.back': 'Voltar',
+    'button.submit': 'Submeter',
+    'button.save': 'Guardar',
+    'button.delete': 'Eliminar',
+    'button.approve': 'Aprovar',
+    'button.reject': 'Rejeitar',
+    'button.cancel': 'Cancelar',
+    'loading': 'A carregar...',
+    
+    // Home page
+    'home.title': 'Mapeamento de Edifícios',
+    'home.subtitle': 'Descubra e documente edifícios na sua área',
+    
+    // Submit building page
+    'submit.title': 'SUBMETER EDIFÍCIO',
+    'submit.address': 'Morada',
+    'submit.address.placeholder': 'Introduza a morada do edifício',
+    'submit.location': 'Localização',
+    'submit.location.help': 'Toque para selecionar a localização',
+    'submit.location.selected': 'Localização selecionada',
+    'submit.comments': 'Comentários',
+    'submit.comments.placeholder': 'Descreva a condição do edifício, história ou outros detalhes relevantes',
+    'submit.button': 'Submeter Edifício',
+    'submit.submitting': 'A submeter...',
+    'submit.success': 'Edifício submetido com sucesso! Será revisto por um administrador.',
+    'submit.error': 'Falha ao submeter edifício. Tente novamente.',
+    
+    // Admin page
+    'admin.title': 'PORTAL ADMIN',
+    'admin.additions': 'Adições',
+    'admin.reports': 'Relatórios',
+    'admin.pending.additions': 'Adições Pendentes',
+    'admin.pending.reports': 'Relatórios Pendentes',
+    'admin.no.additions': 'Nenhuma adição pendente para rever',
+    'admin.no.reports': 'Nenhum relatório para rever',
+    'admin.address': 'Morada',
+    'admin.added.on': 'Adicionado em',
+    'admin.comments': 'Comentários',
+    'admin.original.comments': 'Comentários Originais',
+    'admin.residents': 'Nº de Residentes',
+    'admin.co2.saved': 'CO2 Poupado (toneladas)',
+    'admin.building.approved': 'Edifício aprovado com sucesso!',
+    'admin.building.deleted': 'Edifício eliminado com sucesso!',
+    'admin.approve.error': 'Falha ao aprovar edifício. Tente novamente.',
+    'admin.delete.error': 'Falha ao eliminar edifício. Tente novamente.',
+    
+    // Photo upload page
+    'photo.title': 'Adicionar Foto',
+    'photo.upload': 'Carregar Fotos',
+    'photo.comments': 'Comentários',
+    'photo.comments.placeholder': 'Adicione comentários sobre as fotos...',
+    
+    // Mark location page
+    'location.title': 'MARCAR LOCALIZAÇÃO',
+    'location.help': 'Toque no mapa para marcar a localização do edifício',
+    'location.selected': 'Localização selecionada',
+    'location.continue': 'Continuar',
+    
+    // Error messages
+    'error.general': 'Ocorreu um erro. Tente novamente.',
+    'error.network': 'Erro de rede. Verifique a sua ligação.',
+    'error.not.found': 'Página não encontrada',
+  },
+  en: {
+    // Navigation and common
+    'nav.home': 'Home',
+    'nav.contribute': 'Contribute',
+    'nav.admin': 'Admin',
+    'button.back': 'Back',
+    'button.submit': 'Submit',
+    'button.save': 'Save',
+    'button.delete': 'Delete',
+    'button.approve': 'Approve',
+    'button.reject': 'Reject',
+    'button.cancel': 'Cancel',
+    'loading': 'Loading...',
+    
+    // Home page
+    'home.title': 'Building Mapping',
+    'home.subtitle': 'Discover and document buildings in your area',
+    
+    // Submit building page
+    'submit.title': 'SUBMIT BUILDING',
+    'submit.address': 'Address',
+    'submit.address.placeholder': 'Enter building address',
+    'submit.location': 'Location',
+    'submit.location.help': 'Tap to select location',
+    'submit.location.selected': 'Location selected',
+    'submit.comments': 'Comments',
+    'submit.comments.placeholder': 'Describe the building condition, history, or other relevant details',
+    'submit.button': 'Submit Building',
+    'submit.submitting': 'Submitting...',
+    'submit.success': 'Building submitted successfully! It will be reviewed by an admin.',
+    'submit.error': 'Failed to submit building. Please try again.',
+    
+    // Admin page
+    'admin.title': 'ADMIN PORTAL',
+    'admin.additions': 'Additions',
+    'admin.reports': 'Reports',
+    'admin.pending.additions': 'Pending Additions',
+    'admin.pending.reports': 'Pending Reports',
+    'admin.no.additions': 'No pending additions to review',
+    'admin.no.reports': 'No reports to review',
+    'admin.address': 'Address',
+    'admin.added.on': 'Added on',
+    'admin.comments': 'Comments',
+    'admin.original.comments': 'Original Comments',
+    'admin.residents': 'Estimated Residents',
+    'admin.co2.saved': 'CO2 Saved (tons)',
+    'admin.building.approved': 'Building approved successfully!',
+    'admin.building.deleted': 'Building deleted successfully!',
+    'admin.approve.error': 'Failed to approve building. Please try again.',
+    'admin.delete.error': 'Failed to delete building. Please try again.',
+    
+    // Photo upload page
+    'photo.title': 'Add Photo',
+    'photo.upload': 'Upload Photos',
+    'photo.comments': 'Comments',
+    'photo.comments.placeholder': 'Add comments about the photos...',
+    
+    // Mark location page
+    'location.title': 'MARK LOCATION',
+    'location.help': 'Tap on the map to mark the building location',
+    'location.selected': 'Location selected',
+    'location.continue': 'Continue',
+    
+    // Error messages
+    'error.general': 'An error occurred. Please try again.',
+    'error.network': 'Network error. Check your connection.',
+    'error.not.found': 'Page not found',
+  }
+};
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [language, setLanguageState] = useState<Language>('pt'); // Default to Portuguese
+
+  useEffect(() => {
+    const savedLanguage = localStorage.getItem('language') as Language;
+    if (savedLanguage && (savedLanguage === 'pt' || savedLanguage === 'en')) {
+      setLanguageState(savedLanguage);
+    }
+  }, []);
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    localStorage.setItem('language', lang);
+  };
+
+  const t = (key: string): string => {
+    return translations[language][key] || key;
+  };
+
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+};
+
+export const useLanguage = () => {
+  const context = useContext(LanguageContext);
+  if (context === undefined) {
+    throw new Error('useLanguage must be used within a LanguageProvider');
+  }
+  return context;
+};
