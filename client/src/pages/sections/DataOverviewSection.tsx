@@ -9,18 +9,14 @@ interface ApprovedBuilding {
   co2Saved: number;
 }
 
-export const DataOverviewSection = (): JSX.Element => {
+interface DataOverviewSectionProps {
+  approvedBuildings?: ApprovedBuilding[];
+}
+
+export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSectionProps): JSX.Element => {
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSecondTooltip, setShowSecondTooltip] = useState(false);
   const [showThirdTooltip, setShowThirdTooltip] = useState(false);
-
-  // Sample approved buildings data - this would come from your backend/state management
-  const approvedBuildings: ApprovedBuilding[] = [
-    // Currently empty as no buildings are approved yet
-    // Example structure:
-    // { id: "1", residents: 25, co2Saved: 120 },
-    // { id: "2", residents: 18, co2Saved: 95 }
-  ];
 
   // Calculate totals from approved buildings
   const calculatedData = useMemo(() => {

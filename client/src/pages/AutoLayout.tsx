@@ -14,10 +14,43 @@ export const AutoLayout = (): JSX.Element => {
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
+  const [approvedBuildingData, setApprovedBuildingData] = useState<any[]>([]);
 
-  // Building data will be loaded from approved submissions only
-  // This array will be populated with buildings approved by admin
-  const approvedBuildingData: any[] = [];
+  // Load approved buildings from API
+  React.useEffect(() => {
+    const fetchApprovedBuildings = async () => {
+      try {
+        const response = await fetch('/api/buildings/approved');
+        if (response.ok) {
+          const buildings = await response.json();
+          // Transform API data to match component structure
+          const transformedBuildings = buildings.map((building: any) => ({
+            id: building.id.toString(),
+            address: building.address,
+            photos: building.photos || [],
+            dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'short', 
+              day: 'numeric' 
+            }),
+            timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
+              hour: '2-digit', 
+              minute: '2-digit' 
+            }),
+            comments: building.comments || '',
+            coordinates: building.coordinates,
+            residents: building.estimatedResidents || 0,
+            co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
+          }));
+          setApprovedBuildingData(transformedBuildings);
+        }
+      } catch (error) {
+        console.error('Error fetching approved buildings:', error);
+      }
+    };
+
+    fetchApprovedBuildings();
+  }, []);
 
   // Map pins data with building information - empty until buildings are approved
   const mapPins = approvedBuildingData.map((building) => ({
@@ -66,7 +99,7 @@ export const AutoLayout = (): JSX.Element => {
             </h2>
           </div>
 
-          <DataOverviewSection />
+          <DataOverviewSection approvedBuildings={approvedBuildingData} />
 
           {/* Map section */}
           <div className="relative w-full h-[440px]">

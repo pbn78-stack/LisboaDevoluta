@@ -104,26 +104,42 @@ export const AdminPage: React.FC = () => {
 
     const handleApprove = async () => {
       try {
+        const updateData: any = {
+          status: 'approved'
+        };
+
+        // Only include numeric values if they are valid numbers
+        if (residents && !isNaN(parseInt(residents))) {
+          updateData.estimatedResidents = parseInt(residents);
+        }
+        if (co2Saved && !isNaN(parseFloat(co2Saved))) {
+          updateData.co2Saved = parseFloat(co2Saved);
+        }
+
+        console.log('Sending approval data:', updateData);
+
         const response = await fetch(`/api/buildings/${building.id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({
-            status: 'approved',
-            estimatedResidents: residents ? parseInt(residents) : undefined,
-            co2Saved: co2Saved ? parseFloat(co2Saved) : undefined,
-          }),
+          body: JSON.stringify(updateData),
         });
+
+        const responseData = await response.text();
+        console.log('Approval response:', response.status, responseData);
 
         if (response.ok) {
           setPendingBuildings(prev => prev.filter(b => b.id !== building.id));
+          alert('Building approved successfully!');
           console.log('Approved building:', building.id, { residents, co2Saved });
         } else {
-          console.error('Failed to approve building');
+          console.error('Failed to approve building:', responseData);
+          alert('Failed to approve building. Please try again.');
         }
       } catch (error) {
         console.error('Error approving building:', error);
+        alert('An error occurred while approving the building.');
       }
     };
 
