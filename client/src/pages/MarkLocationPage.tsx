@@ -97,16 +97,16 @@ export const MarkLocationPage: React.FC = () => {
         </Button>
       </header>
 
-      {/* Title */}
-      <div className="px-4 pb-4">
+      {/* Title outside header */}
+      <div className="px-4 pb-6">
         <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black text-center">
           Mark the Exact Location
         </h1>
       </div>
 
-      {/* Map container - takes most of the remaining space */}
-      <div className="flex-1 px-4 pb-4">
-        <div className="w-full h-full relative">
+      {/* Centered map container */}
+      <div className="flex-1 flex items-center justify-center px-4">
+        <div className="w-full h-[400px] relative">
           <GoogleMap
             center={userLocation || { lat: 38.7223, lng: -9.1393 }}
             zoom={15}
@@ -128,7 +128,7 @@ export const MarkLocationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom button */}
+      {/* Bottom button - always visible */}
       <div className="p-4">
         <Button
           onClick={handleMarkLocation}
