@@ -7,7 +7,7 @@ import { ArrowLeft, MapPin } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 import { GoogleMap } from '@/components/GoogleMap';
 import { useLanguage } from '../contexts/LanguageContext';
-import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 
 export const SubmitBuildingPage: React.FC = () => {
   const navigate = useNavigate();

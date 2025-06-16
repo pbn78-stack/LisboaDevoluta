@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
-import { useLanguage, Language } from '@/contexts/LanguageContext';
+import { useLanguage, Language } from '../contexts/LanguageContext';
 import { Globe } from 'lucide-react';
 
 export const LanguageSwitcher: React.FC = () => {
