@@ -96,9 +96,9 @@ export const MarkLocationPage: React.FC = () => {
           </Button>
         </header>
 
-        {/* Title moved out of header */}
-        <div className="px-4 pb-4">
-          <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black text-center">
+        {/* Title */}
+        <div className="px-4 pb-6">
+          <h1 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-black text-center tracking-wide">
             MARK EXACT LOCATION
           </h1>
         </div>
