@@ -104,8 +104,8 @@ export const MarkLocationPage: React.FC = () => {
         </h1>
       </div>
 
-      {/* Centered map container */}
-      <div className="flex-1 flex items-center justify-center px-4">
+      {/* Map container */}
+      <div className="px-4">
         <div className="w-full h-[400px] relative">
           <GoogleMap
             center={userLocation || { lat: 38.7223, lng: -9.1393 }}
@@ -128,14 +128,14 @@ export const MarkLocationPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom button - always visible */}
-      <div className="p-4">
+      {/* Button positioned 32px under the map */}
+      <div className="px-4 pt-8">
         <Button
           onClick={handleMarkLocation}
           disabled={!selectedLocation}
-          className={`w-full py-4 rounded-lg border-2 border-solid border-[#18191f] font-['Work_Sans',Helvetica] font-bold text-lg ${
+          className={`px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold ${
             selectedLocation 
-              ? 'bg-[#ffbc12] hover:bg-[#e6a610] text-black shadow-[0px_16px_16px_6px_#0c0c0d1a]' 
+              ? 'bg-[#ffbc12] hover:bg-[#e6a610] text-black' 
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}
         >
