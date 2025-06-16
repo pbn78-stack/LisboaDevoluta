@@ -282,10 +282,10 @@ const translations: Record<Language, Record<string, string>> = {
     
     // MapSection (Why is this project important)
     'map.importance.title': 'Why is this project important?',
-    'map.importance.para1': 'This project aims at <strong>mapping all dilapidated buildings</strong> in Lisbon city, estimate how many people could live in them, and how much CO₂ could be saved through restoration. <strong>All data will be made public</strong> to support actions by municipalities and organizations.',
-    'map.importance.para2': 'Lisbon\'s <strong>housing crisis</strong> has been <strong>critical for years</strong>. While most attention goes to <strong>Airbnb</strong> and <strong>short-term rentals</strong>, freeing up those units offers only a short-term fix.',
-    'map.importance.para3': '<strong>Reconstructing abandoned buildings</strong>, however, could be part of a <strong>long-term solution</strong>—especially if supported by policy changes.',
-    'map.importance.para4': 'Today, the <strong>municipality lacks a clear picture</strong> of the problem and instead promotes <strong>mass construction</strong> on the outskirts—destroying ecosystems, increasing flood risks, and offering high-priced housing <strong>that doesn\'t serve average citizens</strong>.',
+    'map.importance.para1': 'This project aims at mapping all dilapidated buildings in Lisbon city, estimate how many people could live in them, and how much CO₂ could be saved through restoration. All data will be made public to support actions by municipalities and organizations.',
+    'map.importance.para2': 'Lisbon\'s housing crisis has been critical for years. While most attention goes to Airbnb and short-term rentals, freeing up those units offers only a short-term fix.',
+    'map.importance.para3': 'Reconstructing abandoned buildings, however, could be part of a long-term solution—especially if supported by policy changes.',
+    'map.importance.para4': 'Today, the municipality lacks a clear picture of the problem and instead promotes mass construction on the outskirts—destroying ecosystems, increasing flood risks, and offering high-priced housing that doesn\'t serve average citizens.',
 
     // Building Modal
     'modal.building.address': 'Address',

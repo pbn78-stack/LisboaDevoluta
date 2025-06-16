@@ -20,24 +20,18 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div 
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-      onClick={onClose}
-    >
-      <Card 
-        className="bg-amber-50 rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <Card className="bg-amber-50 rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto">
         <CardContent className="p-6">
           <div className="flex justify-between items-center mb-4">
             <div></div>
             <Button
               variant="ghost"
-              size="lg"
+              size="sm"
               onClick={onClose}
-              className="h-10 w-10 p-0"
+              className="h-8 w-8 p-0"
             >
-              <X className="h-6 w-6" />
+              <X className="h-4 w-4" />
             </Button>
           </div>
 
