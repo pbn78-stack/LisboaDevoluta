@@ -137,13 +137,13 @@ export const AutoLayout = (): JSX.Element => {
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/>
                 </svg>
-                Contact us via Email
+                info@lisboadevoluta.org
               </Button>
             </div>
           </section>
 
           {/* Follow Us Section */}
-          <section className="flex flex-col items-center gap-6 pt-6 pb-8 px-6 w-full">
+          <section className="flex flex-col items-center gap-3 pt-3 pb-8 px-6 w-full">
             <div className="flex flex-col items-center gap-6 max-w-[342px] w-full">
               <Button
                 onClick={() => window.open('https://instagram.com', '_blank')}
