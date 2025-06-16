@@ -24,11 +24,59 @@ export const PhotoUploadPage: React.FC = () => {
     }
   };
 
-  const handleSubmit = () => {
-    console.log('Photos uploaded:', uploadedPhotos);
-    console.log('Comments:', comments);
-    // Here you would typically upload the photos and comments to your backend
-    navigate('/');
+  const handleSubmit = async () => {
+    try {
+      console.log('Photos uploaded:', uploadedPhotos);
+      console.log('Comments:', comments);
+      
+      // Get location data from localStorage (set by MarkLocationPage)
+      const locationData = localStorage.getItem('selectedLocation');
+      const selectedLocation = locationData ? JSON.parse(locationData) : null;
+      
+      if (!selectedLocation) {
+        alert('Location data missing. Please go back and select a location.');
+        return;
+      }
+
+      // Get address from localStorage if available
+      const addressData = localStorage.getItem('selectedAddress') || 'Address not provided';
+      
+      const buildingData = {
+        address: addressData,
+        coordinates: selectedLocation,
+        photos: uploadedPhotos,
+        comments: comments || undefined,
+      };
+
+      console.log('Submitting building data:', buildingData);
+
+      const response = await fetch('/api/buildings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(buildingData),
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        console.log('Building submitted successfully:', result);
+        
+        // Clear localStorage
+        localStorage.removeItem('selectedLocation');
+        localStorage.removeItem('selectedAddress');
+        
+        alert('Building submitted successfully! It will be reviewed by our admin team.');
+        navigate('/');
+      } else {
+        const errorData = await response.text();
+        console.error('Failed to submit building:', errorData);
+        alert('Failed to submit building. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error submitting building:', error);
+      alert('An error occurred while submitting the building.');
+    }
   };
 
   return (

@@ -1,6 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 import { GoogleMap } from '@/components/GoogleMap';
@@ -10,6 +12,7 @@ export const MarkLocationPage: React.FC = () => {
   
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [address, setAddress] = useState<string>('');
 
   // Building data will be loaded from approved submissions only
   const approvedBuildingsData: any[] = [];
@@ -49,6 +52,14 @@ export const MarkLocationPage: React.FC = () => {
   const handleMarkLocation = () => {
     if (selectedLocation) {
       console.log('Selected location:', selectedLocation);
+      
+      // Store location data in localStorage for PhotoUploadPage
+      localStorage.setItem('selectedLocation', JSON.stringify(selectedLocation));
+      
+      // Store address (either user input or coordinates)
+      const finalAddress = address.trim() || `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`;
+      localStorage.setItem('selectedAddress', finalAddress);
+      
       navigate('/upload-photos');
     }
   };
@@ -83,13 +94,28 @@ export const MarkLocationPage: React.FC = () => {
             userLocation={userLocation}
           />
           
-          {/* Instruction overlay */}
-          <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs z-10">
-            <div className="flex items-center gap-2 text-sm">
-              <MapPin className="h-4 w-4 text-blue-600" />
-              <span className="font-['Work_Sans',Helvetica] text-gray-700">
-                Move the map to position the pin on the exact building location
-              </span>
+          {/* Address input overlay */}
+          <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-4 max-w-sm z-10 w-80">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm">
+                <MapPin className="h-4 w-4 text-blue-600" />
+                <span className="font-['Work_Sans',Helvetica] text-gray-700">
+                  Move the map to position the pin on the exact building location
+                </span>
+              </div>
+              <div>
+                <Label htmlFor="address" className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
+                  Building Address (Optional)
+                </Label>
+                <Input
+                  id="address"
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Enter building address"
+                  className="mt-1"
+                />
+              </div>
             </div>
           </div>
 
