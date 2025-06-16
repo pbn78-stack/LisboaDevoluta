@@ -150,7 +150,7 @@ export const DataOverviewSection = (): JSX.Element => {
                   <div className="text-gray-800">
                     <h3 className="font-bold text-lg mb-3 text-black">Estimated Residents</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      The total number of potential residents is calculated from the sum of all residents estimates provided by our admin team for each approved building restoration project.
+                      The {calculatedData.potentialResidents} residents could be living in these buildings. We calculate it by approximating household size and the number of apartments in each building, using local averages and data from nearby buildings.
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
