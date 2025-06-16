@@ -37,21 +37,21 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
       id: 1,
       icon: "/figmaAssets/frame.svg",
       value: calculatedData.markedBuildings,
-      description: "marked buildings",
+      descriptionKey: "data.marked_buildings",
       alt: "Frame",
     },
     {
       id: 2,
       icon: "/figmaAssets/frame-1.svg",
       value: calculatedData.potentialResidents,
-      description: "potential residents",
+      descriptionKey: "data.potential_residents",
       alt: "Frame",
     },
     {
       id: 3,
       icon: "/figmaAssets/ic-baseline-co2.svg",
       value: calculatedData.co2Saved,
-      description: "of saved CO2",
+      descriptionKey: "data.saved_co2",
       alt: "Ic baseline",
     },
   ];
@@ -77,7 +77,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                         </div>
 
                         <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                          {item.description}
+                          {t(item.descriptionKey)}
                         </div>
                       </div>
 
@@ -85,7 +85,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                         variant="link"
                         className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
                       >
-                        Methodology
+                        {t('data.methodology')}
                       </Button>
                     </CardContent>
                   </Card>
@@ -125,7 +125,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                         </div>
 
                         <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                          {item.description}
+                          {t(item.descriptionKey)}
                         </div>
                       </div>
 
@@ -133,7 +133,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                         variant="link"
                         className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
                       >
-                        Methodology
+                        {t('data.methodology')}
                       </Button>
                     </CardContent>
                   </Card>
@@ -173,8 +173,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                         </div>
 
                         <div className="font-medium text-[#000000ab] text-sm text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
-                          <div>of saved</div>
-                          <div>CO₂</div>
+                          {t(item.descriptionKey)}
                         </div>
                       </div>
 
@@ -182,7 +181,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                         variant="link"
                         className="p-0 h-auto font-medium text-[#2d2d2e] text-sm text-center tracking-[0.10px] leading-5 underline font-['Work_Sans',Helvetica] mb-3"
                       >
-                        Methodology
+                        {t('data.methodology')}
                       </Button>
                     </CardContent>
                   </Card>

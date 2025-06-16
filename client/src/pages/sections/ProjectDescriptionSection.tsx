@@ -8,33 +8,36 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 export const ProjectDescriptionSection = (): JSX.Element => {
+  const { t } = useLanguage();
+  
   // Data for carousel items
   const carouselItems = [
     {
       image: "/figmaAssets/screenshot-2025-06-07-123509-1.png",
-      caption: "SOME ARE COMMON",
+      captionKey: "carousel.some.common",
       alt: "Screenshot of a building",
     },
     {
       image: "/figmaAssets/image-21.png",
-      caption: "SOME ARE BEAUTIFUL",
+      captionKey: "carousel.some.beautiful",
       alt: "Image of a building",
     },
     {
       image: "/figmaAssets/unnamed.jpg",
-      caption: "SOME WERE BUSINESSES",
+      captionKey: "carousel.some.businesses",
       alt: "Image of a business building",
     },
     {
       image: "/figmaAssets/1000015747-1.png",
-      caption: "SOME ARE JUST WALLS",
+      captionKey: "carousel.some.walls",
       alt: "Element showing a wall",
     },
     {
       image: "/figmaAssets/image-22.png",
-      caption: "ALL ARE EMPTY",
+      captionKey: "carousel.all.empty",
       alt: "Image of an empty building",
     },
   ];
@@ -56,7 +59,7 @@ export const ProjectDescriptionSection = (): JSX.Element => {
                       />
                     </div>
                     <div className="mt-4 mb-2 font-bold text-lg text-center font-['Work_Sans',Helvetica]">
-                      {item.caption}
+                      {t(item.captionKey)}
                     </div>
                   </CardContent>
                 </Card>

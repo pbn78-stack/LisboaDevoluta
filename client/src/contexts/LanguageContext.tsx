@@ -29,6 +29,53 @@ const translations: Record<Language, Record<string, string>> = {
     // Home page
     'home.title': 'Mapeamento das devolutas',
     'home.subtitle': 'Descubra e documente edifícios na sua área',
+    'home.importance.text': 'Embora as rendas continuem a subir, existem milhares de edifícios vazios a desmoronar-se por toda a cidade de Lisboa.',
+    'home.importance.highlight': 'Vamos mapeá-los para impulsionar a mudança!',
+    
+    // Carousel captions
+    'carousel.some.common': 'ALGUNS SÃO COMUNS',
+    'carousel.some.beautiful': 'ALGUNS SÃO BONITOS',
+    'carousel.some.businesses': 'ALGUNS ERAM NEGÓCIOS',
+    'carousel.some.walls': 'ALGUNS SÃO APENAS PAREDES',
+    'carousel.all.empty': 'TODOS ESTÃO VAZIOS',
+    
+    // Data section
+    'data.our.title': 'Os nossos dados',
+    'data.marked.buildings': 'edifícios marcados',
+    'data.potential.residents': 'residentes potenciais',
+    'data.saved.co2': 'de CO2 poupado',
+    'data.methodology': 'Metodologia',
+    'data.tooltip.buildings.title': 'Utilizadores marcaram {count} edifícios',
+    'data.tooltip.buildings.text': 'Cada edifício marcado requer verificação da nossa equipa do projeto para garantir dados precisos.',
+    'data.tooltip.buildings.dismiss': 'Ok, entendi!',
+    'data.tooltip.residents.title': 'Residentes Estimados',
+    'data.tooltip.residents.text': '{count} residentes poderiam estar a viver nestes edifícios. Calculamos aproximando o tamanho das famílias e o número de apartamentos em cada edifício, usando médias locais e dados de edifícios próximos.',
+    'data.tooltip.residents.dismiss': 'Ok, entendi!',
+    'data.tooltip.co2.title': 'Porque é que a Restauração Poupa CO₂',
+    'data.tooltip.co2.text': 'Restaurar edifícios, em vez de construir novos, pode poupar milhares de toneladas de CO₂ ao reutilizar materiais e infraestruturas. O total mostrado é a soma das poupanças de CO₂ estimadas pela nossa equipa de administração para cada edifício aprovado com base na sua condição e potencial de restauração.',
+    'data.tooltip.co2.dismiss': 'Ok, entendi!',
+    
+    // Ruin criteria section
+    'ruin.criteria.title': 'O que pode ser considerado uma devoluta?',
+    'ruin.criteria.boarded': 'Janelas e portas tapadas',
+    'ruin.criteria.no.warning': 'Sem aviso de construção',
+    'ruin.criteria.one.wall': 'Às vezes apenas uma parede de pé',
+    'ruin.criteria.no.residents': 'Sem residentes',
+    
+    // Contact section
+    'contact.title': 'CONTACTE-NOS',
+    'contact.email': 'info@lisboadevoluta.org',
+    
+    // Social section
+    'social.instagram': 'Siga-nos no Instagram',
+    
+    // Partners section
+    'partners.title': 'Os nossos parceiros',
+    'partners.subtitle': 'Organizações que apoiam a nossa missão',
+    'partners.just.change': 'JUST A CHANGE',
+    
+    // Contribute button
+    'contribute.button': 'CONTRIBUIR DEVOLUTA',
     
     // Submit building page
     'submit.title': 'ADICIONA UMA DEVOLUTA',
@@ -103,6 +150,53 @@ const translations: Record<Language, Record<string, string>> = {
     // Home page
     'home.title': 'Building Mapping',
     'home.subtitle': 'Discover and document buildings in your area',
+    'home.importance.text': 'While rents keep rising, there are thousands of crumbling empty buildings across Lisbon city.',
+    'home.importance.highlight': 'Let\'s map them to drive the change!',
+    
+    // Carousel captions
+    'carousel.some.common': 'SOME ARE COMMON',
+    'carousel.some.beautiful': 'SOME ARE BEAUTIFUL',
+    'carousel.some.businesses': 'SOME WERE BUSINESSES',
+    'carousel.some.walls': 'SOME ARE JUST WALLS',
+    'carousel.all.empty': 'ALL ARE EMPTY',
+    
+    // Data section
+    'data.our.title': 'Our data',
+    'data.marked.buildings': 'marked buildings',
+    'data.potential.residents': 'potential residents',
+    'data.saved.co2': 'of saved CO2',
+    'data.methodology': 'Methodology',
+    'data.tooltip.buildings.title': 'Users marked {count} buildings',
+    'data.tooltip.buildings.text': 'Each marked building requires verification by our project team to ensure accurate data.',
+    'data.tooltip.buildings.dismiss': 'Okay, got it!',
+    'data.tooltip.residents.title': 'Estimated Residents',
+    'data.tooltip.residents.text': '{count} residents could be living in these buildings. We calculate it by approximating household size and the number of apartments in each building, using local averages and data from nearby buildings.',
+    'data.tooltip.residents.dismiss': 'Okay, got it!',
+    'data.tooltip.co2.title': 'Why Restoration Saves CO₂',
+    'data.tooltip.co2.text': 'Restoring buildings, instead constructing new ones, can save thousands of tons of CO₂ by reusing materials and infrastructure. The total shown is the sum of CO₂ savings estimated by our admin team for each approved building based on its condition and restoration potential.',
+    'data.tooltip.co2.dismiss': 'Okay, got it!',
+    
+    // Ruin criteria section
+    'ruin.criteria.title': 'What can be considered a ruin?',
+    'ruin.criteria.boarded': 'Boarded windows and doors',
+    'ruin.criteria.no.warning': 'No construction warning',
+    'ruin.criteria.one.wall': 'Sometimes just one wall standing',
+    'ruin.criteria.no.residents': 'No residents',
+    
+    // Contact section
+    'contact.title': 'CONTACT US',
+    'contact.email': 'info@lisboadevoluta.org',
+    
+    // Social section
+    'social.instagram': 'Follow us on Instagram',
+    
+    // Partners section
+    'partners.title': 'Our partners',
+    'partners.subtitle': 'Organizations supporting our mission',
+    'partners.just.change': 'JUST A CHANGE',
+    
+    // Contribute button
+    'contribute.button': 'CONTRIBUTE RUIN',
     
     // Submit building page
     'submit.title': 'SUBMIT BUILDING',
