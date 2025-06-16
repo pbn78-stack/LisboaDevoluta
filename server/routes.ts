@@ -5,17 +5,17 @@ import { insertBuildingSchema, insertReportSchema, updateBuildingSchema } from "
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Building routes
-  
+
   // Submit a new building
   app.post("/api/buildings", async (req, res) => {
     try {
       console.log("Received building submission:", req.body);
       const buildingData = insertBuildingSchema.parse(req.body);
       console.log("Validated building data:", buildingData);
-      
+
       const newBuilding = await storage.insertBuilding(buildingData);
       console.log("Inserted building:", newBuilding);
-      
+
       res.status(201).json(newBuilding);
     } catch (error) {
       console.error("Error submitting building:", error);
@@ -54,7 +54,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!["pending", "approved", "rejected"].includes(status)) {
         return res.status(400).json({ error: "Invalid status" });
       }
-      
+
       const buildings = await storage.getBuildingsByStatus(status);
       res.json(buildings);
     } catch (error) {
@@ -67,15 +67,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       console.log("Update building request:", { id, body: req.body });
-      
+
       const updates = updateBuildingSchema.parse(req.body);
       console.log("Parsed updates:", updates);
-      
+
       const updatedBuilding = await storage.updateBuilding(id, updates);
       if (!updatedBuilding) {
         return res.status(404).json({ error: "Building not found" });
       }
-      
+
       console.log("Building updated successfully:", updatedBuilding);
       res.json(updatedBuilding);
     } catch (error) {
@@ -96,7 +96,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!deleted) {
         return res.status(404).json({ error: "Building not found" });
       }
-      
+
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ error: "Failed to delete building" });
@@ -104,7 +104,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Report routes
-  
+
   // Submit a report
   app.post("/api/reports", async (req, res) => {
     try {
@@ -123,7 +123,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!["pending", "resolved", "dismissed"].includes(status)) {
         return res.status(400).json({ error: "Invalid status" });
       }
-      
+
       const reports = await storage.getReportsByStatus(status);
       res.json(reports);
     } catch (error) {
@@ -131,24 +131,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update report status
+  // Update report status (resolve/dismiss for admin)
   app.put("/api/reports/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const { status } = req.body;
-      const resolverId = 1; // TODO: Get from authentication
-      
+      const { status, resolverId } = req.body;
+
       if (!["resolved", "dismissed"].includes(status)) {
         return res.status(400).json({ error: "Invalid status" });
       }
-      
+
       const updatedReport = await storage.updateReportStatus(id, status, resolverId);
+
       if (!updatedReport) {
         return res.status(404).json({ error: "Report not found" });
       }
-      
+
       res.json(updatedReport);
     } catch (error) {
+      console.error('Error updating report:', error);
       res.status(500).json({ error: "Failed to update report" });
     }
   });

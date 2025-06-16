@@ -91,13 +91,19 @@ export const storage = {
     return await db.select().from(reports).where(eq(reports.buildingId, buildingId));
   },
 
-  updateReportStatus: async (id: number, status: "resolved" | "dismissed", resolverId: number): Promise<Report | undefined> => {
+  updateReportStatus: async (id: number, status: "resolved" | "dismissed", resolverId?: number): Promise<Report | undefined> => {
+    const updateData: any = {
+      status,
+      resolvedAt: new Date()
+    };
+    
+    // Only set resolvedBy if resolverId is provided
+    if (resolverId !== undefined) {
+      updateData.resolvedBy = resolverId;
+    }
+
     const [updatedReport] = await db.update(reports)
-      .set({
-        status,
-        resolvedAt: new Date(),
-        resolvedBy: resolverId
-      })
+      .set(updateData)
       .where(eq(reports.id, id))
       .returning();
     return updatedReport;
