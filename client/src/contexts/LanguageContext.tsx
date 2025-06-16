@@ -75,7 +75,7 @@ const translations: Record<Language, Record<string, string>> = {
     'partners.just.change': 'JUST A CHANGE',
     
     // Contribute button
-    'contribute.button': 'CONTRIBUIR DEVOLUTA',
+    'contribute.button': 'ADICIONA UMA DEVOLUTA',
     
     // Submit building page
     'submit.title': 'ADICIONA UMA DEVOLUTA',
@@ -129,11 +129,11 @@ const translations: Record<Language, Record<string, string>> = {
     'location.continue': 'CONFIRMAR LOCALIZAÇÃO',
     
     // MapSection (Why is this project important)
-    'map.importance.title': 'Por que é importante este projeto?',
-    'map.importance.para1': 'Este projeto tem como objetivo mapear todos os edifícios devolutos em Lisboa, estimar quantas pessoas poderiam viver neles e quanto CO₂ poderia ser poupado através da restauração. Todos os dados serão tornados públicos para apoiar ações de municípios e organizações.',
-    'map.importance.para2': 'A crise habitacional de Lisboa tem sido crítica há anos. Embora a maior atenção se dirija ao Airbnb e aos arrendamentos de curta duração, libertar essas unidades oferece apenas uma solução de curto prazo.',
-    'map.importance.para3': 'A reconstrução de edifícios abandonados, no entanto, poderia fazer parte de uma solução a longo prazo—especialmente se apoiada por mudanças políticas.',
-    'map.importance.para4': 'Hoje, o município não tem uma imagem clara do problema e, em vez disso, promove a construção em massa na periferia—destruindo ecossistemas, aumentando os riscos de inundação e oferecendo habitação cara que não serve os cidadãos comuns.',
+    'map.importance.title': 'Por que é este projeto importante?',
+    'map.importance.para1': 'Este projeto visa mapear todos os edifícios devolutos em Lisboa cidade, estimar quantas pessoas poderiam habitá-los e quanto CO₂ poderia ser poupado através da reabilitação. Todos os dados serão públicos para apoiar ações de câmaras e organizações.',
+    'map.importance.para2': 'A crise da habitação em Lisboa é grave há anos. Embora a atenção se concentre no Airbnb e nas rendas de curta duração, libertar essas unidades oferece apenas uma solução temporária.',
+    'map.importance.para3': 'Reabilitar devolutas pode ser uma solução a longo prazo — especialmente se acompanhada por alterações políticas.',
+    'map.importance.para4': 'Atualmente, a câmara não tem uma visão clara do problema e promove a construção massiva na periferia — destruindo ecossistemas, aumentando riscos de cheias e criando habitação cara que não serve a maioria dos cidadãos.',
 
     // Error messages
     'error.general': 'Ocorreu um erro. Tente novamente.',
