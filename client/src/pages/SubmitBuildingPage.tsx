@@ -92,7 +92,7 @@ export const SubmitBuildingPage: React.FC = () => {
       }
     } catch (error) {
       console.error('Error submitting building:', error);
-      alert('An error occurred. Please try again.');
+      alert(t('error.general'));
     } finally {
       setIsSubmitting(false);
     }

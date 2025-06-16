@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
-import { AdminLogin } from '@/components/AdminLogin';
+import { useLanguage } from '../contexts/LanguageContext';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 interface BuildingData {
   id: string;
@@ -23,6 +24,7 @@ interface BuildingData {
 
 export const AdminPage: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'additions' | 'reports'>('additions');
   const [pendingBuildings, setPendingBuildings] = useState<BuildingData[]>([]);
   const [reportedBuildings, setReportedBuildings] = useState<BuildingData[]>([]);
