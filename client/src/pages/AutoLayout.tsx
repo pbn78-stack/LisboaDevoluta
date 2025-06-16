@@ -15,7 +15,7 @@ import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 export const AutoLayout = (): JSX.Element => {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
   const [approvedBuildingData, setApprovedBuildingData] = useState<any[]>([]);
@@ -102,7 +102,7 @@ export const AutoLayout = (): JSX.Element => {
             <img
               className="w-[218px] h-[24.58px] object-cover"
               alt="Element"
-              src="/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png"
+              src={language === 'pt' ? "/LisboaDevoluta.png" : "/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png"}
             />
           </header>
 
