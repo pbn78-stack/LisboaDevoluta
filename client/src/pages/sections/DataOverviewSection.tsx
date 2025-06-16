@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 interface ApprovedBuilding {
   id: string;
@@ -14,6 +15,7 @@ interface DataOverviewSectionProps {
 }
 
 export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSectionProps): JSX.Element => {
+  const { t } = useLanguage();
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSecondTooltip, setShowSecondTooltip] = useState(false);
   const [showThirdTooltip, setShowThirdTooltip] = useState(false);
@@ -96,15 +98,15 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                   onPointerDownOutside={() => setShowTooltip(false)}
                 >
                   <div className="text-gray-800">
-                    <h3 className="font-bold text-lg mb-3 text-black">Users marked {calculatedData.markedBuildings} buildings</h3>
+                    <h3 className="font-bold text-lg mb-3 text-black">{t('data.tooltip.buildings.title').replace('{count}', calculatedData.markedBuildings)}</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      Each marked building requires verification by our project team to ensure accurate data.
+                      {t('data.tooltip.buildings.text')}
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
                       onClick={() => setShowTooltip(false)}
                     >
-                      Okay, got it!
+                      {t('data.tooltip.buildings.dismiss')}
                     </button>
                   </div>
                 </TooltipContent>
@@ -144,15 +146,15 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                   onPointerDownOutside={() => setShowSecondTooltip(false)}
                 >
                   <div className="text-gray-800">
-                    <h3 className="font-bold text-lg mb-3 text-black">Estimated Residents</h3>
+                    <h3 className="font-bold text-lg mb-3 text-black">{t('data.tooltip.residents.title')}</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      {calculatedData.potentialResidents} residents could be living in these buildings. We calculate it by approximating household size and the number of apartments in each building, using local averages and data from nearby buildings.
+                      {t('data.tooltip.residents.text').replace('{count}', calculatedData.potentialResidents)}
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
                       onClick={() => setShowSecondTooltip(false)}
                     >
-                      Okay, got it!
+                      {t('data.tooltip.residents.dismiss')}
                     </button>
                   </div>
                 </TooltipContent>
@@ -192,15 +194,15 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                   onPointerDownOutside={() => setShowThirdTooltip(false)}
                 >
                   <div className="text-gray-800">
-                    <h3 className="font-bold text-lg mb-3 text-black">Why Restoration Saves CO₂</h3>
+                    <h3 className="font-bold text-lg mb-3 text-black">{t('data.tooltip.co2.title')}</h3>
                     <p className="text-sm leading-relaxed mb-4">
-                      Restoring buildings, instead constructing new ones, can save thousands of tons of CO₂ by reusing materials and infrastructure. The total shown is the sum of CO₂ savings estimated by our admin team for each approved building based on its condition and restoration potential.
+                      {t('data.tooltip.co2.text')}
                     </p>
                     <button 
                       className="text-sm font-medium underline text-gray-700 hover:text-gray-900"
                       onClick={() => setShowThirdTooltip(false)}
                     >
-                      Okay, got it!
+                      {t('data.tooltip.co2.dismiss')}
                     </button>
                   </div>
                 </TooltipContent>
