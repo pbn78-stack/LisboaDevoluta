@@ -52,9 +52,18 @@ export const insertReportSchema = createInsertSchema(reports).pick({
 });
 
 export const updateBuildingSchema = z.object({
-  status: z.enum(["pending", "approved", "rejected"]),
-  estimatedResidents: z.number().optional(),
-  co2Saved: z.number().optional(),
+  status: z.enum(["pending", "approved", "rejected"]).optional(),
+  estimatedResidents: z.number().int().positive().optional(),
+  co2Saved: z.number().positive().optional(),
+  reviewedAt: z.date().optional(),
+  reviewedBy: z.number().int().positive().optional(),
+  address: z.string().optional(),
+  coordinates: z.object({
+    lat: z.number(),
+    lng: z.number()
+  }).optional(),
+  photos: z.array(z.string()).optional(),
+  comments: z.string().optional(),
 });
 
 // Types

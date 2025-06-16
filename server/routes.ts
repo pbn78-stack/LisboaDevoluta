@@ -66,7 +66,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put("/api/buildings/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
+      console.log("Update building request:", { id, body: req.body });
+      
       const updates = updateBuildingSchema.parse(req.body);
+      console.log("Parsed updates:", updates);
+      
       const reviewerId = 1; // TODO: Get from authentication
       
       const updatedBuilding = await storage.updateBuilding(id, updates, reviewerId);
@@ -74,9 +78,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Building not found" });
       }
       
+      console.log("Building updated successfully:", updatedBuilding);
       res.json(updatedBuilding);
     } catch (error) {
-      res.status(400).json({ error: "Invalid update data" });
+      console.error("Error updating building:", error);
+      if (error instanceof Error) {
+        res.status(400).json({ error: error.message });
+      } else {
+        res.status(400).json({ error: "Invalid update data" });
+      }
     }
   });
 
