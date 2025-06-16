@@ -74,8 +74,6 @@ export const MarkLocationPage: React.FC = () => {
     }
   }, []);
 
-  
-
   const handleMarkLocation = () => {
     if (selectedLocation) {
       // Here you would typically save the location or navigate to next step
@@ -87,8 +85,8 @@ export const MarkLocationPage: React.FC = () => {
 
   return (
     <div className="bg-amber-50 w-full max-w-[390px] mx-auto relative min-h-screen flex flex-col">
-      {/* Header */}
-      <header className="flex items-center justify-between p-4 pt-9 bg-amber-50 z-10">
+      {/* Header - Only back button */}
+      <header className="flex items-center justify-start p-4 pt-9 bg-amber-50 z-10">
         <Button
           variant="ghost"
           size="sm"
@@ -97,44 +95,52 @@ export const MarkLocationPage: React.FC = () => {
         >
           <ArrowLeft className="h-6 w-6" />
         </Button>
-        <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
-          MARK EXACT LOCATION
-        </h1>
-        <div className="w-10" /> {/* Spacer for centering */}
       </header>
 
-      {/* Map container - fills remaining screen space */}
-      <div className="flex-1 relative">
-        <GoogleMap
-          center={userLocation || { lat: 38.7223, lng: -9.1393 }}
-          zoom={15}
-          markers={markers}
-          showCenterPin={true}
-          onCenterChange={setSelectedLocation}
-          userLocation={userLocation}
-        />
-        
-        {/* Instruction overlay */}
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs mx-4 z-10">
-          <div className="flex items-center gap-2 text-sm">
-            <MapPin className="h-4 w-4 text-blue-600" />
-            <span className="font-['Work_Sans',Helvetica] text-gray-700">
-              Move the map to position the pin on the exact building location
-            </span>
+      {/* Title above map */}
+      <div className="px-4 pb-4">
+        <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black text-center">
+          MARK EXACT LOCATION
+        </h1>
+      </div>
+
+      {/* Centered map container */}
+      <div className="flex-1 flex items-center justify-center px-4">
+        <div className="w-full h-[400px] relative">
+          <GoogleMap
+            center={userLocation || { lat: 38.7223, lng: -9.1393 }}
+            zoom={15}
+            markers={markers}
+            showCenterPin={true}
+            onCenterChange={setSelectedLocation}
+            userLocation={userLocation}
+          />
+          
+          {/* Instruction overlay */}
+          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs mx-4 z-10">
+            <div className="flex items-center gap-2 text-sm">
+              <MapPin className="h-4 w-4 text-blue-600" />
+              <span className="font-['Work_Sans',Helvetica] text-gray-700">
+                Move the map to position the pin on the exact building location
+              </span>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Confirm button - positioned at bottom */}
-        {selectedLocation && (
-          <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10">
-            <Button
-              onClick={handleMarkLocation}
-              className="bg-[#ffbc12] hover:bg-[#e6a610] text-black px-8 py-3 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold"
-            >
-              MARK THE LOCATION
-            </Button>
-          </div>
-        )}
+      {/* Submit button below map */}
+      <div className="p-4 pb-6">
+        <Button
+          onClick={handleMarkLocation}
+          disabled={!selectedLocation}
+          className={`w-full py-3 rounded-lg border-2 border-solid border-[#18191f] font-['Work_Sans',Helvetica] font-bold ${
+            selectedLocation 
+              ? 'bg-[#ffbc12] hover:bg-[#e6a610] text-black shadow-[0px_16px_16px_6px_#0c0c0d1a]' 
+              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+          }`}
+        >
+          SUBMIT LOCATION
+        </Button>
       </div>
     </div>
   );
