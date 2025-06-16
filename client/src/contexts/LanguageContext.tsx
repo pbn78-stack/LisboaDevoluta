@@ -29,30 +29,30 @@ const translations: Record<Language, Record<string, string>> = {
     // Home page
     'home.title': 'Mapeamento das devolutas',
     'home.subtitle': 'Descubra e documente edifícios na sua área',
-    'home.importance.text': 'Embora as rendas continuem a subir, existem milhares de edifícios vazios a desmoronar-se por toda a cidade de Lisboa.',
+    'home.importance.text': 'Enquanto as rendas sobem, há milhares de devolutas a cair em Lisboa.',
     'home.importance.highlight': 'Vamos mapeá-los para impulsionar a mudança!',
     
     // Carousel captions
-    'carousel.some.common': 'ALGUNS SÃO COMUNS',
-    'carousel.some.beautiful': 'ALGUNS SÃO BONITOS',
+    'carousel.some.common': 'ALGUMAS SAO BANAIS',
+    'carousel.some.beautiful': 'ALGUNS SÃO BELAS',
     'carousel.some.businesses': 'ALGUNS ERAM NEGÓCIOS',
-    'carousel.some.walls': 'ALGUNS SÃO APENAS PAREDES',
-    'carousel.all.empty': 'TODOS ESTÃO VAZIOS',
+    'carousel.some.walls': 'ALGUNS SÃO SÓ PAREDES',
+    'carousel.all.empty': 'TODAS ESTÃO VAZIAS',
     
     // Data section
-    'data.our.title': 'Os nossos dados',
-    'data.marked.buildings': 'edifícios marcados',
+    'data.our.title': 'Os dados que recolhemos',
+    'data.marked.buildings': 'devolutas marcadas',
     'data.potential.residents': 'residentes potenciais',
     'data.saved.co2': 'de CO2 poupado',
     'data.methodology': 'Metodologia',
-    'data.tooltip.buildings.title': 'Utilizadores marcaram {count} edifícios',
-    'data.tooltip.buildings.text': 'Cada edifício marcado requer verificação da nossa equipa do projeto para garantir dados precisos.',
+    'data.tooltip.buildings.title': 'Utilizadores marcaram {count} devolutas',
+    'data.tooltip.buildings.text': 'Cada devoluta marcada precisa ser verificada pela nossa equipa para garantir a precisão dos dados.',
     'data.tooltip.buildings.dismiss': 'Ok, entendi!',
-    'data.tooltip.residents.title': 'Residentes Estimados',
-    'data.tooltip.residents.text': '{count} residentes poderiam estar a viver nestes edifícios. Calculamos aproximando o tamanho das famílias e o número de apartamentos em cada edifício, usando médias locais e dados de edifícios próximos.',
+    'data.tooltip.residents.title': 'Moradores estimados',
+    'data.tooltip.residents.text': '{count} residentes poderiam viver nestes edifícios. Calculamos este número aproximando o tamanho médio dos agregados familiares e o número de apartamentos em cada edifício, com base em médias locais e dados de edifícios próximos.',
     'data.tooltip.residents.dismiss': 'Ok, entendi!',
-    'data.tooltip.co2.title': 'Porque é que a Restauração Poupa CO₂',
-    'data.tooltip.co2.text': 'Restaurar edifícios, em vez de construir novos, pode poupar milhares de toneladas de CO₂ ao reutilizar materiais e infraestruturas. O total mostrado é a soma das poupanças de CO₂ estimadas pela nossa equipa de administração para cada edifício aprovado com base na sua condição e potencial de restauração.',
+    'data.tooltip.co2.title': 'Por que a reabilitação poupa CO₂',
+    'data.tooltip.co2.text': 'Reabilitar edifícios, em vez de construir novos, pode poupar milhares de toneladas de CO₂ ao reutilizar materiais e infraestruturas. Isso evita emissões da construção nova e reduz a necessidade de estradas e redes adicionais. As estimativas baseiam-se no estado de cada devoluta.',
     'data.tooltip.co2.dismiss': 'Ok, entendi!',
     
     // Ruin criteria section
