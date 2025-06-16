@@ -1,4 +1,4 @@
-import React, { useState, useEffect, createContext, useContext } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,69 +21,6 @@ interface BuildingData {
   buildingId?: number;
 }
 
-// Language Context
-const LanguageContext = createContext({
-  language: 'pt', // Default to Portuguese
-  setLanguage: (lang: string) => {},
-});
-
-// Translation Hook
-const useTranslation = () => {
-  const { language } = useContext(LanguageContext);
-
-  const translations = {
-    en: {
-      address: 'Address',
-      addedOn: 'Added on',
-      comments: 'Comments',
-      originalComments: 'Original Comments',
-      reportReason: 'Report Reason',
-      delete: 'Delete',
-      resolve: 'Resolve',
-      approve: 'Approve',
-      numberOfResidents: 'Number of Residents',
-      co2Saved: 'CO₂ Saved (t)',
-      enterEstimatedResidents: 'Enter estimated residents',
-      enterCo2SavedInTons: 'Enter CO₂ saved in tons',
-      pendingAdditions: 'Pending Additions',
-      noPendingAdditions: 'No pending additions to review',
-      reportedBuildings: 'Reported Buildings',
-      noReportsToReview: 'No reports to review',
-    },
-    pt: {
-      address: 'Endereço',
-      addedOn: 'Adicionado em',
-      comments: 'Comentários',
-      originalComments: 'Comentários Originais',
-      reportReason: 'Razão do Reporte',
-      delete: 'Apagar',
-      resolve: 'Resolver',
-      approve: 'Aprovar',
-      numberOfResidents: 'Número de Residentes',
-      co2Saved: 'CO₂ Economizado (t)',
-      enterEstimatedResidents: 'Inserir número estimado de residentes',
-      enterCo2SavedInTons: 'Inserir CO₂ economizado em toneladas',
-      pendingAdditions: 'Adições Pendentes',
-      noPendingAdditions: 'Não há adições pendentes para revisar',
-      reportedBuildings: 'Edifícios Reportados',
-      noReportsToReview: 'Não há reportes para revisar',
-    },
-  };
-
-  return translations[language] || translations.pt; // Default to Portuguese if language not found
-};
-
-// Language Provider Component
-const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState('pt');
-
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage }}>
-      {children}
-    </LanguageContext.Provider>
-  );
-};
-
 export const AdminPage: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'additions' | 'reports'>('additions');
@@ -92,8 +29,6 @@ export const AdminPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
-  const { language, setLanguage } = useContext(LanguageContext);
-  const t = useTranslation();
 
   // Check authentication status on mount
   useEffect(() => {
@@ -101,7 +36,7 @@ export const AdminPage: React.FC = () => {
       try {
         // First, try to initialize admin user (will fail if already exists)
         await fetch('/api/admin/init', { method: 'POST' });
-
+        
         // Then check if currently authenticated
         const response = await fetch('/api/admin/check-auth');
         const data = await response.json();
@@ -120,11 +55,11 @@ export const AdminPage: React.FC = () => {
   // Fetch pending buildings and reports from API
   useEffect(() => {
     if (!isAuthenticated) return;
-
+    
     const fetchData = async () => {
       try {
         setLoading(true);
-
+        
         // Fetch pending buildings
         console.log('Fetching pending buildings...');
         const buildingsResponse = await fetch('/api/buildings/pending');
@@ -161,7 +96,7 @@ export const AdminPage: React.FC = () => {
         if (reportsResponse.ok) {
           const reports = await reportsResponse.json();
           console.log('Raw reports data:', reports);
-
+          
           // Transform reports data and fetch building details for each report
           const reportedBuildingsData = await Promise.all(
             reports.map(async (report: any) => {
@@ -170,7 +105,7 @@ export const AdminPage: React.FC = () => {
                 const buildingResponse = await fetch(`/api/buildings/approved/all`);
                 const allBuildings = await buildingResponse.json();
                 const building = allBuildings.find((b: any) => b.id === report.buildingId);
-
+                
                 if (building) {
                   return {
                     id: `report-${report.id}`,
@@ -378,7 +313,7 @@ export const AdminPage: React.FC = () => {
             {/* Address */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                {t.address}
+                Address
               </h4>
               <a
                 href={`https://www.google.com/maps?q=${building.coordinates.lat},${building.coordinates.lng}`}
@@ -393,7 +328,7 @@ export const AdminPage: React.FC = () => {
             {/* Date and time */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                {t.addedOn}
+                Added on
               </h4>
               <p className="font-['Work_Sans',Helvetica] text-sm text-black">
                 {building.dateAdded} at {building.timeAdded}
@@ -404,7 +339,7 @@ export const AdminPage: React.FC = () => {
             {building.comments && (
               <div>
                 <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                  {t.comments}
+                  Comments
                 </h4>
                 <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
                   {building.comments}
@@ -416,27 +351,27 @@ export const AdminPage: React.FC = () => {
             <div className="space-y-3">
               <div>
                 <Label htmlFor={`residents-${building.id}`} className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
-                  {t.numberOfResidents}
+                  Number of Residents
                 </Label>
                 <Input
                   id={`residents-${building.id}`}
                   type="number"
                   value={residents}
                   onChange={(e) => setResidents(e.target.value)}
-                  placeholder={t.enterEstimatedResidents}
+                  placeholder="Enter estimated residents"
                   className="mt-1"
                 />
               </div>
               <div>
                 <Label htmlFor={`co2-${building.id}`} className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
-                  {t.co2Saved}
+                  CO₂ Saved (t)
                 </Label>
                 <Input
                   id={`co2-${building.id}`}
                   type="number"
                   value={co2Saved}
                   onChange={(e) => setCo2Saved(e.target.value)}
-                  placeholder={t.enterCo2SavedInTons}
+                  placeholder="Enter CO₂ saved in tons"
                   className="mt-1"
                 />
               </div>
@@ -449,7 +384,7 @@ export const AdminPage: React.FC = () => {
                 variant="outline"
                 className="text-red-600 border-red-600 hover:bg-red-50"
               >
-                {t.delete}
+                Delete
               </Button>
               <Button
                 onClick={handleApprove}
@@ -460,7 +395,7 @@ export const AdminPage: React.FC = () => {
                     : 'bg-green-600 hover:bg-green-700 text-white'
                 }`}
               >
-                {t.approve}
+                Approve
               </Button>
             </div>
           </div>
@@ -474,7 +409,7 @@ export const AdminPage: React.FC = () => {
 
     const handleResolve = async () => {
       if (!building.reportId) return;
-
+      
       try {
         const response = await fetch(`/api/reports/${building.reportId}`, {
           method: 'PUT',
@@ -501,7 +436,7 @@ export const AdminPage: React.FC = () => {
 
     const handleDelete = async () => {
       if (!building.buildingId) return;
-
+      
       try {
         // Delete the building
         const buildingResponse = await fetch(`/api/buildings/${building.buildingId}`, {
@@ -582,7 +517,7 @@ export const AdminPage: React.FC = () => {
             {/* Address */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                {t.address}
+                Address
               </h4>
               <a
                 href={`https://www.google.com/maps?q=${building.coordinates.lat},${building.coordinates.lng}`}
@@ -597,7 +532,7 @@ export const AdminPage: React.FC = () => {
             {/* Date and time */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                {t.addedOn}
+                Added on
               </h4>
               <p className="font-['Work_Sans',Helvetica] text-sm text-black">
                 {building.dateAdded} at {building.timeAdded}
@@ -608,7 +543,7 @@ export const AdminPage: React.FC = () => {
             {building.comments && (
               <div>
                 <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                  {t.originalComments}
+                  Original Comments
                 </h4>
                 <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
                   {building.comments}
@@ -620,7 +555,7 @@ export const AdminPage: React.FC = () => {
             {building.reportReason && (
               <div>
                 <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-red-600 mb-1">
-                  {t.reportReason}
+                  Report Reason
                 </h4>
                 <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
                   {building.reportReason}
@@ -635,13 +570,13 @@ export const AdminPage: React.FC = () => {
                 variant="outline"
                 className="text-red-600 border-red-600 hover:bg-red-50"
               >
-                {t.delete}
+                Delete
               </Button>
               <Button
                 onClick={handleResolve}
                 className="bg-blue-600 hover:bg-blue-700 text-white"
               >
-                {t.resolve}
+                Resolve
               </Button>
             </div>
           </div>
@@ -663,20 +598,6 @@ export const AdminPage: React.FC = () => {
 
   const handleLoginSuccess = () => {
     setIsAuthenticated(true);
-  };
-
-    // Language Switcher Component
-    const LanguageSwitcher = () => {
-      return (
-          <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-              className="bg-white text-black py-2 px-4 rounded-md"
-          >
-              <option value="pt">Português</option>
-              <option value="en">English</option>
-          </select>
-      );
   };
 
   // Show loading spinner while checking auth
@@ -711,7 +632,6 @@ export const AdminPage: React.FC = () => {
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
             ADMIN PORTAL
           </h1>
-             <LanguageSwitcher />
           <Button
             variant="ghost"
             size="sm"
@@ -756,11 +676,11 @@ export const AdminPage: React.FC = () => {
           ) : activeTab === 'additions' ? (
             <div>
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
-                {t.pendingAdditions}
+                Pending Additions
               </h2>
               {pendingBuildings.length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
-                  {t.noPendingAdditions}
+                  No pending additions to review
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -773,11 +693,11 @@ export const AdminPage: React.FC = () => {
           ) : (
             <div>
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
-                {t.reportedBuildings}
+                Reported Buildings
               </h2>
               {reportedBuildings.length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
-                  {t.noReportsToReview}
+                  No reports to review
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -793,12 +713,3 @@ export const AdminPage: React.FC = () => {
     </div>
   );
 };
-
-// Wrap AdminPage with LanguageProvider
-const WrappedAdminPage: React.FC = () => (
-  <LanguageProvider>
-    <AdminPage />
-  </LanguageProvider>
-);
-
-export default WrappedAdminPage;

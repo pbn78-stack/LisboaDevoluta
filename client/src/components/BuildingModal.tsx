@@ -1,11 +1,11 @@
+
 import React, { useState } from 'react';
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface BuildingData {
   id: string;
@@ -32,7 +32,6 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [reportReason, setReportReason] = useState('');
   const [isSubmittingReport, setIsSubmittingReport] = useState(false);
-  const { t } = useLanguage();
 
   if (!isOpen || !buildingData) return null;
 
@@ -55,7 +54,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
 
   const handleReportSubmit = async () => {
     if (!reportReason.trim()) {
-      alert(t.reportReasonEmpty);
+      alert('Please enter a reason for reporting this building.');
       return;
     }
 
@@ -73,18 +72,18 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
       });
 
       if (response.ok) {
-        alert(t.reportSubmitted);
+        alert('Report submitted successfully. Thank you for your feedback.');
         setReportReason('');
         setIsReportModalOpen(false);
         onClose();
       } else {
         const errorData = await response.text();
         console.error('Failed to submit report:', errorData);
-        alert(t.reportFailed);
+        alert('Failed to submit report. Please try again.');
       }
     } catch (error) {
       console.error('Error submitting report:', error);
-      alert(t.reportError);
+      alert('An error occurred while submitting the report.');
     } finally {
       setIsSubmittingReport(false);
     }
@@ -115,7 +114,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                   alt={`Building photo ${currentPhotoIndex + 1}`}
                   className="w-full h-full object-contain"
                 />
-
+                
                 {buildingData.photos.length > 1 && (
                   <>
                     {/* Navigation buttons */}
@@ -152,7 +151,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               </>
             ) : (
               <div className="flex items-center justify-center h-full text-gray-500">
-                <span className="font-['Work_Sans',Helvetica]">{t.noPhotos}</span>
+                <span className="font-['Work_Sans',Helvetica]">No photos available</span>
               </div>
             )}
           </div>
@@ -162,7 +161,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             {/* Address */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                {t.address}
+                Address
               </h4>
               <Button
                 variant="link"
@@ -177,7 +176,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             {/* Date and time */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                {t.addedOn}
+                Added on
               </h4>
               <p className="font-['Work_Sans',Helvetica] text-sm text-black">
                 {buildingData.dateAdded} at {buildingData.timeAdded}
@@ -188,7 +187,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             {buildingData.comments && (
               <div>
                 <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
-                  {t.comments}
+                  Comments
                 </h4>
                 <p className="font-['Work_Sans',Helvetica] text-sm text-black leading-relaxed">
                   {buildingData.comments}
@@ -204,13 +203,13 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               className="text-red-600 border-red-600 hover:bg-red-50"
               onClick={() => setIsReportModalOpen(true)}
             >
-              {t.report}
+              Report
             </Button>
             <Button
               onClick={onClose}
               className="bg-black hover:bg-gray-800 text-white"
             >
-              {t.gotIt}
+              Got it
             </Button>
           </div>
         </CardContent>
@@ -223,7 +222,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             <CardContent className="p-6">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
-                  {t.reportBuilding}
+                  Report Building
                 </h3>
                 <Button
                   variant="ghost"
@@ -241,13 +240,13 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="report-reason" className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
-                    {t.reasonForReporting}
+                    Reason for reporting
                   </Label>
                   <Textarea
                     id="report-reason"
                     value={reportReason}
                     onChange={(e) => setReportReason(e.target.value)}
-                    placeholder={t.reportPlaceholder}
+                    placeholder="Please describe why you're reporting this building..."
                     className="mt-1 min-h-[100px]"
                     maxLength={500}
                   />
@@ -264,14 +263,14 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                       setReportReason('');
                     }}
                   >
-                    {t.cancel}
+                    Cancel
                   </Button>
                   <Button
                     onClick={handleReportSubmit}
                     disabled={isSubmittingReport || !reportReason.trim()}
                     className="bg-red-600 hover:bg-red-700 text-white"
                   >
-                    {isSubmittingReport ? `${t.submitting}...` : t.submitReport}
+                    {isSubmittingReport ? 'Submitting...' : 'Submit Report'}
                   </Button>
                 </div>
               </div>

@@ -1,7 +1,6 @@
 
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { useLanguage } from "@/contexts/LanguageContext";
 import {
   Carousel,
   CarouselContent,
@@ -11,33 +10,31 @@ import {
 } from "@/components/ui/carousel";
 
 export const ProjectDescriptionSection = (): JSX.Element => {
-  const { t } = useLanguage();
-  
   // Data for carousel items
   const carouselItems = [
     {
       image: "/figmaAssets/screenshot-2025-06-07-123509-1.png",
-      caption: t.carouselCaptions.common,
+      caption: "SOME ARE COMMON",
       alt: "Screenshot of a building",
     },
     {
       image: "/figmaAssets/image-21.png",
-      caption: t.carouselCaptions.beautiful,
+      caption: "SOME ARE BEAUTIFUL",
       alt: "Image of a building",
     },
     {
       image: "/figmaAssets/unnamed.jpg",
-      caption: t.carouselCaptions.businesses,
+      caption: "SOME WERE BUSINESSES",
       alt: "Image of a business building",
     },
     {
       image: "/figmaAssets/1000015747-1.png",
-      caption: t.carouselCaptions.walls,
+      caption: "SOME ARE JUST WALLS",
       alt: "Element showing a wall",
     },
     {
       image: "/figmaAssets/image-22.png",
-      caption: t.carouselCaptions.empty,
+      caption: "ALL ARE EMPTY",
       alt: "Image of an empty building",
     },
   ];
