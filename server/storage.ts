@@ -1,39 +1,109 @@
-import { users, type User, type InsertUser } from "@shared/schema";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+import { users, buildings, reports, type InsertUser, type User, type Building, type InsertBuilding, type Report, type InsertReport, type UpdateBuilding } from "../shared/schema";
+import { eq, and, desc } from "drizzle-orm";
 
-// modify the interface with any CRUD methods
-// you might need
-
-export interface IStorage {
-  getUser(id: number): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL environment variable is not set");
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  currentId: number;
+const client = postgres(process.env.DATABASE_URL);
 
-  constructor() {
-    this.users = new Map();
-    this.currentId = 1;
-  }
+const db = drizzle(client);
 
-  async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
-  }
+export const storage = {
+  // User operations
+  insertUser: async (user: InsertUser): Promise<User> => {
+    const [newUser] = await db.insert(users).values(user).returning();
+    return newUser;
+  },
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+  getUserByUsername: async (username: string): Promise<User | undefined> => {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
     return user;
-  }
-}
+  },
 
-export const storage = new MemStorage();
+  getUserById: async (id: number): Promise<User | undefined> => {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  },
+
+  // Building operations
+  insertBuilding: async (building: InsertBuilding): Promise<Building> => {
+    const [newBuilding] = await db.insert(buildings).values(building).returning();
+    return newBuilding;
+  },
+
+  getBuildingById: async (id: number): Promise<Building | undefined> => {
+    const [building] = await db.select().from(buildings).where(eq(buildings.id, id));
+    return building;
+  },
+
+  getBuildingsByStatus: async (status: "pending" | "approved" | "rejected"): Promise<Building[]> => {
+    return await db.select().from(buildings).where(eq(buildings.status, status)).orderBy(desc(buildings.submittedAt));
+  },
+
+  getAllApprovedBuildings: async (): Promise<Building[]> => {
+    return await db.select().from(buildings).where(eq(buildings.status, "approved"));
+  },
+
+  updateBuilding: async (id: number, updates: Partial<UpdateBuilding>, reviewerId?: number): Promise<Building | undefined> => {
+    const updateData: any = { ...updates };
+    if (reviewerId) {
+      updateData.reviewedBy = reviewerId;
+      updateData.reviewedAt = new Date();
+    }
+
+    const [updatedBuilding] = await db.update(buildings)
+      .set(updateData)
+      .where(eq(buildings.id, id))
+      .returning();
+    return updatedBuilding;
+  },
+
+  deleteBuilding: async (id: number): Promise<boolean> => {
+    const result = await db.delete(buildings).where(eq(buildings.id, id));
+    return result.rowCount > 0;
+  },
+
+  // Report operations
+  insertReport: async (report: InsertReport): Promise<Report> => {
+    const [newReport] = await db.insert(reports).values(report).returning();
+    return newReport;
+  },
+
+  getReportsByStatus: async (status: "pending" | "resolved" | "dismissed"): Promise<Report[]> => {
+    return await db.select().from(reports).where(eq(reports.status, status)).orderBy(desc(reports.reportedAt));
+  },
+
+  getReportsForBuilding: async (buildingId: number): Promise<Report[]> => {
+    return await db.select().from(reports).where(eq(reports.buildingId, buildingId));
+  },
+
+  updateReportStatus: async (id: number, status: "resolved" | "dismissed", resolverId: number): Promise<Report | undefined> => {
+    const [updatedReport] = await db.update(reports)
+      .set({
+        status,
+        resolvedAt: new Date(),
+        resolvedBy: resolverId
+      })
+      .where(eq(reports.id, id))
+      .returning();
+    return updatedReport;
+  },
+
+  // Analytics operations
+  getBuildingStats: async () => {
+    const approvedBuildings = await db.select().from(buildings).where(eq(buildings.status, "approved"));
+
+    const totalBuildings = approvedBuildings.length;
+    const totalResidents = approvedBuildings.reduce((sum, building) => sum + (building.estimatedResidents || 0), 0);
+    const totalCo2Saved = approvedBuildings.reduce((sum, building) => sum + Number(building.co2Saved || 0), 0);
+
+    return {
+      totalBuildings,
+      totalResidents,
+      totalCo2Saved
+    };
+  },
+};
