@@ -111,8 +111,8 @@ export const AutoLayout = (): JSX.Element => {
           </section>
 
           {/* Partners section */}
-          <section className="flex flex-col items-center gap-4 pt-6 pb-44 px-6 w-full">
-            <div className="flex flex-col items-center gap-2 max-w-[342px] w-full">
+          <section className="flex flex-col items-center gap-6 pt-12 pb-44 px-6 w-full bg-amber-50">
+            <div className="flex flex-col items-center gap-2">
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
                 Our partners
               </h2>
@@ -125,9 +125,15 @@ export const AutoLayout = (): JSX.Element => {
               <Card className="rounded-xl border border-gray-200 shadow-[0px_8px_16px_4px_rgba(0,0,0,0.15)]" style={{ backgroundColor: '#95BC85' }}>
                 <CardContent className="flex flex-col items-center gap-3 p-6">
                   <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
-                    <span className="font-['Work_Sans',Helvetica] font-bold text-sm text-green-700">
-                      JAC
-                    </span>
+                    <img 
+                      src="/figmaAssets/JUST A CHANGE.png" 
+                      alt="Just A Change Logo" 
+                      className="w-10 h-10 object-contain"
+                      onError={(e) => {
+                        console.error('Image failed to load:', e);
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
                   </div>
                   <span className="font-['Work_Sans',Helvetica] font-semibold text-[17.5px] text-center text-white">
                     JUST A CHANGE
