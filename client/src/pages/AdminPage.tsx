@@ -16,6 +16,8 @@ interface BuildingData {
   coordinates: { lat: number; lng: number };
   status: 'pending' | 'approved' | 'reported';
   reportReason?: string;
+  reportId?: number;
+  buildingId?: number;
 }
 
 export const AdminPage: React.FC = () => {
@@ -66,29 +68,84 @@ export const AdminPage: React.FC = () => {
         const reportsResponse = await fetch('/api/reports/pending');
         if (reportsResponse.ok) {
           const reports = await reportsResponse.json();
-          // Transform reports data - we'll need to get building info for each report
+          console.log('Raw reports data:', reports);
+          
+          // Transform reports data and fetch building details for each report
           const reportedBuildingsData = await Promise.all(
             reports.map(async (report: any) => {
-              // For now, we'll create a placeholder structure
-              // In a real implementation, you'd fetch the building details
-              return {
-                id: `report-${report.id}`,
-                address: `Building ID: ${report.buildingId}`,
-                photos: [],
-                dateAdded: new Date(report.reportedAt).toLocaleDateString('en-US', { 
-                  year: 'numeric', 
-                  month: 'short', 
-                  day: 'numeric' 
-                }),
-                timeAdded: new Date(report.reportedAt).toLocaleTimeString('en-US', { 
-                  hour: '2-digit', 
-                  minute: '2-digit' 
-                }),
-                comments: '',
-                coordinates: { lat: 0, lng: 0 },
-                status: 'reported' as const,
-                reportReason: report.reason
-              };
+              try {
+                // Fetch the building details for this report
+                const buildingResponse = await fetch(`/api/buildings/approved/all`);
+                const allBuildings = await buildingResponse.json();
+                const building = allBuildings.find((b: any) => b.id === report.buildingId);
+                
+                if (building) {
+                  return {
+                    id: `report-${report.id}`,
+                    reportId: report.id,
+                    buildingId: report.buildingId,
+                    address: building.address,
+                    photos: building.photos || [],
+                    dateAdded: new Date(report.reportedAt).toLocaleDateString('en-US', { 
+                      year: 'numeric', 
+                      month: 'short', 
+                      day: 'numeric' 
+                    }),
+                    timeAdded: new Date(report.reportedAt).toLocaleTimeString('en-US', { 
+                      hour: '2-digit', 
+                      minute: '2-digit' 
+                    }),
+                    comments: building.comments || '',
+                    coordinates: building.coordinates,
+                    status: 'reported' as const,
+                    reportReason: report.reason
+                  };
+                } else {
+                  // Fallback if building is not found
+                  return {
+                    id: `report-${report.id}`,
+                    reportId: report.id,
+                    buildingId: report.buildingId,
+                    address: `Building ID: ${report.buildingId} (Not Found)`,
+                    photos: [],
+                    dateAdded: new Date(report.reportedAt).toLocaleDateString('en-US', { 
+                      year: 'numeric', 
+                      month: 'short', 
+                      day: 'numeric' 
+                    }),
+                    timeAdded: new Date(report.reportedAt).toLocaleTimeString('en-US', { 
+                      hour: '2-digit', 
+                      minute: '2-digit' 
+                    }),
+                    comments: '',
+                    coordinates: { lat: 0, lng: 0 },
+                    status: 'reported' as const,
+                    reportReason: report.reason
+                  };
+                }
+              } catch (error) {
+                console.error('Error fetching building for report:', error);
+                return {
+                  id: `report-${report.id}`,
+                  reportId: report.id,
+                  buildingId: report.buildingId,
+                  address: `Building ID: ${report.buildingId} (Error)`,
+                  photos: [],
+                  dateAdded: new Date(report.reportedAt).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                  }),
+                  timeAdded: new Date(report.reportedAt).toLocaleTimeString('en-US', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                  }),
+                  comments: '',
+                  coordinates: { lat: 0, lng: 0 },
+                  status: 'reported' as const,
+                  reportReason: report.reason
+                };
+              }
             })
           );
           setReportedBuildings(reportedBuildingsData);
@@ -313,14 +370,66 @@ export const AdminPage: React.FC = () => {
   const ReportCard: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
 
-    const handleResolve = () => {
-      console.log('Resolved report - keeping building:', building.id);
-      setReportedBuildings(prev => prev.filter(b => b.id !== building.id));
+    const handleResolve = async () => {
+      if (!building.reportId) return;
+      
+      try {
+        const response = await fetch(`/api/reports/${building.reportId}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ status: 'resolved' }),
+        });
+
+        if (response.ok) {
+          console.log('Resolved report - keeping building:', building.id);
+          setReportedBuildings(prev => prev.filter(b => b.id !== building.id));
+          alert('Report resolved successfully.');
+        } else {
+          const errorData = await response.text();
+          console.error('Failed to resolve report:', errorData);
+          alert('Failed to resolve report. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error resolving report:', error);
+        alert('An error occurred while resolving the report.');
+      }
     };
 
-    const handleDelete = () => {
-      console.log('Deleted reported building:', building.id);
-      setReportedBuildings(prev => prev.filter(b => b.id !== building.id));
+    const handleDelete = async () => {
+      if (!building.buildingId) return;
+      
+      try {
+        // Delete the building
+        const buildingResponse = await fetch(`/api/buildings/${building.buildingId}`, {
+          method: 'DELETE',
+        });
+
+        if (buildingResponse.ok || buildingResponse.status === 404) {
+          // Mark the report as dismissed
+          if (building.reportId) {
+            await fetch(`/api/reports/${building.reportId}`, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ status: 'dismissed' }),
+            });
+          }
+
+          console.log('Deleted reported building:', building.id);
+          setReportedBuildings(prev => prev.filter(b => b.id !== building.id));
+          alert('Building deleted successfully.');
+        } else {
+          const errorData = await buildingResponse.text();
+          console.error('Failed to delete building:', errorData);
+          alert('Failed to delete building. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error deleting building:', error);
+        alert('An error occurred while deleting the building.');
+      }
     };
 
     return (

@@ -2,6 +2,9 @@
 import React, { useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { X, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface BuildingData {
@@ -26,6 +29,9 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
   buildingData
 }) => {
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+  const [reportReason, setReportReason] = useState('');
+  const [isSubmittingReport, setIsSubmittingReport] = useState(false);
 
   if (!isOpen || !buildingData) return null;
 
@@ -44,6 +50,43 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
   const openAddressInMaps = () => {
     const encodedAddress = encodeURIComponent(buildingData.address);
     window.open(`https://www.google.com/maps/search/${encodedAddress}`, '_blank');
+  };
+
+  const handleReportSubmit = async () => {
+    if (!reportReason.trim()) {
+      alert('Please enter a reason for reporting this building.');
+      return;
+    }
+
+    setIsSubmittingReport(true);
+    try {
+      const response = await fetch('/api/reports', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          buildingId: parseInt(buildingData.id),
+          reason: reportReason.trim(),
+        }),
+      });
+
+      if (response.ok) {
+        alert('Report submitted successfully. Thank you for your feedback.');
+        setReportReason('');
+        setIsReportModalOpen(false);
+        onClose();
+      } else {
+        const errorData = await response.text();
+        console.error('Failed to submit report:', errorData);
+        alert('Failed to submit report. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error submitting report:', error);
+      alert('An error occurred while submitting the report.');
+    } finally {
+      setIsSubmittingReport(false);
+    }
   };
 
   return (
@@ -158,6 +201,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             <Button
               variant="outline"
               className="text-red-600 border-red-600 hover:bg-red-50"
+              onClick={() => setIsReportModalOpen(true)}
             >
               Report
             </Button>
@@ -170,6 +214,70 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
           </div>
         </CardContent>
       </Card>
+
+      {/* Report Modal */}
+      {isReportModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <Card className="bg-white rounded-2xl max-w-sm w-full">
+            <CardContent className="p-6">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
+                  Report Building
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setIsReportModalOpen(false);
+                    setReportReason('');
+                  }}
+                  className="h-8 w-8 p-0"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="report-reason" className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
+                    Reason for reporting
+                  </Label>
+                  <Textarea
+                    id="report-reason"
+                    value={reportReason}
+                    onChange={(e) => setReportReason(e.target.value)}
+                    placeholder="Please describe why you're reporting this building..."
+                    className="mt-1 min-h-[100px]"
+                    maxLength={500}
+                  />
+                  <p className="text-xs text-gray-500 mt-1">
+                    {reportReason.length}/500 characters
+                  </p>
+                </div>
+
+                <div className="flex justify-between items-center pt-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setIsReportModalOpen(false);
+                      setReportReason('');
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleReportSubmit}
+                    disabled={isSubmittingReport || !reportReason.trim()}
+                    className="bg-red-600 hover:bg-red-700 text-white"
+                  >
+                    {isSubmittingReport ? 'Submitting...' : 'Submit Report'}
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 };
