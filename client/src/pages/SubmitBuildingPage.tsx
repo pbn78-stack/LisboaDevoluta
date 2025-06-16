@@ -80,10 +80,9 @@ export const SubmitBuildingPage: React.FC = () => {
       console.log('Response data:', responseData);
 
       if (response.ok) {
-        alert('Building submitted successfully! It will be reviewed by an admin.');
         setAddress('');
         setComments('');
-        navigate('/');
+        navigate('/?submission=success');
       } else {
         console.error('Failed to submit building:', responseData);
         alert('Failed to submit building. Please try again.');

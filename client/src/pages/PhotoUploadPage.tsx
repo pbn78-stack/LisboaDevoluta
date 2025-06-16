@@ -76,8 +76,7 @@ export const PhotoUploadPage: React.FC = () => {
         localStorage.removeItem('selectedLocation');
         localStorage.removeItem('selectedAddress');
         
-        alert('Building submitted successfully! It will be reviewed by our admin team.');
-        navigate('/');
+        navigate('/?submission=success');
       } else {
         const errorData = await response.text();
         console.error('Failed to submit building:', errorData);

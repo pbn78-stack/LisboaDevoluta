@@ -1,20 +1,32 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
+import { ImportanceSection } from "./sections/ImportanceSection";
+import { DataOverviewSection } from "./sections/DataOverviewSection";
+import { MapSection } from "./sections/MapSection";
+import { ContactSection } from "./sections/ContactSection";
+import { SuccessModal } from "../components/SuccessModal";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ContactSection } from "./sections/ContactSection";
-import { DataOverviewSection } from "./sections/DataOverviewSection";
-import { ImportanceSection } from "./sections/ImportanceSection";
-import { MapSection } from "./sections/MapSection";
-import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 import { GoogleMap } from "@/components/GoogleMap";
 import { BuildingModal } from "@/components/BuildingModal";
-import { useNavigate } from "react-router-dom";
 
 export const AutoLayout = (): JSX.Element => {
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
   const [approvedBuildingData, setApprovedBuildingData] = useState<any[]>([]);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  // Check for successful submission on component mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('submission') === 'success') {
+      setShowSuccessModal(true);
+      // Clean up the URL parameter
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, []);
 
   // Load approved buildings from API
   React.useEffect(() => {
@@ -197,7 +209,11 @@ export const AutoLayout = (): JSX.Element => {
           onClose={closeModal}
           buildingData={selectedBuilding}
         />
-      </div>
+
+      <SuccessModal 
+        isOpen={showSuccessModal} 
+        onClose={() => setShowSuccessModal(false)} 
+      />
     </div>
   );
 };
