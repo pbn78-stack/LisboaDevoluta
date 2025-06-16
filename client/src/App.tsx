@@ -14,19 +14,21 @@ import { AdminPage } from "./pages/AdminPage";
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Router>
-          <Routes>
-            <Route path="/" element={<AutoLayout />} />
-            <Route path="/contribute" element={<SubmitBuildingPage />} />
-            <Route path="/mark-location" element={<MarkLocationPage />} />
-            <Route path="/upload-photos" element={<PhotoUploadPage />} />
-            <Route path="/admin" element={<AdminPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          <Toaster />
-        </Router>
-      </TooltipProvider>
+      <LanguageProvider>
+        <TooltipProvider>
+          <Router>
+            <Routes>
+              <Route path="/" element={<AutoLayout />} />
+              <Route path="/contribute" element={<SubmitBuildingPage />} />
+              <Route path="/mark-location" element={<MarkLocationPage />} />
+              <Route path="/upload-photos" element={<PhotoUploadPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <Toaster />
+          </Router>
+        </TooltipProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
