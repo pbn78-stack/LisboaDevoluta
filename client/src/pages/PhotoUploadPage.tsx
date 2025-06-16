@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Camera, Plus } from "lucide-react";
+import { ArrowLeft, Camera, Plus, X } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 
 export const PhotoUploadPage: React.FC = () => {
@@ -58,9 +58,10 @@ export const PhotoUploadPage: React.FC = () => {
               Photos
             </h3>
 
-            {/* Take a photo button */}
-            <div className="mb-4">
-              <Button
+            {/* Photo options - side by side */}
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              {/* Take a photo option */}
+              <div 
                 onClick={() => {
                   // Trigger camera on mobile devices
                   const input = document.createElement('input');
@@ -83,15 +84,29 @@ export const PhotoUploadPage: React.FC = () => {
                   };
                   input.click();
                 }}
-                className="w-full h-14 bg-[#ffbc12] hover:bg-[#e6a610] text-black rounded-lg border-2 border-solid border-[#18191f] font-['Work_Sans',Helvetica] font-semibold text-sm flex items-center justify-center gap-2"
+                className="border-2 border-dashed border-gray-300 rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer hover:border-gray-400 transition-colors"
               >
-                <Camera className="h-5 w-5" />
-                Take a photo
-              </Button>
+                <Camera className="h-8 w-8 text-gray-400 mb-2" />
+                <span className="font-['Work_Sans',Helvetica] text-gray-500 text-sm text-center">
+                  Take a photo
+                </span>
+              </div>
+
+              {/* Add photo from gallery option */}
+              <div 
+                onClick={() => fileInputRef.current?.click()}
+                className="border-2 border-dashed border-gray-300 rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer hover:border-gray-400 transition-colors"
+              >
+                <Plus className="h-8 w-8 text-gray-400 mb-2" />
+                <span className="font-['Work_Sans',Helvetica] text-gray-500 text-sm text-center">
+                  Add from gallery
+                </span>
+              </div>
             </div>
 
+            {/* Display uploaded photos with delete option */}
             {uploadedPhotos.length > 0 ? (
-              <div className="grid grid-cols-3 gap-3 mb-6">
+              <div className="grid grid-cols-3 gap-3">
                 {uploadedPhotos.map((photo, index) => (
                   <div key={index} className="relative">
                     <img
@@ -99,24 +114,18 @@ export const PhotoUploadPage: React.FC = () => {
                       alt={`Uploaded photo ${index + 1}`}
                       className="w-full h-24 object-cover rounded-lg border border-gray-200"
                     />
+                    <Button
+                      onClick={() => {
+                        setUploadedPhotos(prev => prev.filter((_, i) => i !== index));
+                      }}
+                      className="absolute -top-2 -right-2 h-6 w-6 p-0 bg-red-500 hover:bg-red-600 text-white rounded-full"
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
                   </div>
                 ))}
               </div>
             ) : null}
-
-            {/* Add photo from gallery button */}
-            <div 
-              onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-gray-300 rounded-lg p-12 flex flex-col items-center justify-center cursor-pointer hover:border-gray-400 transition-colors"
-            >
-              <Plus className="h-10 w-10 text-gray-400 mb-3" />
-              <span className="font-['Work_Sans',Helvetica] text-gray-500 text-base text-center">
-                Tap to add photos from gallery
-              </span>
-              <span className="font-['Work_Sans',Helvetica] text-gray-400 text-sm text-center mt-2">
-                Multiple photos can be selected
-              </span>
-            </div>
           </div>
 
           {/* Comments Section */}
