@@ -47,7 +47,7 @@ export const ProjectDescriptionSection = (): JSX.Element => {
       <Carousel className="w-full max-w-5xl mx-auto" opts={{ loop: true }}>
         <CarouselContent>
           {carouselItems.map((item, index) => (
-            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+            <CarouselItem key={index} className="basis-full">
               <div className="p-1">
                 <Card className="border-none">
                   <CardContent className="flex flex-col items-center p-0">

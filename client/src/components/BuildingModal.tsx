@@ -93,8 +93,8 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <Card className="bg-amber-50 rounded-2xl max-w-md w-full max-h-[90vh] overflow-hidden">
-        <CardContent className="p-0">
+      <Card className="bg-amber-50 rounded-2xl max-w-md w-full max-h-[90vh] overflow-hidden flex flex-col">
+        <CardContent className="p-0 flex flex-col h-full overflow-hidden">
           {/* Header with close button */}
           <div className="flex justify-end items-center p-4">
             <Button
@@ -159,7 +159,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
           </div>
 
           {/* Building information */}
-          <div className="p-4 space-y-4">
+          <div className="p-4 space-y-4 flex-1 overflow-y-auto">
             {/* Address */}
             <div>
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
@@ -199,7 +199,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
           </div>
 
           {/* Bottom action buttons */}
-          <div className="flex justify-between items-center p-4 border-t">
+          <div className="flex justify-between items-center p-4 border-t flex-shrink-0">
             <Button
               variant="outline"
               className="text-red-600 border-red-600 hover:bg-red-50"
@@ -220,7 +220,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
       {/* Report Modal */}
       {isReportModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <Card className="bg-white rounded-2xl max-w-sm w-full">
+          <Card className="bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto">
             <CardContent className="p-6">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
