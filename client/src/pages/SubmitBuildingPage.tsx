@@ -1,19 +1,48 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
+import { GoogleMap } from '@/components/GoogleMap';
 
 export const SubmitBuildingPage: React.FC = () => {
   const navigate = useNavigate();
   const [address, setAddress] = useState('');
   const [comments, setComments] = useState('');
   const [coordinates, setCoordinates] = useState({ lat: 38.7223, lng: -9.1393 });
+  const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [photos, setPhotos] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+
+  // Get user's current location
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const location = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+          setUserLocation(location);
+          setCoordinates(location);
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+          const defaultLocation = { lat: 38.7223, lng: -9.1393 };
+          setUserLocation(defaultLocation);
+          setCoordinates(defaultLocation);
+        }
+      );
+    } else {
+      const defaultLocation = { lat: 38.7223, lng: -9.1393 };
+      setUserLocation(defaultLocation);
+      setCoordinates(defaultLocation);
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,7 +56,7 @@ export const SubmitBuildingPage: React.FC = () => {
         },
         body: JSON.stringify({
           address,
-          coordinates,
+          coordinates: selectedLocation || coordinates,
           photos,
           comments,
         }),
@@ -78,6 +107,28 @@ export const SubmitBuildingPage: React.FC = () => {
                 placeholder="Enter building address"
                 required
               />
+            </div>
+
+            <div>
+              <Label>Location</Label>
+              <div className="relative h-64 rounded-lg border overflow-hidden">
+                <GoogleMap
+                  center={userLocation || { lat: 38.7223, lng: -9.1393 }}
+                  zoom={15}
+                  markers={[]}
+                  onClick={setSelectedLocation}
+                  selectedLocation={selectedLocation}
+                  userLocation={userLocation}
+                />
+                <div className="absolute top-2 left-2 bg-white rounded-lg shadow-lg p-2 max-w-xs z-10">
+                  <div className="flex items-center gap-2 text-xs">
+                    <MapPin className="h-3 w-3 text-blue-600" />
+                    <span className="font-['Work_Sans',Helvetica] text-gray-700">
+                      {selectedLocation ? 'Location selected' : 'Tap to select location'}
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div>

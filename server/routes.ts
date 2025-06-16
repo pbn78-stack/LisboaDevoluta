@@ -32,6 +32,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Specific route for pending buildings
+  app.get("/api/buildings/pending", async (req, res) => {
+    try {
+      const buildings = await storage.getBuildingsByStatus("pending");
+      res.json(buildings);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch pending buildings" });
+    }
+  });
+
   // Get all approved buildings (for public map)
   app.get("/api/buildings/approved/all", async (req, res) => {
     try {
