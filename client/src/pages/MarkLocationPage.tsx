@@ -84,7 +84,7 @@ export const MarkLocationPage: React.FC = () => {
           />
           
           {/* Instruction overlay */}
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs z-10">
+          <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-3 max-w-xs z-10">
             <div className="flex items-center gap-2 text-sm">
               <MapPin className="h-4 w-4 text-blue-600" />
               <span className="font-['Work_Sans',Helvetica] text-gray-700">
