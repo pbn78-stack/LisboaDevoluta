@@ -32,6 +32,14 @@ export const AutoLayout = (): JSX.Element => {
     }
   }, []);
 
+  // Debug state changes
+  useEffect(() => {
+    console.log('Frontend: approvedBuildingData state changed:', {
+      length: approvedBuildingData.length,
+      data: approvedBuildingData
+    });
+  }, [approvedBuildingData]);
+
   // Load approved buildings from API
   React.useEffect(() => {
     const fetchApprovedBuildings = async () => {
@@ -66,6 +74,17 @@ export const AutoLayout = (): JSX.Element => {
           
           console.log('Frontend: Transformed buildings:', transformedBuildings);
           console.log('Frontend: Setting state with', transformedBuildings.length, 'buildings');
+          
+          // Debug each building's data
+          transformedBuildings.forEach((building, index) => {
+            console.log(`Building ${index + 1}:`, {
+              id: building.id,
+              residents: building.residents,
+              co2Saved: building.co2Saved,
+              address: building.address
+            });
+          });
+          
           setApprovedBuildingData(transformedBuildings);
         } else {
           console.error('Frontend: Failed to fetch buildings, status:', response.status);
