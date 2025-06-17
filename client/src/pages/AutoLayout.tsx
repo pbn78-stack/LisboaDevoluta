@@ -193,11 +193,11 @@ export const AutoLayout = (): JSX.Element => {
                 onClick={() => window.open('https://justachange.pt/', '_blank')}
               >
                 <CardContent className="flex flex-col items-center gap-3 p-6">
-                  <div className="w-12 h-12 rounded-lg flex items-center justify-center">
+                  <div className="w-15 h-13 rounded-lg flex items-center justify-center">
                     <img 
                       src="/figmaAssets/JUST.png" 
                       alt="Just A Change Logo" 
-                      className="w-14 h-14 object-contain"
+                      className="w-15 h-12 object-contain"
                       onLoad={() => console.log('JUST.png loaded successfully')}
                       onError={(e) => {
                         console.error('Image failed to load from /figmaAssets/JUST.png');
