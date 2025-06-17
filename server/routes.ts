@@ -147,12 +147,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Cache for approved buildings to improve performance
+  let approvedBuildingsCache: any = null;
+  let cacheTimestamp = 0;
+  const CACHE_DURATION = 2 * 60 * 1000; // 2 minutes
+
   // Get all approved buildings (for public map) - must come before dynamic route
   app.get("/api/buildings/approved/all", async (req, res) => {
     try {
+      const now = Date.now();
+      
+      // Return cached data if available and fresh
+      if (approvedBuildingsCache && (now - cacheTimestamp) < CACHE_DURATION) {
+        console.log('Returning cached approved buildings:', approvedBuildingsCache.length);
+        res.header('Access-Control-Allow-Origin', '*');
+        res.header('Access-Control-Allow-Methods', 'GET');
+        res.header('Access-Control-Allow-Headers', 'Content-Type');
+        res.json(approvedBuildingsCache);
+        return;
+      }
+
       console.log('Fetching approved buildings for public map...');
       const buildings = await storage.getAllApprovedBuildings();
       console.log('Found approved buildings:', buildings.length);
+      
+      // Update cache
+      approvedBuildingsCache = buildings;
+      cacheTimestamp = now;
       
       // Add CORS headers for production
       res.header('Access-Control-Allow-Origin', '*');
@@ -162,7 +183,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(buildings);
     } catch (error) {
       console.error('Error fetching approved buildings:', error);
-      res.status(500).json({ error: "Failed to fetch approved buildings" });
+      // Return cached data as fallback if available
+      if (approvedBuildingsCache) {
+        console.log('Returning cached data as fallback');
+        res.json(approvedBuildingsCache);
+      } else {
+        res.status(500).json({ error: "Failed to fetch approved buildings" });
+      }
     }
   });
 
@@ -219,6 +246,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const updatedBuilding = await storage.updateBuilding(id, updates);
       if (!updatedBuilding) {
         return res.status(404).json({ error: "Building not found" });
+      }
+
+      // Invalidate cache when building status changes
+      if (updates.status) {
+        console.log("Invalidating approved buildings cache due to status change");
+        approvedBuildingsCache = null;
+        cacheTimestamp = 0;
       }
 
       console.log("Building updated successfully:", updatedBuilding);
