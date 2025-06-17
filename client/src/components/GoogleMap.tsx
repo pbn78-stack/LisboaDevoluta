@@ -78,8 +78,6 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         console.error('Error initializing map:', error);
       }
 
-      
-
       // Add click listener to map if onClick prop is provided and not using center pin
       if (onClick && !showCenterPin) {
         mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
@@ -93,8 +91,6 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
           }
         });
       }
-
-      
 
       // Add idle listener for center pin functionality
       if (showCenterPin && onCenterChange) {
@@ -111,22 +107,42 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       }
     };
 
+    // Check if Google Maps is already loaded
     if (window.google && window.google.maps) {
       initMap();
-    } else {
-      // Load Google Maps API script
-      const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=initGoogleMap`;
-      script.async = true;
-      script.defer = true;
-
-      script.onerror = (error) => {
-        console.error('Failed to load Google Maps API:', error);
-      };
-
-      (window as any).initGoogleMap = initMap;
-      document.head.appendChild(script);
+      return;
     }
+
+    // Check if script is already being loaded
+    const existingScript = document.querySelector('script[src*="maps.googleapis.com"]');
+    if (existingScript) {
+      // Script already exists, wait for it to load
+      const checkGoogleMaps = () => {
+        if (window.google && window.google.maps) {
+          initMap();
+        } else {
+          setTimeout(checkGoogleMaps, 100);
+        }
+      };
+      checkGoogleMaps();
+      return;
+    }
+
+    // Load Google Maps API script only if not already loaded
+    const script = document.createElement('script');
+    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&loading=async`;
+    script.async = true;
+    script.defer = true;
+
+    script.onload = () => {
+      initMap();
+    };
+
+    script.onerror = (error) => {
+      console.error('Failed to load Google Maps API:', error);
+    };
+
+    document.head.appendChild(script);
   }, [center, zoom, userLocation]); // Re-initialize or update center when user location becomes available
 
   // Handle building markers separately
