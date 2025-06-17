@@ -45,47 +45,59 @@ export const AutoLayout = (): JSX.Element => {
     const fetchApprovedBuildings = async () => {
       try {
         console.log('Frontend: Fetching approved buildings...');
-        const response = await fetch('/api/buildings/approved/all');
+        const response = await fetch('/api/buildings/approved/all', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
         console.log('Frontend: Response status:', response.status);
         
         if (response.ok) {
           const buildings = await response.json();
           console.log('Frontend: Raw buildings data:', buildings);
+          console.log('Frontend: Number of buildings received:', buildings.length);
+          
+          if (buildings.length === 0) {
+            console.log('Frontend: No approved buildings found');
+            setApprovedBuildingData([]);
+            return;
+          }
           
           // Transform API data to match component structure
-          const transformedBuildings = buildings.map((building: any) => ({
-            id: building.id.toString(),
-            address: building.address,
-            photos: building.photos || [],
-            dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'short', 
-              day: 'numeric' 
-            }),
-            timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
-              hour: '2-digit', 
-              minute: '2-digit' 
-            }),
-            comments: building.comments || '',
-            coordinates: building.coordinates,
-            residents: building.estimatedResidents || 0,
-            co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
-          }));
-          
-          console.log('Frontend: Transformed buildings:', transformedBuildings);
-          console.log('Frontend: Setting state with', transformedBuildings.length, 'buildings');
-          
-          // Debug each building's data
-          transformedBuildings.forEach((building, index) => {
-            console.log(`Building ${index + 1}:`, {
-              id: building.id,
-              residents: building.residents,
-              co2Saved: building.co2Saved,
-              address: building.address
-            });
+          const transformedBuildings = buildings.map((building: any) => {
+            console.log('Frontend: Transforming building:', building);
+            const transformed = {
+              id: building.id.toString(),
+              address: building.address,
+              photos: building.photos || [],
+              dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+              }),
+              timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+              }),
+              comments: building.comments || '',
+              coordinates: building.coordinates,
+              residents: building.estimatedResidents || 0,
+              co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
+            };
+            console.log('Frontend: Transformed building:', transformed);
+            return transformed;
           });
           
+          console.log('Frontend: All transformed buildings:', transformedBuildings);
+          console.log('Frontend: Setting state with', transformedBuildings.length, 'buildings');
+          
           setApprovedBuildingData(transformedBuildings);
+          
+          // Force a re-render by logging the state after a brief delay
+          setTimeout(() => {
+            console.log('Frontend: State after update should be:', transformedBuildings.length);
+          }, 100);
         } else {
           console.error('Frontend: Failed to fetch buildings, status:', response.status);
           const errorText = await response.text();
@@ -100,12 +112,17 @@ export const AutoLayout = (): JSX.Element => {
   }, []);
 
   // Map pins data with building information - empty until buildings are approved
-  const mapPins = approvedBuildingData.map((building) => ({
-    lat: building.coordinates.lat,
-    lng: building.coordinates.lng,
-    title: building.address,
-    buildingData: building
-  }));
+  const mapPins = React.useMemo(() => {
+    console.log('AutoLayout: Creating map pins from approvedBuildingData:', approvedBuildingData);
+    const pins = approvedBuildingData.map((building) => ({
+      lat: building.coordinates.lat,
+      lng: building.coordinates.lng,
+      title: building.address,
+      buildingData: building
+    }));
+    console.log('AutoLayout: Generated map pins:', pins);
+    return pins;
+  }, [approvedBuildingData]);
 
   const handleMarkerClick = (buildingData: any) => {
     setSelectedBuilding(buildingData);

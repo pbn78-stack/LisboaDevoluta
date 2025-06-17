@@ -20,17 +20,25 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
   const [showSecondTooltip, setShowSecondTooltip] = useState(false);
   const [showThirdTooltip, setShowThirdTooltip] = useState(false);
 
+  // Debug when props change
+  React.useEffect(() => {
+    console.log('DataOverviewSection: Props changed, approvedBuildings:', approvedBuildings);
+  }, [approvedBuildings]);
+
   // Calculate totals from approved buildings
   const calculatedData = useMemo(() => {
     console.log('DataOverviewSection: Calculating data from approvedBuildings:', approvedBuildings);
+    console.log('DataOverviewSection: approvedBuildings.length:', approvedBuildings.length);
+    console.log('DataOverviewSection: approvedBuildings array:', JSON.stringify(approvedBuildings, null, 2));
+    
     const totalBuildings = approvedBuildings.length;
     const totalResidents = approvedBuildings.reduce((sum, building) => {
-      console.log('Building residents:', building.residents);
-      return sum + building.residents;
+      console.log('Building residents:', building.residents, 'Type:', typeof building.residents);
+      return sum + (building.residents || 0);
     }, 0);
     const totalCo2Saved = approvedBuildings.reduce((sum, building) => {
-      console.log('Building co2Saved:', building.co2Saved);
-      return sum + building.co2Saved;
+      console.log('Building co2Saved:', building.co2Saved, 'Type:', typeof building.co2Saved);
+      return sum + (building.co2Saved || 0);
     }, 0);
 
     const result = {
