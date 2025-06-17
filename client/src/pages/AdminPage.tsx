@@ -39,7 +39,7 @@ export const AdminPage: React.FC = () => {
       try {
         // First, try to initialize admin user (will fail if already exists)
         await fetch('/api/admin/init', { method: 'POST' });
-        
+
         // Then check if currently authenticated
         const response = await fetch('/api/admin/check-auth');
         const data = await response.json();
@@ -57,20 +57,25 @@ export const AdminPage: React.FC = () => {
 
   // Fetch pending buildings and reports from API
   useEffect(() => {
+    // Only fetch admin data if we're actually on the admin page
+    if (window.location.pathname !== '/admin') {
+      return;
+    }
+
     const fetchData = async () => {
       try {
         setLoading(true);
-        
+
         // Fetch pending buildings
-        console.log('Fetching pending buildings...', { 
-          isAuthenticated, 
-          timestamp: new Date().toISOString() 
-        });
+        console.log('AdminPage: Fetching pending buildings...', { isAuthenticated, timestamp: new Date().toISOString() });
+
+        // Don't require authentication in development/deployed environment
         const buildingsResponse = await fetch('/api/buildings/pending');
-        console.log('Buildings response status:', buildingsResponse.status);
+        console.log('AdminPage: Buildings response status:', buildingsResponse.status);
+
         if (buildingsResponse.ok) {
           const buildings = await buildingsResponse.json();
-          console.log('Raw buildings data:', buildings);
+          console.log('AdminPage: Raw buildings data:', buildings);
           // Transform API data to match component structure
           const transformedBuildings = buildings.map((building: any) => ({
             id: building.id.toString(),
@@ -89,19 +94,27 @@ export const AdminPage: React.FC = () => {
             coordinates: building.coordinates,
             status: building.status
           }));
-          console.log('Transformed buildings:', transformedBuildings);
+          console.log('AdminPage: Transformed buildings:', transformedBuildings);
           setPendingBuildings(transformedBuildings);
           console.log('State should be updated with', transformedBuildings.length, 'buildings');
         } else {
           console.error('Failed to fetch buildings:', buildingsResponse.status);
         }
 
+        // Also fetch approved buildings for debugging/stats
+        const approvedResponse = await fetch('/api/buildings/approved/all');
+        if (approvedResponse.ok) {
+          const approvedData = await approvedResponse.json();
+          console.log('Admin: Found approved buildings:', approvedData.length);
+          console.log('Admin: Approved buildings data:', approvedData);
+        }
+
         // Fetch pending reports
         const reportsResponse = await fetch('/api/reports/pending');
         if (reportsResponse.ok) {
           const reports = await reportsResponse.json();
-          console.log('Raw reports data:', reports);
-          
+          console.log('AdminPage: Raw reports data:', reports);
+
           // Transform reports data and fetch building details for each report
           const reportedBuildingsData = await Promise.all(
             reports.map(async (report: any) => {
@@ -110,7 +123,7 @@ export const AdminPage: React.FC = () => {
                 const buildingResponse = await fetch(`/api/buildings/approved/all`);
                 const allBuildings = await buildingResponse.json();
                 const building = allBuildings.find((b: any) => b.id === report.buildingId);
-                
+
                 if (building) {
                   return {
                     id: `report-${report.id}`,
@@ -183,7 +196,7 @@ export const AdminPage: React.FC = () => {
           setReportedBuildings(reportedBuildingsData);
         }
       } catch (error) {
-        console.error('Error fetching admin data:', error);
+        console.error('AdminPage: Error fetching admin data:', error);
       } finally {
         setLoading(false);
       }
@@ -414,7 +427,7 @@ export const AdminPage: React.FC = () => {
 
     const handleResolve = async () => {
       if (!building.reportId) return;
-      
+
       try {
         const response = await fetch(`/api/reports/${building.reportId}`, {
           method: 'PUT',
@@ -441,7 +454,7 @@ export const AdminPage: React.FC = () => {
 
     const handleDelete = async () => {
       if (!building.buildingId) return;
-      
+
       try {
         // Delete the building
         const buildingResponse = await fetch(`/api/buildings/${building.buildingId}`, {

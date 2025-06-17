@@ -32,48 +32,71 @@ export const AutoLayout = (): JSX.Element => {
     }
   }, []);
 
+  // Debug state changes
+  useEffect(() => {
+    console.log('Frontend: approvedBuildingData state changed:', {
+      length: approvedBuildingData.length,
+      data: approvedBuildingData
+    });
+  }, [approvedBuildingData]);
+
   // Load approved buildings from API
   React.useEffect(() => {
     const fetchApprovedBuildings = async () => {
       try {
-        console.log('Frontend: Fetching approved buildings...');
+        console.log('AutoLayout: Fetching approved buildings...');
         const response = await fetch('/api/buildings/approved/all');
-        console.log('Frontend: Response status:', response.status);
+        console.log('AutoLayout: Response status:', response.status);
         
         if (response.ok) {
           const buildings = await response.json();
-          console.log('Frontend: Raw buildings data:', buildings);
+          console.log('AutoLayout: Raw buildings data:', buildings);
+          console.log('AutoLayout: Number of buildings received:', buildings.length);
+          
+          if (!buildings || buildings.length === 0) {
+            console.log('AutoLayout: No approved buildings found, setting empty array');
+            setApprovedBuildingData([]);
+            return;
+          }
           
           // Transform API data to match component structure
-          const transformedBuildings = buildings.map((building: any) => ({
-            id: building.id.toString(),
-            address: building.address,
-            photos: building.photos || [],
-            dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'short', 
-              day: 'numeric' 
-            }),
-            timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
-              hour: '2-digit', 
-              minute: '2-digit' 
-            }),
-            comments: building.comments || '',
-            coordinates: building.coordinates,
-            residents: building.estimatedResidents || 0,
-            co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
-          }));
+          const transformedBuildings = buildings.map((building: any) => {
+            const transformed = {
+              id: building.id.toString(),
+              address: building.address,
+              photos: building.photos || [],
+              dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+              }),
+              timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+              }),
+              comments: building.comments || '',
+              coordinates: building.coordinates,
+              residents: building.estimatedResidents || 0,
+              co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
+            };
+            return transformed;
+          });
           
-          console.log('Frontend: Transformed buildings:', transformedBuildings);
-          console.log('Frontend: Setting state with', transformedBuildings.length, 'buildings');
+          console.log('AutoLayout: Transformed buildings:', transformedBuildings);
+          console.log('AutoLayout: About to set state with', transformedBuildings.length, 'buildings');
+          
           setApprovedBuildingData(transformedBuildings);
+          
+          console.log('AutoLayout: State has been set');
         } else {
-          console.error('Frontend: Failed to fetch buildings, status:', response.status);
+          console.error('AutoLayout: Failed to fetch buildings, status:', response.status);
           const errorText = await response.text();
-          console.error('Frontend: Error response:', errorText);
+          console.error('AutoLayout: Error response:', errorText);
+          setApprovedBuildingData([]);
         }
       } catch (error) {
-        console.error('Frontend: Network error fetching approved buildings:', error);
+        console.error('AutoLayout: Network error fetching approved buildings:', error);
+        setApprovedBuildingData([]);
       }
     };
 
@@ -81,12 +104,17 @@ export const AutoLayout = (): JSX.Element => {
   }, []);
 
   // Map pins data with building information - empty until buildings are approved
-  const mapPins = approvedBuildingData.map((building) => ({
-    lat: building.coordinates.lat,
-    lng: building.coordinates.lng,
-    title: building.address,
-    buildingData: building
-  }));
+  const mapPins = React.useMemo(() => {
+    console.log('AutoLayout: Creating map pins from approvedBuildingData:', approvedBuildingData);
+    const pins = approvedBuildingData.map((building) => ({
+      lat: building.coordinates.lat,
+      lng: building.coordinates.lng,
+      title: building.address,
+      buildingData: building
+    }));
+    console.log('AutoLayout: Generated map pins:', pins);
+    return pins;
+  }, [approvedBuildingData]);
 
   const handleMarkerClick = (buildingData: any) => {
     setSelectedBuilding(buildingData);
