@@ -41,66 +41,56 @@ export const AutoLayout = (): JSX.Element => {
   }, [approvedBuildingData]);
 
   // Load approved buildings from API
-  React.useEffect(() => {
-    const fetchApprovedBuildings = async () => {
+  useEffect(() => {
+    console.log('AutoLayout: Component mounted, starting fetch...');
+    
+    const fetchWithTimeout = async () => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+      
       try {
-        console.log('AutoLayout: Fetching approved buildings...');
-        const response = await fetch('/api/buildings/approved/all');
-        console.log('AutoLayout: Response status:', response.status);
+        const response = await fetch('/api/buildings/approved/all', {
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        
+        console.log('AutoLayout: Got response:', response.status);
         
         if (response.ok) {
           const buildings = await response.json();
-          console.log('AutoLayout: Raw buildings data:', buildings);
-          console.log('AutoLayout: Number of buildings received:', buildings.length);
+          console.log('AutoLayout: Received buildings:', buildings);
           
-          if (!buildings || buildings.length === 0) {
-            console.log('AutoLayout: No approved buildings found, setting empty array');
-            setApprovedBuildingData([]);
-            return;
-          }
-          
-          // Transform API data to match component structure
-          const transformedBuildings = buildings.map((building: any) => {
-            const transformed = {
+          if (buildings && buildings.length > 0) {
+            const transformed = buildings.map((building: any) => ({
               id: building.id.toString(),
               address: building.address,
               photos: building.photos || [],
-              dateAdded: new Date(building.submittedAt).toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'short', 
-                day: 'numeric' 
-              }),
-              timeAdded: new Date(building.submittedAt).toLocaleTimeString('en-US', { 
-                hour: '2-digit', 
-                minute: '2-digit' 
-              }),
-              comments: building.comments || '',
               coordinates: building.coordinates,
               residents: building.estimatedResidents || 0,
               co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
-            };
-            return transformed;
-          });
-          
-          console.log('AutoLayout: Transformed buildings:', transformedBuildings);
-          console.log('AutoLayout: About to set state with', transformedBuildings.length, 'buildings');
-          
-          setApprovedBuildingData(transformedBuildings);
-          
-          console.log('AutoLayout: State has been set');
+            }));
+            console.log('AutoLayout: Setting transformed buildings:', transformed);
+            setApprovedBuildingData(transformed);
+          } else {
+            console.log('AutoLayout: No buildings received');
+            setApprovedBuildingData([]);
+          }
         } else {
-          console.error('AutoLayout: Failed to fetch buildings, status:', response.status);
-          const errorText = await response.text();
-          console.error('AutoLayout: Error response:', errorText);
+          console.error('AutoLayout: Bad response:', response.status);
           setApprovedBuildingData([]);
         }
       } catch (error) {
-        console.error('AutoLayout: Network error fetching approved buildings:', error);
+        clearTimeout(timeoutId);
+        if (error.name === 'AbortError') {
+          console.error('AutoLayout: Request timed out after 10 seconds');
+        } else {
+          console.error('AutoLayout: Fetch error:', error);
+        }
         setApprovedBuildingData([]);
       }
     };
-
-    fetchApprovedBuildings();
+    
+    fetchWithTimeout();
   }, []);
 
   // Map pins data with building information - empty until buildings are approved

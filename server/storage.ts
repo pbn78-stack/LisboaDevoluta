@@ -63,10 +63,29 @@ export const storage = {
 
   getAllApprovedBuildings: async (): Promise<Building[]> => {
     console.log('Storage: Querying for approved buildings...');
-    const approvedBuildings = await db.select().from(buildings).where(eq(buildings.status, "approved"));
-    console.log('Storage: Found approved buildings:', approvedBuildings.length);
-    console.log('Storage: Building IDs:', approvedBuildings.map(b => b.id));
-    return approvedBuildings;
+    const start = Date.now();
+    try {
+      const approvedBuildings = await db.select({
+        id: buildings.id,
+        address: buildings.address,
+        coordinates: buildings.coordinates,
+        photos: buildings.photos,
+        submittedAt: buildings.submittedAt,
+        estimatedResidents: buildings.estimatedResidents,
+        co2Saved: buildings.co2Saved,
+        comments: buildings.comments,
+        status: buildings.status
+      }).from(buildings)
+        .where(eq(buildings.status, "approved"))
+        .limit(50);
+      
+      const duration = Date.now() - start;
+      console.log(`Storage: Found ${approvedBuildings.length} approved buildings in ${duration}ms`);
+      return approvedBuildings as Building[];
+    } catch (error) {
+      console.error('Storage: Error fetching approved buildings:', error);
+      return [];
+    }
   },
 
   updateBuilding: async (id: number, updates: Partial<UpdateBuilding>, reviewerId?: number): Promise<Building | undefined> => {
