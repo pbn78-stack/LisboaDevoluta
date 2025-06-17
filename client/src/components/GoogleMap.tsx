@@ -13,8 +13,8 @@ interface BuildingData {
 interface GoogleMapProps {
   center?: { lat: number; lng: number };
   zoom?: number;
-  markers?: Array<{ lat: number; lng: number; title?: string; buildingData?: BuildingData }>;
-  onMarkerClick?: (buildingData: BuildingData) => void;
+  markers?: Array<{ lat: number; lng: number; title?: string; buildingId?: string }>;
+  onMarkerClick?: (markerData: { lat: number; lng: number; title?: string; buildingId?: string }) => void;
   onClick?: (location: { lat: number; lng: number }) => void;
   selectedLocation?: { lat: number; lng: number };
   showCenterPin?: boolean;
@@ -150,9 +150,9 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         });
 
         // Add click listener to marker
-        if (marker.buildingData && onMarkerClick) {
+        if (marker.buildingId && onMarkerClick) {
           googleMarker.addListener('click', (event: google.maps.MapMouseEvent) => {
-            onMarkerClick(marker.buildingData!);
+            onMarkerClick(marker);
             // Prevent map from moving or changing zoom when clicking markers
             event.stop();
           });

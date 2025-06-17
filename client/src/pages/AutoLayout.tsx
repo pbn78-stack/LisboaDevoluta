@@ -98,22 +98,57 @@ export const AutoLayout = (): JSX.Element => {
       });
   }, []);
 
-  // Map pins data with building information - empty until buildings are approved
+  // Map pins data with minimal information for performance
   const mapPins = React.useMemo(() => {
     console.log('AutoLayout: Creating map pins from approvedBuildingData:', approvedBuildingData);
     const pins = approvedBuildingData.map((building) => ({
       lat: building.coordinates.lat,
       lng: building.coordinates.lng,
       title: building.address,
-      buildingData: building
+      buildingId: building.id // Only store ID for lazy loading
     }));
     console.log('AutoLayout: Generated map pins:', pins);
     return pins;
   }, [approvedBuildingData]);
 
-  const handleMarkerClick = (buildingData: any) => {
-    setSelectedBuilding(buildingData);
-    setIsModalOpen(true);
+  const handleMarkerClick = async (markerData: any) => {
+    try {
+      console.log('AutoLayout: Loading building details for ID:', markerData.buildingId);
+      
+      // Fetch detailed building data when pin is clicked
+      const response = await fetch(`/api/buildings/${markerData.buildingId}/details`);
+      if (response.ok) {
+        const buildingDetails = await response.json();
+        console.log('AutoLayout: Loaded building details:', buildingDetails);
+        
+        // Transform for modal display
+        const modalData = {
+          id: buildingDetails.id.toString(),
+          address: buildingDetails.address,
+          photos: buildingDetails.photos || [],
+          dateAdded: new Date(buildingDetails.submittedAt).toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric' 
+          }),
+          timeAdded: new Date(buildingDetails.submittedAt).toLocaleTimeString('en-US', { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+          }),
+          comments: buildingDetails.comments || '',
+          coordinates: buildingDetails.coordinates
+        };
+        
+        setSelectedBuilding(modalData);
+        setIsModalOpen(true);
+      } else {
+        console.error('Failed to load building details');
+        alert('Failed to load building details. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error loading building details:', error);
+      alert('Error loading building details. Please try again.');
+    }
   };
 
   const closeModal = () => {

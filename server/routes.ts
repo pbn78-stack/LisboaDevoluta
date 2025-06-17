@@ -215,6 +215,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get building details by ID (for modal display)
+  app.get("/api/buildings/:id/details", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid building ID" });
+      }
+
+      const building = await storage.getBuildingById(id);
+      if (!building) {
+        return res.status(404).json({ error: "Building not found" });
+      }
+
+      // Add CORS headers
+      res.header('Access-Control-Allow-Origin', '*');
+      res.header('Access-Control-Allow-Methods', 'GET');
+      res.header('Access-Control-Allow-Headers', 'Content-Type');
+      
+      res.json(building);
+    } catch (error) {
+      console.error('Error fetching building details:', error);
+      res.status(500).json({ error: "Failed to fetch building details" });
+    }
+  });
+
   // Specific route for pending buildings - must come before dynamic route
   app.get("/api/buildings/pending", async (req, res) => {
     try {
