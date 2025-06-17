@@ -39,7 +39,7 @@ export const AdminPage: React.FC = () => {
       try {
         // First, try to initialize admin user (will fail if already exists)
         await fetch('/api/admin/init', { method: 'POST' });
-
+        
         // Then check if currently authenticated
         const response = await fetch('/api/admin/check-auth');
         const data = await response.json();
@@ -60,7 +60,7 @@ export const AdminPage: React.FC = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-
+        
         // Fetch pending buildings
         console.log('Fetching pending buildings...', { 
           isAuthenticated, 
@@ -96,20 +96,12 @@ export const AdminPage: React.FC = () => {
           console.error('Failed to fetch buildings:', buildingsResponse.status);
         }
 
-        // Also fetch approved buildings for debugging/stats
-        const approvedResponse = await fetch('/api/buildings/approved/all');
-        if (approvedResponse.ok) {
-          const approvedData = await approvedResponse.json();
-          console.log('Admin: Found approved buildings:', approvedData.length);
-          console.log('Admin: Approved buildings data:', approvedData);
-        }
-
         // Fetch pending reports
         const reportsResponse = await fetch('/api/reports/pending');
         if (reportsResponse.ok) {
           const reports = await reportsResponse.json();
           console.log('Raw reports data:', reports);
-
+          
           // Transform reports data and fetch building details for each report
           const reportedBuildingsData = await Promise.all(
             reports.map(async (report: any) => {
@@ -118,7 +110,7 @@ export const AdminPage: React.FC = () => {
                 const buildingResponse = await fetch(`/api/buildings/approved/all`);
                 const allBuildings = await buildingResponse.json();
                 const building = allBuildings.find((b: any) => b.id === report.buildingId);
-
+                
                 if (building) {
                   return {
                     id: `report-${report.id}`,
@@ -422,7 +414,7 @@ export const AdminPage: React.FC = () => {
 
     const handleResolve = async () => {
       if (!building.reportId) return;
-
+      
       try {
         const response = await fetch(`/api/reports/${building.reportId}`, {
           method: 'PUT',
@@ -449,7 +441,7 @@ export const AdminPage: React.FC = () => {
 
     const handleDelete = async () => {
       if (!building.buildingId) return;
-
+      
       try {
         // Delete the building
         const buildingResponse = await fetch(`/api/buildings/${building.buildingId}`, {
