@@ -97,8 +97,8 @@ export const AutoLayout = (): JSX.Element => {
             </div>
             <img
               className="w-[58px] h-[58px] object-cover"
-              alt="Map pin"
-              src="/figmaAssets/map-pin-6.png"
+              alt="Logo"
+              src="/figmaAssets/logo.png"
             />
             <img
               className="w-[218px] h-[24.58px] object-cover"
