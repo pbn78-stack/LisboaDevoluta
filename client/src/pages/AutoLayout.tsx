@@ -96,7 +96,7 @@ export const AutoLayout = (): JSX.Element => {
               <LanguageSwitcher />
             </div>
             <img
-              className="w-[170px] h-[95px] object-cover"
+              className="w-[153px] h-[86px] object-cover"
               alt="Logo"
               src="/figmaAssets/logo 1.png"
             />
