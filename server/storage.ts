@@ -8,8 +8,14 @@ if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL environment variable is not set");
 }
 
-const client = postgres(process.env.DATABASE_URL);
+const dbUrl = process.env.DATABASE_URL;
+console.log('Database connection info:', {
+  hasUrl: !!dbUrl,
+  urlStart: dbUrl ? dbUrl.substring(0, 30) + '...' : 'undefined',
+  environment: process.env.NODE_ENV
+});
 
+const client = postgres(dbUrl);
 const db = drizzle(client);
 
 export const storage = {
@@ -41,7 +47,18 @@ export const storage = {
   },
 
   getBuildingsByStatus: async (status: "pending" | "approved" | "rejected"): Promise<Building[]> => {
-    return await db.select().from(buildings).where(eq(buildings.status, status)).orderBy(desc(buildings.submittedAt));
+    console.log(`Querying buildings with status: ${status}`);
+    const result = await db.select().from(buildings).where(eq(buildings.status, status)).orderBy(desc(buildings.submittedAt));
+    console.log(`Found ${result.length} buildings with status ${status}`);
+    if (result.length > 0) {
+      console.log('Sample building:', {
+        id: result[0].id,
+        address: result[0].address,
+        status: result[0].status,
+        submittedAt: result[0].submittedAt
+      });
+    }
+    return result;
   },
 
   getAllApprovedBuildings: async (): Promise<Building[]> => {

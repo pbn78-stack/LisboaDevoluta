@@ -76,6 +76,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Debug endpoint to check database contents
+  app.get("/api/debug/buildings", async (req, res) => {
+    try {
+      const allBuildings = await storage.getBuildingsByStatus("pending");
+      const approvedBuildings = await storage.getBuildingsByStatus("approved");
+      const rejectedBuildings = await storage.getBuildingsByStatus("rejected");
+      
+      res.json({
+        total: allBuildings.length + approvedBuildings.length + rejectedBuildings.length,
+        pending: allBuildings.length,
+        approved: approvedBuildings.length,
+        rejected: rejectedBuildings.length,
+        samplePending: allBuildings.slice(0, 2).map(b => ({
+          id: b.id,
+          address: b.address,
+          status: b.status,
+          submittedAt: b.submittedAt
+        }))
+      });
+    } catch (error) {
+      console.error('Debug endpoint error:', error);
+      res.status(500).json({ error: "Database query failed", message: error.message });
+    }
+  });
+
   // Initialize admin user if none exists
   app.post("/api/admin/init", async (req, res) => {
     try {
