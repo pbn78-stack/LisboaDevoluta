@@ -70,12 +70,21 @@ export const storage = {
     console.log('Storage: Querying for approved buildings...');
     const start = Date.now();
     try {
-      // Simplified query with only essential fields
-      const approvedBuildings = await db.select().from(buildings).where(eq(buildings.status, "approved")).limit(20);
+      // Select only essential fields, exclude photos to reduce response size
+      const approvedBuildings = await db.select({
+        id: buildings.id,
+        address: buildings.address,
+        coordinates: buildings.coordinates,
+        submittedAt: buildings.submittedAt,
+        estimatedResidents: buildings.estimatedResidents,
+        co2Saved: buildings.co2Saved,
+        comments: buildings.comments,
+        status: buildings.status
+      }).from(buildings).where(eq(buildings.status, "approved")).limit(20);
       
       const duration = Date.now() - start;
       console.log(`Storage: Found ${approvedBuildings.length} approved buildings in ${duration}ms`);
-      return approvedBuildings;
+      return approvedBuildings as Building[];
     } catch (error) {
       console.error('Storage: Error fetching approved buildings:', error);
       return [];

@@ -147,11 +147,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Cache for approved buildings to improve performance
+  // Cache for approved buildings to improve performance - force invalidate
   let approvedBuildingsCache: any = null;
   let cacheTimestamp = 0;
   const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
   let isFetching = false;
+  
+  // Force invalidate cache on server restart to apply optimizations
+  console.log('Clearing approved buildings cache on server start...');
 
   // Get all approved buildings (for public map) - must come before dynamic route
   app.get("/api/buildings/approved/all", async (req, res) => {

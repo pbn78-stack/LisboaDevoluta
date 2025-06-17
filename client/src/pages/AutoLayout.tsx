@@ -48,7 +48,14 @@ export const AutoLayout = (): JSX.Element => {
       .then(response => {
         console.log('AutoLayout: Got response:', response.status, response.statusText);
         if (response.ok) {
-          return response.json();
+          console.log('AutoLayout: About to parse JSON...');
+          return response.json().then(data => {
+            console.log('AutoLayout: JSON parsed successfully:', data);
+            return data;
+          }).catch(jsonError => {
+            console.error('AutoLayout: JSON parsing error:', jsonError);
+            throw new Error(`JSON parsing failed: ${jsonError.message}`);
+          });
         }
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       })
