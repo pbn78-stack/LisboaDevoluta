@@ -54,20 +54,34 @@ export const AutoLayout = (): JSX.Element => {
       })
       .then(buildings => {
         console.log('AutoLayout: Received buildings:', buildings);
+        console.log('AutoLayout: Buildings type:', typeof buildings);
+        console.log('AutoLayout: Buildings is array:', Array.isArray(buildings));
+        console.log('AutoLayout: Buildings length:', buildings?.length);
         
-        if (buildings && buildings.length > 0) {
-          const transformed = buildings.map((building: any) => ({
-            id: building.id.toString(),
-            address: building.address,
-            photos: building.photos || [],
-            coordinates: building.coordinates,
-            residents: building.estimatedResidents || 0,
-            co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
-          }));
-          console.log('AutoLayout: Setting transformed buildings:', transformed);
+        if (buildings && Array.isArray(buildings) && buildings.length > 0) {
+          console.log('AutoLayout: Processing', buildings.length, 'buildings');
+          
+          const transformed = buildings.map((building: any, index: number) => {
+            console.log(`AutoLayout: Processing building ${index + 1}:`, building);
+            const result = {
+              id: building.id?.toString() || `building_${index}`,
+              address: building.address || 'Unknown Address',
+              photos: building.photos || [],
+              coordinates: building.coordinates || { lat: 38.7223, lng: -9.1393 },
+              residents: building.estimatedResidents || 0,
+              co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
+            };
+            console.log(`AutoLayout: Transformed building ${index + 1}:`, result);
+            return result;
+          });
+          
+          console.log('AutoLayout: Final transformed array:', transformed);
+          console.log('AutoLayout: About to call setApprovedBuildingData with:', transformed.length, 'items');
           setApprovedBuildingData(transformed);
+          console.log('AutoLayout: setApprovedBuildingData called successfully');
         } else {
-          console.log('AutoLayout: No buildings received, setting empty array');
+          console.log('AutoLayout: Invalid or empty buildings data, setting empty array');
+          console.log('AutoLayout: Buildings data:', buildings);
           setApprovedBuildingData([]);
         }
       })

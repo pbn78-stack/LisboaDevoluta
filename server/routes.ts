@@ -150,14 +150,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Cache for approved buildings to improve performance
   let approvedBuildingsCache: any = null;
   let cacheTimestamp = 0;
-  const CACHE_DURATION = 2 * 60 * 1000; // 2 minutes
+  const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+  let isFetching = false;
 
   // Get all approved buildings (for public map) - must come before dynamic route
   app.get("/api/buildings/approved/all", async (req, res) => {
     try {
       const now = Date.now();
       
-      // Return cached data if available and fresh
+      // Return cached data immediately if available
       if (approvedBuildingsCache && (now - cacheTimestamp) < CACHE_DURATION) {
         console.log('Returning cached approved buildings:', approvedBuildingsCache.length);
         res.header('Access-Control-Allow-Origin', '*');
@@ -167,6 +168,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
 
+      // If cache is stale but we're already fetching, return old cache if available
+      if (isFetching && approvedBuildingsCache) {
+        console.log('Fetching in progress, returning stale cache:', approvedBuildingsCache.length);
+        res.header('Access-Control-Allow-Origin', '*');
+        res.header('Access-Control-Allow-Methods', 'GET');
+        res.header('Access-Control-Allow-Headers', 'Content-Type');
+        res.json(approvedBuildingsCache);
+        return;
+      }
+
+      // Set fetching flag to prevent multiple simultaneous requests
+      isFetching = true;
+      
       console.log('Fetching approved buildings for public map...');
       const buildings = await storage.getAllApprovedBuildings();
       console.log('Found approved buildings:', buildings.length);
@@ -174,6 +188,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Update cache
       approvedBuildingsCache = buildings;
       cacheTimestamp = now;
+      isFetching = false;
       
       // Add CORS headers for production
       res.header('Access-Control-Allow-Origin', '*');
@@ -182,10 +197,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(buildings);
     } catch (error) {
+      isFetching = false;
       console.error('Error fetching approved buildings:', error);
       // Return cached data as fallback if available
       if (approvedBuildingsCache) {
         console.log('Returning cached data as fallback');
+        res.header('Access-Control-Allow-Origin', '*');
+        res.header('Access-Control-Allow-Methods', 'GET');
+        res.header('Access-Control-Allow-Headers', 'Content-Type');
         res.json(approvedBuildingsCache);
       } else {
         res.status(500).json({ error: "Failed to fetch approved buildings" });
