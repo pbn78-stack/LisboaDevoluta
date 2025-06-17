@@ -198,14 +198,20 @@ export const AutoLayout = (): JSX.Element => {
                       src="/figmaAssets/JUST.png" 
                       alt="Just A Change Logo" 
                       className="w-10 h-10 object-contain"
+                      onLoad={() => console.log('JUST.png loaded successfully')}
                       onError={(e) => {
-                        console.error('Image failed to load:', e);
-                        // Fallback to showing just the text if image fails
-                        const fallback = document.createElement('div');
-                        fallback.textContent = 'JAC';
-                        fallback.className = 'text-[#95BC85] font-bold text-sm';
-                        e.currentTarget.parentNode?.appendChild(fallback);
-                        e.currentTarget.style.display = 'none';
+                        console.error('Image failed to load from /figmaAssets/JUST.png');
+                        console.error('Error details:', e);
+                        // Replace the image with a styled fallback
+                        const target = e.currentTarget as HTMLImageElement;
+                        target.style.display = 'none';
+                        const parent = target.parentElement;
+                        if (parent && !parent.querySelector('.fallback-logo')) {
+                          const fallback = document.createElement('div');
+                          fallback.textContent = 'JAC';
+                          fallback.className = 'fallback-logo text-[#95BC85] font-bold text-lg flex items-center justify-center w-full h-full';
+                          parent.appendChild(fallback);
+                        }
                       }}
                     />
                   </div>
