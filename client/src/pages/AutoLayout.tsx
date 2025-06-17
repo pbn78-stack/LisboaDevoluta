@@ -37,8 +37,10 @@ export const AutoLayout = (): JSX.Element => {
     const fetchApprovedBuildings = async () => {
       try {
         const response = await fetch('/api/buildings/approved/all');
+        console.log('Homepage: Fetching approved buildings, response status:', response.status);
         if (response.ok) {
           const buildings = await response.json();
+          console.log('Homepage: Raw approved buildings data:', buildings);
           // Transform API data to match component structure
           const transformedBuildings = buildings.map((building: any) => ({
             id: building.id.toString(),
@@ -58,7 +60,9 @@ export const AutoLayout = (): JSX.Element => {
             residents: building.estimatedResidents || 0,
             co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
           }));
+          console.log('Homepage: Transformed approved buildings:', transformedBuildings);
           setApprovedBuildingData(transformedBuildings);
+          console.log('Homepage: Set state with', transformedBuildings.length, 'approved buildings');
         }
       } catch (error) {
         console.error('Error fetching approved buildings:', error);

@@ -22,15 +22,24 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
 
   // Calculate totals from approved buildings
   const calculatedData = useMemo(() => {
+    console.log('DataOverviewSection: Calculating data from approvedBuildings:', approvedBuildings);
     const totalBuildings = approvedBuildings.length;
-    const totalResidents = approvedBuildings.reduce((sum, building) => sum + building.residents, 0);
-    const totalCo2Saved = approvedBuildings.reduce((sum, building) => sum + building.co2Saved, 0);
+    const totalResidents = approvedBuildings.reduce((sum, building) => {
+      console.log('Building residents:', building.residents);
+      return sum + building.residents;
+    }, 0);
+    const totalCo2Saved = approvedBuildings.reduce((sum, building) => {
+      console.log('Building co2Saved:', building.co2Saved);
+      return sum + building.co2Saved;
+    }, 0);
 
-    return {
+    const result = {
       markedBuildings: totalBuildings.toLocaleString(),
       potentialResidents: totalResidents.toLocaleString(),
       co2Saved: `${totalCo2Saved}t`
     };
+    console.log('DataOverviewSection: Calculated result:', result);
+    return result;
   }, [approvedBuildings]);
 
   // Data for the cards to enable mapping
