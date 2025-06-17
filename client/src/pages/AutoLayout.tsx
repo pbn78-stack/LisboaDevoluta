@@ -187,15 +187,24 @@ export const AutoLayout = (): JSX.Element => {
             </div>
 
             <div className="flex flex-col gap-4 w-full max-w-[342px] md:max-w-md lg:max-w-lg">
-              <Card className="rounded-xl border border-gray-200 shadow-[0px_8px_16px_4px_rgba(0,0,0,0.15)]" style={{ backgroundColor: '#95BC85' }}>
+              <Card 
+                className="rounded-xl border border-gray-200 shadow-[0px_8px_16px_4px_rgba(0,0,0,0.15)] cursor-pointer hover:shadow-[0px_12px_20px_6px_rgba(0,0,0,0.2)] transition-shadow duration-200" 
+                style={{ backgroundColor: '#95BC85' }}
+                onClick={() => window.open('https://justachange.pt/', '_blank')}
+              >
                 <CardContent className="flex flex-col items-center gap-3 p-6">
                   <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
                     <img 
-                      src="/figmaAssets/JUST A CHANGE.png" 
+                      src="/figmaAssets/JUST%20A%20CHANGE.png" 
                       alt="Just A Change Logo" 
                       className="w-10 h-10 object-contain"
                       onError={(e) => {
                         console.error('Image failed to load:', e);
+                        // Fallback to showing just the text if image fails
+                        const fallback = document.createElement('div');
+                        fallback.textContent = 'JAC';
+                        fallback.className = 'text-[#95BC85] font-bold text-sm';
+                        e.currentTarget.parentNode?.appendChild(fallback);
                         e.currentTarget.style.display = 'none';
                       }}
                     />
