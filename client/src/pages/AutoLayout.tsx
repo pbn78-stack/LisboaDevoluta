@@ -195,7 +195,7 @@ export const AutoLayout = (): JSX.Element => {
                 <CardContent className="flex flex-col items-center gap-3 p-6">
                   <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
                     <img 
-                      src="/figmaAssets/JUST%20A%20CHANGE.png" 
+                      src="/figmaAssets/JUST.png" 
                       alt="Just A Change Logo" 
                       className="w-10 h-10 object-contain"
                       onError={(e) => {
