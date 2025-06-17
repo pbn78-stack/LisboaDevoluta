@@ -96,13 +96,13 @@ export const AutoLayout = (): JSX.Element => {
               <LanguageSwitcher />
             </div>
             <img
-              className="w-[153px] h-[86px] object-cover"
-              alt="Logo"
+              className="w-[153px] h-[87px] object-cover"
+              alt="Lisboa Devoluta logo"
               src="/figmaAssets/logo 1.png"
             />
             <img
-              className="w-[290px] h-[32px] object-cover"
-              alt="Element"
+              className="w-[290px] h-[30px] object-cover"
+              alt="Lisboa Devoluta text"
               src={language === 'pt' ? "/LisboaDevoluta.png" : "/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png"}
             />
           </header>
