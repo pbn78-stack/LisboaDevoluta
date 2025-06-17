@@ -91,7 +91,7 @@ export const AutoLayout = (): JSX.Element => {
       <div className="bg-amber-50 overflow-hidden w-full max-w-[390px] relative">
         <div className="flex flex-col w-full items-center">
           {/* Header */}
-          <header className="relative flex flex-col items-center gap-2 pt-12 pb-8 px-6 w-full bg-amber-50">
+          <header className="relative flex flex-col items-center gap-2 pt-12 pb-0 px-6 w-full bg-amber-50">
             <div className="absolute top-6 right-6 z-10">
               <LanguageSwitcher />
             </div>
