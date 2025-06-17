@@ -76,7 +76,9 @@ export const AutoLayout = (): JSX.Element => {
               photos: building.photos || [],
               coordinates: building.coordinates || { lat: 38.7223, lng: -9.1393 },
               residents: building.estimatedResidents || 0,
-              co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
+              co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0,
+              submittedAt: building.submittedAt,
+              comments: building.comments || ''
             };
             console.log(`AutoLayout: Transformed building ${index + 1}:`, result);
             return result;
@@ -115,39 +117,61 @@ export const AutoLayout = (): JSX.Element => {
     try {
       console.log('AutoLayout: Loading building details for ID:', markerData.buildingId);
       
-      // Fetch detailed building data when pin is clicked
-      const response = await fetch(`/api/buildings/${markerData.buildingId}/details`);
-      if (response.ok) {
-        const buildingDetails = await response.json();
-        console.log('AutoLayout: Loaded building details:', buildingDetails);
-        
-        // Transform for modal display
+      // Find basic building data from approved buildings
+      const basicBuilding = approvedBuildingData.find(building => building.id === markerData.buildingId);
+      
+      if (basicBuilding) {
+        // Show modal immediately with basic data
         const modalData = {
-          id: buildingDetails.id.toString(),
-          address: buildingDetails.address,
-          photos: buildingDetails.photos || [],
-          dateAdded: new Date(buildingDetails.submittedAt).toLocaleDateString('en-US', { 
+          id: basicBuilding.id,
+          address: basicBuilding.address,
+          photos: [], // Will be loaded asynchronously
+          dateAdded: new Date(basicBuilding.submittedAt || Date.now()).toLocaleDateString('en-US', { 
             year: 'numeric', 
             month: 'short', 
             day: 'numeric' 
           }),
-          timeAdded: new Date(buildingDetails.submittedAt).toLocaleTimeString('en-US', { 
+          timeAdded: new Date(basicBuilding.submittedAt || Date.now()).toLocaleTimeString('en-US', { 
             hour: '2-digit', 
             minute: '2-digit' 
           }),
-          comments: buildingDetails.comments || '',
-          coordinates: buildingDetails.coordinates
+          comments: basicBuilding.comments || '',
+          coordinates: basicBuilding.coordinates,
+          isLoadingPhotos: true // Flag to show loading state
         };
         
         setSelectedBuilding(modalData);
         setIsModalOpen(true);
+        
+        // Load photos asynchronously
+        const response = await fetch(`/api/buildings/${markerData.buildingId}/details`);
+        if (response.ok) {
+          const buildingDetails = await response.json();
+          console.log('AutoLayout: Loaded building photos:', buildingDetails.photos?.length || 0);
+          
+          // Update modal with photos
+          setSelectedBuilding(prev => prev ? {
+            ...prev,
+            photos: buildingDetails.photos || [],
+            isLoadingPhotos: false
+          } : null);
+        } else {
+          console.error('Failed to load building photos');
+          setSelectedBuilding(prev => prev ? {
+            ...prev,
+            isLoadingPhotos: false
+          } : null);
+        }
       } else {
-        console.error('Failed to load building details');
-        alert('Failed to load building details. Please try again.');
+        console.error('Building not found in approved buildings list');
+        alert('Building details not available.');
       }
     } catch (error) {
       console.error('Error loading building details:', error);
-      alert('Error loading building details. Please try again.');
+      setSelectedBuilding(prev => prev ? {
+        ...prev,
+        isLoadingPhotos: false
+      } : null);
     }
   };
 

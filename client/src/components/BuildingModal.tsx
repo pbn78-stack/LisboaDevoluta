@@ -16,6 +16,7 @@ interface BuildingData {
   timeAdded: string;
   comments: string;
   coordinates: { lat: number; lng: number };
+  isLoadingPhotos?: boolean;
 }
 
 interface BuildingModalProps {
@@ -109,7 +110,14 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
 
           {/* Photo carousel */}
           <div className="relative h-80 bg-gray-100">
-            {buildingData.photos.length > 0 ? (
+            {buildingData.isLoadingPhotos ? (
+              <div className="flex items-center justify-center h-full text-gray-500">
+                <div className="flex flex-col items-center gap-2">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
+                  <span className="font-['Work_Sans',Helvetica] text-sm">Loading photos...</span>
+                </div>
+              </div>
+            ) : buildingData.photos.length > 0 ? (
               <>
                 <img
                   src={buildingData.photos[currentPhotoIndex]}
