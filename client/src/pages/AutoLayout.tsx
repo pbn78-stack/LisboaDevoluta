@@ -91,17 +91,17 @@ export const AutoLayout = (): JSX.Element => {
       <div className="bg-amber-50 overflow-hidden w-full max-w-[390px] relative">
         <div className="flex flex-col w-full items-center">
           {/* Header */}
-          <header className="relative flex flex-col items-center gap-2 pt-9 pb-7 px-4 w-full">
-            <div className="absolute top-4 right-4 z-10">
+          <header className="relative flex flex-col items-center gap-4 pt-12 pb-8 px-6 w-full bg-amber-50">
+            <div className="absolute top-6 right-6 z-10">
               <LanguageSwitcher />
             </div>
             <img
-              className="w-[80px] h-[80px] object-cover"
+              className="w-[120px] h-[120px] object-cover"
               alt="Logo"
               src="/figmaAssets/logo 1.png"
             />
             <img
-              className="w-[218px] h-[24.58px] object-cover"
+              className="w-[280px] h-[32px] object-cover"
               alt="Element"
               src={language === 'pt' ? "/LisboaDevoluta.png" : "/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png"}
             />
