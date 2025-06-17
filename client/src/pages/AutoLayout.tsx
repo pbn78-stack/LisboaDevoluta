@@ -36,7 +36,7 @@ export const AutoLayout = (): JSX.Element => {
   React.useEffect(() => {
     const fetchApprovedBuildings = async () => {
       try {
-        const response = await fetch('/api/buildings/approved');
+        const response = await fetch('/api/buildings/approved/all');
         if (response.ok) {
           const buildings = await response.json();
           // Transform API data to match component structure
