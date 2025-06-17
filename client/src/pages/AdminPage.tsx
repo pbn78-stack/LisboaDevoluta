@@ -57,14 +57,15 @@ export const AdminPage: React.FC = () => {
 
   // Fetch pending buildings and reports from API
   useEffect(() => {
-    if (!isAuthenticated) return;
-    
     const fetchData = async () => {
       try {
         setLoading(true);
         
         // Fetch pending buildings
-        console.log('Fetching pending buildings...');
+        console.log('Fetching pending buildings...', { 
+          isAuthenticated, 
+          timestamp: new Date().toISOString() 
+        });
         const buildingsResponse = await fetch('/api/buildings/pending');
         console.log('Buildings response status:', buildingsResponse.status);
         if (buildingsResponse.ok) {
