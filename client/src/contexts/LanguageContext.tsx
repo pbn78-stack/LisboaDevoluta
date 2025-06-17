@@ -27,32 +27,32 @@ const translations: Record<Language, Record<string, string>> = {
     'loading': 'A carregar...',
     
     // Home page
-    'home.title': 'Mapeamento das devolutas',
+    'home.title': 'Mapeamento dos edifícios devolutos',
     'home.subtitle': 'Descubra e documente edifícios na sua área',
-    'home.importance.text': 'Enquanto as rendas sobem, há milhares de devolutas a cair em Lisboa.',
+    'home.importance.text': 'Enquanto as rendas sobem, há milhares de edifícios devolutos a cair em Lisboa.',
     'home.importance.highlight': 'Vamos mapeá-los para impulsionar a mudança!',
     
     // Carousel captions
-    'carousel.some.common': 'ALGUMAS SAO BANAIS',
-    'carousel.some.beautiful': 'ALGUNS SÃO BELAS',
+    'carousel.some.common': 'ALGUNS SÃO BANAIS',
+    'carousel.some.beautiful': 'ALGUNS SÃO BELOS',
     'carousel.some.businesses': 'ALGUNS ERAM NEGÓCIOS',
     'carousel.some.walls': 'ALGUNS SÃO SÓ PAREDES',
-    'carousel.all.empty': 'TODAS ESTÃO VAZIAS',
+    'carousel.all.empty': 'TODOS ESTÃO VAZIOS',
     
     // Data section
     'data.our.title': 'Os dados que recolhemos',
-    'data.marked_buildings': 'devolutas marcadas',
-    'data.potential_residents': 'residentes potenciais',
+    'data.marked_buildings': 'edifícios marcados',
+    'data.potential_residents': 'potenciais residentes',
     'data.saved_co2': 'de CO2 poupado',
     'data.methodology': 'Metodologia',
-    'data.tooltip.buildings.title': 'Utilizadores marcaram {count} devolutas',
-    'data.tooltip.buildings.text': 'Cada devoluta marcada precisa ser verificada pela nossa equipa para garantir a precisão dos dados.',
+    'data.tooltip.buildings.title': 'Utilizadores marcaram {count} edifícios',
+    'data.tooltip.buildings.text': 'Cada edifício marcado precisa ser verificado pela nossa equipa para garantir a precisão dos dados.',
     'data.tooltip.buildings.dismiss': 'Ok, entendi!',
     'data.tooltip.residents.title': 'Moradores estimados',
     'data.tooltip.residents.text': '{count} residentes poderiam viver nestes edifícios. Calculamos este número aproximando o tamanho médio dos agregados familiares e o número de apartamentos em cada edifício, com base em médias locais e dados de edifícios próximos.',
     'data.tooltip.residents.dismiss': 'Ok, entendi!',
-    'data.tooltip.co2.title': 'Por que a reabilitação poupa CO₂',
-    'data.tooltip.co2.text': 'Reabilitar edifícios, em vez de construir novos, pode poupar milhares de toneladas de CO₂ ao reutilizar materiais e infraestruturas. Isso evita emissões da construção nova e reduz a necessidade de estradas e redes adicionais. As estimativas baseiam-se no estado de cada devoluta.',
+    'data.tooltip.co2.title': 'Porque a reabilitação poupa CO₂',
+    'data.tooltip.co2.text': 'Reabilitar edifícios, em vez de construir novos, pode poupar milhares de toneladas de CO₂ ao reutilizar materiais e infraestruturas. Isso evita emissões da construção nova e reduz a necessidade de estradas e redes adicionais. As estimativas baseiam-se no estado de cada edifício.',
     'data.tooltip.co2.dismiss': 'Ok, entendi!',
     
     // Ruin criteria section
@@ -75,7 +75,7 @@ const translations: Record<Language, Record<string, string>> = {
     'partners.just.change': 'JUST A CHANGE',
     
     // Contribute button
-    'contribute.button': 'ADICIONA UMA DEVOLUTA',
+    'contribute.button': 'ADICIONA UM EDIFÍCIO',
     
     // Submit building page
     'submit.title': 'ADICIONA UMA DEVOLUTA',
@@ -120,7 +120,7 @@ const translations: Record<Language, Record<string, string>> = {
     'photo.comments.placeholder': 'Adicione comentários sobre o edifício...',
     'photo.upload.required': 'CARREGUE PELO MENOS UMA FOTO',
     'photo.uploading': 'A CARREGAR...',
-    'photo.submit': 'SUBMETER DEVOLUTA',
+    'photo.submit': 'SUBMETER EDIFÍCIO',
     
     // Mark location page
     'location.title': 'MARCAR LOCALIZAÇÃO',
@@ -129,11 +129,11 @@ const translations: Record<Language, Record<string, string>> = {
     'location.continue': 'CONFIRMAR LOCALIZAÇÃO',
     
     // MapSection (Why is this project important)
-    'map.importance.title': 'Por que é este projeto importante?',
-    'map.importance.para1': 'Este projeto visa <strong>mapear todos os edifícios devolutos</strong> em Lisboa cidade, estimar quantas pessoas poderiam habitá-los e quanto CO₂ poderia ser poupado através da reabilitação. <strong>Todos os dados serão públicos</strong> para apoiar ações de câmaras e organizações.',
-    'map.importance.para2': '<strong>A crise da habitação</strong> em Lisboa é <strong>grave há anos</strong>. Embora a atenção se concentre no <strong>Airbnb</strong> e <strong>nas rendas de curta duração</strong>, libertar essas unidades oferece apenas uma solução temporária.',
-    'map.importance.para3': '<strong>Reabilitar devolutas</strong> pode ser <strong>uma solução a longo prazo</strong> — especialmente se acompanhada por alterações políticas.',
-    'map.importance.para4': 'Atualmente, <strong>a câmara não tem uma visão clara do problema</strong> e promove a <strong>construção massiva</strong> na periferia — destruindo ecossistemas, aumentando riscos de cheias e criando habitação cara que <strong>não serve a maioria dos cidadãos</strong>.',
+    'map.importance.title': 'Porque é importante este projeto?',
+    'map.importance.para1': 'Este projeto visa <strong>mapear todos os edifícios devolutos</strong> na área metropolitana de Lisboa , estimar quantas pessoas poderiam habitá-los e quanto CO₂ poderia ser poupado através da reabilitação. <strong>Todos os dados serão públicos</strong> para apoiar ações de Câmaras Municipais e organizações.',
+    'map.importance.para2': '<strong>A crise da habitação</strong> em Lisboa é <strong>grave há anos</strong>. Embora a atenção se concentre no <strong>Alojamento Local</strong> e <strong>nas rendas de curta duração</strong>, libertar essas unidades oferece apenas uma solução temporária.',
+    'map.importance.para3': '<strong>Reabilitar edifícios devolutos</strong> pode ser <strong>uma solução a longo prazo</strong> — especialmente se acompanhada por alterações políticas.',
+    'map.importance.para4': 'Atualmente, <strong>as Câmaras Municipais não tem uma visão clara do problema</strong> e promove a <strong>construção massiva</strong> na periferia — destruindo ecossistemas, aumentando risco de cheias e criando habitação cara que <strong>não serve a maioria dos cidadãos</strong>.',
 
     // Building Modal
     'modal.building.address': 'Morada',
