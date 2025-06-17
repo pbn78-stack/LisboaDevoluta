@@ -98,7 +98,7 @@ export const AutoLayout = (): JSX.Element => {
             <img
               className="w-[113px] h-[113px] object-cover"
               alt="Logo"
-              src="/figmaAssets/logo.png"
+              src="/figmaAssets/logo 1.png"
             />
             <img
               className="w-[218px] h-[24.58px] object-cover"
