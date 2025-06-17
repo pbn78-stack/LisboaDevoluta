@@ -44,53 +44,37 @@ export const AutoLayout = (): JSX.Element => {
   useEffect(() => {
     console.log('AutoLayout: Component mounted, starting fetch...');
     
-    const fetchWithTimeout = async () => {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
-      
-      try {
-        const response = await fetch('/api/buildings/approved/all', {
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        
-        console.log('AutoLayout: Got response:', response.status);
-        
+    fetch('/api/buildings/approved/all')
+      .then(response => {
+        console.log('AutoLayout: Got response:', response.status, response.statusText);
         if (response.ok) {
-          const buildings = await response.json();
-          console.log('AutoLayout: Received buildings:', buildings);
-          
-          if (buildings && buildings.length > 0) {
-            const transformed = buildings.map((building: any) => ({
-              id: building.id.toString(),
-              address: building.address,
-              photos: building.photos || [],
-              coordinates: building.coordinates,
-              residents: building.estimatedResidents || 0,
-              co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
-            }));
-            console.log('AutoLayout: Setting transformed buildings:', transformed);
-            setApprovedBuildingData(transformed);
-          } else {
-            console.log('AutoLayout: No buildings received');
-            setApprovedBuildingData([]);
-          }
+          return response.json();
+        }
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      })
+      .then(buildings => {
+        console.log('AutoLayout: Received buildings:', buildings);
+        
+        if (buildings && buildings.length > 0) {
+          const transformed = buildings.map((building: any) => ({
+            id: building.id.toString(),
+            address: building.address,
+            photos: building.photos || [],
+            coordinates: building.coordinates,
+            residents: building.estimatedResidents || 0,
+            co2Saved: building.co2Saved ? parseFloat(building.co2Saved.toString()) : 0
+          }));
+          console.log('AutoLayout: Setting transformed buildings:', transformed);
+          setApprovedBuildingData(transformed);
         } else {
-          console.error('AutoLayout: Bad response:', response.status);
+          console.log('AutoLayout: No buildings received, setting empty array');
           setApprovedBuildingData([]);
         }
-      } catch (error) {
-        clearTimeout(timeoutId);
-        if (error.name === 'AbortError') {
-          console.error('AutoLayout: Request timed out after 10 seconds');
-        } else {
-          console.error('AutoLayout: Fetch error:', error);
-        }
+      })
+      .catch(error => {
+        console.error('AutoLayout: Fetch error:', error);
         setApprovedBuildingData([]);
-      }
-    };
-    
-    fetchWithTimeout();
+      });
   }, []);
 
   // Map pins data with building information - empty until buildings are approved

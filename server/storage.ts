@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { users, buildings, reports, type InsertUser, type User, type Building, type InsertBuilding, type Report, type InsertReport, type UpdateBuilding, adminUsers } from "../shared/schema";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, sql } from "drizzle-orm";
 import bcrypt from "bcrypt";
 
 if (!process.env.DATABASE_URL) {
@@ -15,7 +15,12 @@ console.log('Database connection info:', {
   environment: process.env.NODE_ENV
 });
 
-const client = postgres(dbUrl);
+const client = postgres(dbUrl, {
+  max: 10,
+  idle_timeout: 20,
+  connect_timeout: 10,
+  transform: postgres.camel
+});
 const db = drizzle(client);
 
 export const storage = {
@@ -65,23 +70,12 @@ export const storage = {
     console.log('Storage: Querying for approved buildings...');
     const start = Date.now();
     try {
-      const approvedBuildings = await db.select({
-        id: buildings.id,
-        address: buildings.address,
-        coordinates: buildings.coordinates,
-        photos: buildings.photos,
-        submittedAt: buildings.submittedAt,
-        estimatedResidents: buildings.estimatedResidents,
-        co2Saved: buildings.co2Saved,
-        comments: buildings.comments,
-        status: buildings.status
-      }).from(buildings)
-        .where(eq(buildings.status, "approved"))
-        .limit(50);
+      // Simplified query with only essential fields
+      const approvedBuildings = await db.select().from(buildings).where(eq(buildings.status, "approved")).limit(20);
       
       const duration = Date.now() - start;
       console.log(`Storage: Found ${approvedBuildings.length} approved buildings in ${duration}ms`);
-      return approvedBuildings as Building[];
+      return approvedBuildings;
     } catch (error) {
       console.error('Storage: Error fetching approved buildings:', error);
       return [];
