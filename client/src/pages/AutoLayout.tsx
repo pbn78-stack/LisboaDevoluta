@@ -88,7 +88,7 @@ export const AutoLayout = (): JSX.Element => {
 
   return (
     <div className="bg-amber-50 flex flex-row justify-center w-full">
-      <div className="bg-amber-50 overflow-hidden w-full max-w-[390px] relative">
+      <div className="bg-amber-50 overflow-hidden w-full max-w-[390px] md:max-w-2xl lg:max-w-4xl xl:max-w-5xl relative">
         <div className="flex flex-col w-full items-center">
           {/* Header */}
           <header className="relative flex flex-col items-center pt-12 w-full bg-amber-50">
@@ -121,7 +121,7 @@ export const AutoLayout = (): JSX.Element => {
           <DataOverviewSection approvedBuildings={approvedBuildingData} />
 
           {/* Map section */}
-          <div className="relative w-full h-[440px]">
+          <div className="relative w-full h-[440px] md:h-[500px] lg:h-[600px]">
             <GoogleMap 
               center={{ lat: 38.7223, lng: -9.1393 }}
               zoom={13}
@@ -133,7 +133,7 @@ export const AutoLayout = (): JSX.Element => {
           <MapSection />
           {/* Contact Us Section */}
           <section className="flex flex-col items-center gap-6 pt-12 pb-6 px-6 w-full">
-            <div className="flex flex-col items-center gap-6 max-w-[342px] w-full">
+            <div className="flex flex-col items-center gap-6 max-w-[342px] md:max-w-md lg:max-w-lg w-full">
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
                 {t('contact.title')}
               </h2>
@@ -162,7 +162,7 @@ export const AutoLayout = (): JSX.Element => {
 
           {/* Follow Us Section */}
           <section className="flex flex-col items-center gap-3 pt-3 pb-8 px-6 w-full">
-            <div className="flex flex-col items-center gap-6 max-w-[342px] w-full">
+            <div className="flex flex-col items-center gap-6 max-w-[342px] md:max-w-md lg:max-w-lg w-full">
               <Button
                 onClick={() => window.open('https://www.instagram.com/lisboadevoluta', '_blank')}
                 className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-['Work_Sans',Helvetica] font-semibold px-12 py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
@@ -186,7 +186,7 @@ export const AutoLayout = (): JSX.Element => {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 w-full max-w-[342px]">
+            <div className="flex flex-col gap-4 w-full max-w-[342px] md:max-w-md lg:max-w-lg">
               <Card className="rounded-xl border border-gray-200 shadow-[0px_8px_16px_4px_rgba(0,0,0,0.15)]" style={{ backgroundColor: '#95BC85' }}>
                 <CardContent className="flex flex-col items-center gap-3 p-6">
                   <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
@@ -210,7 +210,7 @@ export const AutoLayout = (): JSX.Element => {
         </div>
 
         {/* Fixed contribute button */}
-        <Card className="w-[327px] sm:w-[342px] md:w-[360px] fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#ffbc12] rounded-lg overflow-hidden border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a]">
+        <Card className="w-[327px] sm:w-[342px] md:w-[500px] lg:w-[600px] xl:w-[700px] fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#ffbc12] rounded-lg overflow-hidden border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a]">
           <CardContent className="p-0">
             <Button
               className="w-full h-full p-4 bg-transparent hover:bg-transparent rounded-lg border-none shadow-none"
