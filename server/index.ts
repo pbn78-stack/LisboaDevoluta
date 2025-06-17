@@ -9,12 +9,15 @@ app.use(express.urlencoded({ extended: false, limit: '50mb' }));
 
 // Session configuration
 app.use(session({
-  secret: 'admin-session-secret-key-change-in-production',
+  secret: process.env.SESSION_SECRET || 'admin-session-secret-key-for-development-only',
   resave: false,
   saveUninitialized: false,
+  name: 'admin.session.id', // Custom session name
   cookie: { 
-    secure: false, // Set to true in production with HTTPS
-    maxAge: 24 * 60 * 60 * 1000 // 24 hours
+    secure: false, // Keep false since Replit handles HTTPS termination
+    httpOnly: true,
+    maxAge: 24 * 60 * 60 * 1000, // 24 hours
+    sameSite: 'lax' // Better compatibility with deployment
   }
 }));
 

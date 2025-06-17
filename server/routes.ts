@@ -13,9 +13,17 @@ declare module 'express-session' {
 
 // Middleware to check admin authentication
 const requireAdminAuth = (req: any, res: any, next: any) => {
-  if (req.session?.isAdminAuthenticated) {
+  console.log('Auth middleware - Session ID:', req.session?.id);
+  console.log('Auth middleware - Is authenticated:', !!req.session?.isAdminAuthenticated);
+  
+  if (req.session?.isAdminAuthenticated && req.session?.adminUserId) {
     next();
   } else {
+    console.log('Auth middleware - Access denied, session data:', {
+      hasSession: !!req.session,
+      isAuthenticated: req.session?.isAdminAuthenticated,
+      adminUserId: req.session?.adminUserId
+    });
     res.status(401).json({ error: "Admin authentication required" });
   }
 };
@@ -35,8 +43,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (admin) {
         req.session.isAdminAuthenticated = true;
         req.session.adminUserId = admin.id;
+        console.log('Admin login successful - Session ID:', req.session.id);
+        console.log('Admin login successful - User ID:', admin.id);
         res.json({ success: true, message: "Authentication successful" });
       } else {
+        console.log('Admin login failed - Invalid credentials for username:', username);
         res.status(401).json({ error: "Invalid credentials" });
       }
     } catch (error) {
@@ -55,22 +66,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.get("/api/admin/check-auth", (req, res) => {
+    console.log('Auth check - Session ID:', req.session?.id);
+    console.log('Auth check - Is authenticated:', !!req.session?.isAdminAuthenticated);
+    console.log('Auth check - Admin user ID:', req.session?.adminUserId);
+    
     res.json({ 
-      isAuthenticated: !!req.session?.isAdminAuthenticated 
+      isAuthenticated: !!req.session?.isAdminAuthenticated,
+      sessionId: req.session?.id?.substring(0, 8) + '...' // Partial session ID for debugging
     });
   });
 
   // Initialize admin user if none exists
   app.post("/api/admin/init", async (req, res) => {
     try {
-      // Check if any admin users exist
-      const existingAdmin = await storage.authenticateAdmin("peter", "dummy");
-      
-      // Create default admin if none exists
+      // Try to create default admin - this will fail if it already exists
       const admin = await storage.createAdminUser("peter", "Jedendva345!");
+      console.log('Admin user created successfully:', admin.id);
       res.json({ success: true, message: "Admin user created" });
     } catch (error) {
-      // Admin might already exist
+      // Admin might already exist - this is expected behavior
+      console.log('Admin init - User might already exist');
       res.status(400).json({ error: "Admin user might already exist" });
     }
   });
