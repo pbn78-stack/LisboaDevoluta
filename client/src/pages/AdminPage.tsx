@@ -91,6 +91,7 @@ export const AdminPage: React.FC = () => {
           }));
           console.log('Transformed buildings:', transformedBuildings);
           setPendingBuildings(transformedBuildings);
+          console.log('State should be updated with', transformedBuildings.length, 'buildings');
         } else {
           console.error('Failed to fetch buildings:', buildingsResponse.status);
         }
@@ -189,7 +190,7 @@ export const AdminPage: React.FC = () => {
     };
 
     fetchData();
-  }, [isAuthenticated]);
+  }, []); // Remove dependency on isAuthenticated since we bypass auth for data fetching
 
   const AdditionCard: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
@@ -682,7 +683,11 @@ export const AdminPage: React.FC = () => {
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
                 Pending Additions
               </h2>
-              {pendingBuildings.length === 0 ? (
+              {(() => {
+                console.log('Rendering additions tab with pendingBuildings.length:', pendingBuildings.length);
+                console.log('pendingBuildings array:', pendingBuildings);
+                return pendingBuildings.length === 0;
+              })() ? (
                 <div className="text-center py-8 text-gray-500">
                   No pending additions to review
                 </div>
