@@ -36,11 +36,14 @@ export const AutoLayout = (): JSX.Element => {
   React.useEffect(() => {
     const fetchApprovedBuildings = async () => {
       try {
+        console.log('Frontend: Fetching approved buildings...');
         const response = await fetch('/api/buildings/approved/all');
-        console.log('Homepage: Fetching approved buildings, response status:', response.status);
+        console.log('Frontend: Response status:', response.status);
+        
         if (response.ok) {
           const buildings = await response.json();
-          console.log('Homepage: Raw approved buildings data:', buildings);
+          console.log('Frontend: Raw buildings data:', buildings);
+          
           // Transform API data to match component structure
           const transformedBuildings = buildings.map((building: any) => ({
             id: building.id.toString(),
@@ -60,12 +63,17 @@ export const AutoLayout = (): JSX.Element => {
             residents: building.estimatedResidents || 0,
             co2Saved: building.co2Saved ? parseFloat(building.co2Saved) : 0
           }));
-          console.log('Homepage: Transformed approved buildings:', transformedBuildings);
+          
+          console.log('Frontend: Transformed buildings:', transformedBuildings);
+          console.log('Frontend: Setting state with', transformedBuildings.length, 'buildings');
           setApprovedBuildingData(transformedBuildings);
-          console.log('Homepage: Set state with', transformedBuildings.length, 'approved buildings');
+        } else {
+          console.error('Frontend: Failed to fetch buildings, status:', response.status);
+          const errorText = await response.text();
+          console.error('Frontend: Error response:', errorText);
         }
       } catch (error) {
-        console.error('Error fetching approved buildings:', error);
+        console.error('Frontend: Network error fetching approved buildings:', error);
       }
     };
 

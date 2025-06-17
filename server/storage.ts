@@ -62,7 +62,11 @@ export const storage = {
   },
 
   getAllApprovedBuildings: async (): Promise<Building[]> => {
-    return await db.select().from(buildings).where(eq(buildings.status, "approved"));
+    console.log('Storage: Querying for approved buildings...');
+    const approvedBuildings = await db.select().from(buildings).where(eq(buildings.status, "approved"));
+    console.log('Storage: Found approved buildings:', approvedBuildings.length);
+    console.log('Storage: Building IDs:', approvedBuildings.map(b => b.id));
+    return approvedBuildings;
   },
 
   updateBuilding: async (id: number, updates: Partial<UpdateBuilding>, reviewerId?: number): Promise<Building | undefined> => {

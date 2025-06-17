@@ -150,9 +150,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all approved buildings (for public map) - must come before dynamic route
   app.get("/api/buildings/approved/all", async (req, res) => {
     try {
+      console.log('Fetching approved buildings for public map...');
       const buildings = await storage.getAllApprovedBuildings();
+      console.log('Found approved buildings:', buildings.length);
+      
+      // Add CORS headers for production
+      res.header('Access-Control-Allow-Origin', '*');
+      res.header('Access-Control-Allow-Methods', 'GET');
+      res.header('Access-Control-Allow-Headers', 'Content-Type');
+      
       res.json(buildings);
     } catch (error) {
+      console.error('Error fetching approved buildings:', error);
       res.status(500).json({ error: "Failed to fetch approved buildings" });
     }
   });
