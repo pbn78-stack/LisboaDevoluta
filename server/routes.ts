@@ -29,6 +29,15 @@ const requireAdminAuth = (req: any, res: any, next: any) => {
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Add a health check endpoint to test if API is working
+  app.get("/api/health", (req, res) => {
+    res.json({ 
+      status: "ok", 
+      timestamp: new Date().toISOString(),
+      environment: process.env.NODE_ENV || 'unknown'
+    });
+  });
+
   // Admin authentication routes
   app.post("/api/admin/login", async (req, res) => {
     try {
@@ -97,7 +106,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error('Debug endpoint error:', error);
-      res.status(500).json({ error: "Database query failed", message: error.message });
+      res.status(500).json({ error: "Database query failed", message: error instanceof Error ? error.message : 'Unknown error' });
     }
   });
 

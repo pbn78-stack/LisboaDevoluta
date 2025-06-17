@@ -62,6 +62,16 @@ app.use((req, res, next) => {
     throw err;
   });
 
+  // Add explicit API route protection before static serving
+  app.use('/api/*', (req, res, next) => {
+    // If we reach here, the API route wasn't handled above
+    res.status(404).json({ 
+      error: "API endpoint not found", 
+      path: req.path,
+      method: req.method 
+    });
+  });
+
   // importantly only setup vite in development and after
   // setting up all the other routes so the catch-all route
   // doesn't interfere with the other routes
