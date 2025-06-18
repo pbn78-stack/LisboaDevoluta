@@ -149,7 +149,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
           {/* Photo carousel */}
           <div 
             ref={photoContainerRef}
-            className="relative h-80 bg-gray-100"
+            className="relative h-80 bg-amber-50"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
