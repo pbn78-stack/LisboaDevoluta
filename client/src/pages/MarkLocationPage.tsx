@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { GoogleMap } from '@/components/GoogleMap';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { BuildingModal } from '@/components/BuildingModal';
 
 export const MarkLocationPage: React.FC = () => {
   const navigate = useNavigate();
@@ -13,14 +14,15 @@ export const MarkLocationPage: React.FC = () => {
   
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
-  // Building data will be loaded from approved submissions only
-  const approvedBuildingsData: any[] = [];
+  const [approvedBuildingsData, setApprovedBuildingsData] = useState<any[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedBuilding, setSelectedBuilding] = useState<any>(null);
 
   const markers = approvedBuildingsData.map(building => ({
     lat: building.coordinates.lat,
     lng: building.coordinates.lng,
     title: building.address,
-    buildingData: building
+    buildingId: building.id
   }));
 
   useEffect(() => {
@@ -47,6 +49,100 @@ export const MarkLocationPage: React.FC = () => {
       setUserLocation(defaultLocation);
     }
   }, []);
+
+  // Fetch approved buildings to show on map
+  useEffect(() => {
+    console.log('MarkLocationPage: Fetching approved buildings...');
+    
+    fetch('/api/buildings/approved/all')
+      .then(response => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      })
+      .then(buildings => {
+        console.log('MarkLocationPage: Received approved buildings:', buildings?.length || 0);
+        if (buildings && Array.isArray(buildings)) {
+          const transformed = buildings.map((building: any, index: number) => ({
+            id: building.id?.toString() || `building_${index}`,
+            address: building.address || 'Unknown Address',
+            coordinates: building.coordinates || { lat: 38.7223, lng: -9.1393 },
+            submittedAt: building.submittedAt,
+            comments: building.comments || ''
+          }));
+          setApprovedBuildingsData(transformed);
+        }
+      })
+      .catch(error => {
+        console.error('MarkLocationPage: Error fetching approved buildings:', error);
+        setApprovedBuildingsData([]);
+      });
+  }, []);
+
+  const handleMarkerClick = async (markerData: any) => {
+    try {
+      console.log('MarkLocationPage: Loading building details for ID:', markerData.buildingId);
+      
+      // Find basic building data from approved buildings
+      const basicBuilding = approvedBuildingsData.find(building => building.id === markerData.buildingId);
+      
+      if (basicBuilding) {
+        // Show modal immediately with basic data
+        const modalData = {
+          id: basicBuilding.id,
+          address: basicBuilding.address,
+          photos: [], // Will be loaded asynchronously
+          dateAdded: new Date(basicBuilding.submittedAt || Date.now()).toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric' 
+          }),
+          timeAdded: new Date(basicBuilding.submittedAt || Date.now()).toLocaleTimeString('en-US', { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+          }),
+          comments: basicBuilding.comments || '',
+          coordinates: basicBuilding.coordinates,
+          isLoadingPhotos: true // Flag to show loading state
+        };
+        
+        setSelectedBuilding(modalData);
+        setIsModalOpen(true);
+        
+        // Load photos asynchronously
+        const response = await fetch(`/api/buildings/${markerData.buildingId}/details`);
+        if (response.ok) {
+          const buildingDetails = await response.json();
+          console.log('MarkLocationPage: Loaded building photos:', buildingDetails.photos?.length || 0);
+          
+          // Update the modal data with photos
+          setSelectedBuilding(prev => ({
+            ...prev,
+            photos: buildingDetails.photos || [],
+            isLoadingPhotos: false
+          }));
+        } else {
+          console.error('MarkLocationPage: Failed to load building details');
+          setSelectedBuilding(prev => ({
+            ...prev,
+            isLoadingPhotos: false
+          }));
+        }
+      }
+    } catch (error) {
+      console.error('MarkLocationPage: Error loading building details:', error);
+      setSelectedBuilding(prev => prev ? {
+        ...prev,
+        isLoadingPhotos: false
+      } : null);
+    }
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedBuilding(null);
+  };
 
   const handleMarkLocation = () => {
     if (selectedLocation) {
@@ -90,16 +186,27 @@ export const MarkLocationPage: React.FC = () => {
             markers={markers}
             showCenterPin={true}
             onCenterChange={setSelectedLocation}
+            onMarkerClick={handleMarkerClick}
             userLocation={userLocation}
           />
           
           {/* Instruction overlay */}
           <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-4 max-w-sm z-10 w-80">
-            <div className="flex items-center gap-2 text-sm">
-              <MapPin className="h-4 w-4 text-blue-600" />
-              <span className="font-['Work_Sans',Helvetica] text-gray-700">
-                {t('location.help')}
-              </span>
+            <div className="flex flex-col gap-2 text-sm">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-blue-600" />
+                <span className="font-['Work_Sans',Helvetica] text-gray-700">
+                  {t('location.help')}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-4 flex items-center justify-center">
+                  <img src="/figmaAssets/map-pin-6.png" alt="Existing building" className="w-3 h-3" />
+                </div>
+                <span className="font-['Work_Sans',Helvetica] text-gray-600 text-xs">
+                  Existing buildings already submitted
+                </span>
+              </div>
             </div>
           </div>
 
@@ -115,6 +222,13 @@ export const MarkLocationPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Building Modal */}
+      <BuildingModal
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        buildingData={selectedBuilding}
+      />
     </div>
   );
 };
