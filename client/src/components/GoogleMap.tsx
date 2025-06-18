@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface BuildingData {
   id: string;
@@ -22,6 +22,13 @@ interface GoogleMapProps {
   userLocation?: { lat: number; lng: number };
 }
 
+declare global {
+  interface Window {
+    google: any;
+    initGoogleMapsCallback: () => void;
+  }
+}
+
 export const GoogleMap: React.FC<GoogleMapProps> = ({
   center = { lat: 38.7223, lng: -9.1393 }, // Lisbon coordinates
   zoom = 13,
@@ -34,65 +41,44 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
   userLocation
 }) => {
   const mapRef = useRef<HTMLDivElement>(null);
-  const mapInstanceRef = useRef<google.maps.Map | null>(null);
-  const selectedMarkerRef = useRef<google.maps.Marker | null>(null);
-  const userLocationMarkerRef = useRef<google.maps.Marker | null>(null);
-  const isInitializedRef = useRef<boolean>(false);
+  const mapInstanceRef = useRef<any>(null);
+  const selectedMarkerRef = useRef<any>(null);
+  const userLocationMarkerRef = useRef<any>(null);
+  const markersRef = useRef<any[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    const initMap = () => {
-      if (!mapRef.current) {
-        console.error('Map container ref not available');
-        return;
-      }
+  // Initialize map once Google Maps API is loaded
+  const initializeMap = () => {
+    if (!mapRef.current || !window.google?.maps || mapInstanceRef.current) {
+      return;
+    }
 
-      if (!window.google) {
-        console.error('Google Maps API not loaded');
-        return;
-      }
+    try {
+      mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
+        center: userLocation || center,
+        zoom,
+        styles: [
+          {
+            featureType: "poi",
+            elementType: "labels",
+            stylers: [{ visibility: "off" }]
+          }
+        ]
+      });
 
-      // Only initialize the map once, unless user location changes from null to actual location
-      if (isInitializedRef.current && mapInstanceRef.current) {
-        // If map exists and user location is now available, update center
-        if (userLocation) {
-          mapInstanceRef.current.setCenter(userLocation);
-        }
-        return;
-      }
-
-      try {
-        mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
-          center: userLocation || center,
-          zoom,
-          styles: [
-            {
-              featureType: "poi",
-              elementType: "labels",
-              stylers: [{ visibility: "off" }]
-            }
-          ]
-        });
-        isInitializedRef.current = true;
-        console.log('Map initialized successfully');
-      } catch (error) {
-        console.error('Error initializing map:', error);
-      }
-
-      // Add click listener to map if onClick prop is provided and not using center pin
-      if (onClick && !showCenterPin) {
-        mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
-          if (event.latLng) {
-            const lat = event.latLng.lat();
-            const lng = event.latLng.lng();
+      // Add map click listener
+      if (onClick) {
+        mapInstanceRef.current.addListener('click', (event: any) => {
+          const lat = event.latLng?.lat();
+          const lng = event.latLng?.lng();
+          if (lat !== undefined && lng !== undefined) {
             onClick({ lat, lng });
-
-            // Prevent any default map behavior
-            event.stop();
           }
         });
       }
 
-      // Add idle listener for center pin functionality
+      // Add center change listener
       if (showCenterPin && onCenterChange) {
         mapInstanceRef.current.addListener('idle', () => {
           if (mapInstanceRef.current) {
@@ -105,81 +91,102 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
           }
         });
       }
-    };
 
-    // Check if Google Maps is already loaded
-    if (window.google && window.google.maps) {
-      initMap();
+      console.log('Map initialized successfully');
+      setIsLoaded(true);
+    } catch (error) {
+      console.error('Error initializing map:', error);
+    }
+  };
+
+  // Load Google Maps API
+  useEffect(() => {
+    // If Google Maps is already loaded, initialize immediately
+    if (window.google?.maps) {
+      initializeMap();
       return;
     }
 
-    // Check if script is already being loaded
+    // Check if script is already loading or loaded
     const existingScript = document.querySelector('script[src*="maps.googleapis.com"]');
     if (existingScript) {
-      // Script already exists, wait for it to load
-      const checkGoogleMaps = () => {
-        if (window.google && window.google.maps) {
-          initMap();
+      // Wait for existing script to load
+      const checkLoaded = () => {
+        if (window.google?.maps) {
+          initializeMap();
         } else {
-          setTimeout(checkGoogleMaps, 100);
+          setTimeout(checkLoaded, 100);
         }
       };
-      checkGoogleMaps();
+      checkLoaded();
       return;
     }
 
-    // Load Google Maps API script only if not already loaded
-    const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&loading=async`;
-    script.async = true;
-    script.defer = true;
+    // Load the script
+    if (!isLoading) {
+      setIsLoading(true);
+      const script = document.createElement('script');
+      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=initGoogleMapsCallback`;
+      script.async = true;
+      script.defer = true;
 
-    script.onload = () => {
-      initMap();
-    };
+      // Set up callback
+      window.initGoogleMapsCallback = () => {
+        setIsLoading(false);
+        initializeMap();
+      };
 
-    script.onerror = (error) => {
-      console.error('Failed to load Google Maps API:', error);
-    };
+      script.onerror = () => {
+        console.error('Failed to load Google Maps API');
+        setIsLoading(false);
+      };
 
-    document.head.appendChild(script);
-  }, [center, zoom, userLocation]); // Re-initialize or update center when user location becomes available
+      document.head.appendChild(script);
+    }
+  }, []);
 
-  // Handle building markers separately
+  // Update map center when user location changes
   useEffect(() => {
-    if (!mapInstanceRef.current || !window.google) return;
+    if (mapInstanceRef.current && userLocation) {
+      mapInstanceRef.current.setCenter(userLocation);
+    }
+  }, [userLocation]);
 
-    // Clear existing markers (except selected and user location)
-    // Note: In a real app, you'd want to keep track of these markers to clean them up
+  // Handle building markers
+  useEffect(() => {
+    if (!mapInstanceRef.current || !isLoaded || !window.google?.maps) return;
 
-    // Add markers if provided
-    if (markers.length > 0) {
-      markers.forEach((marker) => {
-        const googleMarker = new window.google.maps.Marker({
-          position: { lat: marker.lat, lng: marker.lng },
-          map: mapInstanceRef.current,
-          title: marker.title,
-          icon: {
-            url: '/figmaAssets/map-pin-6.png',
-            scaledSize: new window.google.maps.Size(53, 53)
-          }
-        });
+    // Clear existing building markers
+    markersRef.current.forEach(marker => marker.setMap(null));
+    markersRef.current = [];
 
-        // Add click listener to marker
-        if (marker.buildingId && onMarkerClick) {
-          googleMarker.addListener('click', (event: google.maps.MapMouseEvent) => {
-            onMarkerClick(marker);
-            // Prevent map from moving or changing zoom when clicking markers
-            event.stop();
-          });
+    // Add new markers
+    markers.forEach((marker) => {
+      const googleMarker = new window.google.maps.Marker({
+        position: { lat: marker.lat, lng: marker.lng },
+        map: mapInstanceRef.current,
+        title: marker.title,
+        icon: {
+          url: '/figmaAssets/map-pin-6.png',
+          scaledSize: new window.google.maps.Size(53, 53)
         }
       });
-    }
-  }, [markers, onMarkerClick]);
+
+      // Add click listener
+      if (marker.buildingId && onMarkerClick) {
+        googleMarker.addListener('click', (event: any) => {
+          onMarkerClick(marker);
+          event.stop?.();
+        });
+      }
+
+      markersRef.current.push(googleMarker);
+    });
+  }, [markers, onMarkerClick, isLoaded]);
 
   // Handle selected location marker
   useEffect(() => {
-    if (!mapInstanceRef.current || !window.google) return;
+    if (!mapInstanceRef.current || !isLoaded || !window.google?.maps) return;
 
     // Remove existing selected marker
     if (selectedMarkerRef.current) {
@@ -187,23 +194,19 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       selectedMarkerRef.current = null;
     }
 
-    // Add new selected marker if location is provided
+    // Add new selected marker
     if (selectedLocation) {
       selectedMarkerRef.current = new window.google.maps.Marker({
         position: selectedLocation,
         map: mapInstanceRef.current,
-        // Use default Google Maps pin for user-placed locations
         title: 'Selected Location'
       });
-
-      // Do not move the map to the selected location - keep current view
-      // The marker will appear at the clicked location without repositioning the map
     }
-  }, [selectedLocation]);
+  }, [selectedLocation, isLoaded]);
 
-  // Handle user location marker separately
+  // Handle user location marker
   useEffect(() => {
-    if (!mapInstanceRef.current || !window.google || !userLocation) return;
+    if (!mapInstanceRef.current || !isLoaded || !window.google?.maps) return;
 
     // Remove existing user location marker
     if (userLocationMarkerRef.current) {
@@ -211,41 +214,35 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       userLocationMarkerRef.current = null;
     }
 
-    // Add user location marker
-    userLocationMarkerRef.current = new window.google.maps.Marker({
-      position: userLocation,
-      map: mapInstanceRef.current,
-      title: 'Your Location',
-      icon: {
-        path: window.google.maps.SymbolPath.CIRCLE,
-        scale: 8,
-        fillColor: '#4285F4',
-        fillOpacity: 1,
-        strokeColor: '#ffffff',
-        strokeWeight: 2
-      }
-    });
-  }, [userLocation]);
+    // Add new user location marker
+    if (userLocation) {
+      userLocationMarkerRef.current = new window.google.maps.Marker({
+        position: userLocation,
+        map: mapInstanceRef.current,
+        title: 'Your Location',
+        icon: {
+          url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="8" fill="#4285F4" stroke="white" stroke-width="2"/>
+              <circle cx="10" cy="10" r="3" fill="white"/>
+            </svg>
+          `),
+          scaledSize: new window.google.maps.Size(20, 20),
+          anchor: new window.google.maps.Point(10, 10)
+        }
+      });
+    }
+  }, [userLocation, isLoaded]);
 
   return (
     <div className="relative w-full h-full">
-      <div ref={mapRef} className="w-full h-full" style={{ minHeight: '400px' }} />
-      {showCenterPin && (
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
-          <svg 
-            width="32" 
-            height="40" 
-            viewBox="0 0 32 40" 
-            fill="none" 
-            xmlns="http://www.w3.org/2000/svg"
-            className="drop-shadow-lg"
-          >
-            <path 
-              d="M16 0C7.163 0 0 7.163 0 16c0 16 16 24 16 24s16-8 16-24C32 7.163 24.837 0 16 0zm0 22c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z" 
-              fill="#EA4335"
-            />
-            <circle cx="16" cy="16" r="4" fill="white"/>
-          </svg>
+      <div ref={mapRef} className="w-full h-full" />
+      {isLoading && (
+        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+          <div className="flex flex-col items-center gap-2">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
+            <span className="text-sm text-gray-600">Loading map...</span>
+          </div>
         </div>
       )}
     </div>
