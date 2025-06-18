@@ -38,59 +38,52 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
   const selectedMarkerRef = useRef<google.maps.Marker | null>(null);
   const userLocationMarkerRef = useRef<google.maps.Marker | null>(null);
   const isInitializedRef = useRef<boolean>(false);
+  const markersRef = useRef<google.maps.Marker[]>([]);
 
   useEffect(() => {
     const initMap = () => {
       if (!mapRef.current) {
-        console.error('Map container ref not available');
+        console.error('GoogleMap: Map container ref not available');
         return;
       }
 
-      if (!window.google) {
-        console.error('Google Maps API not loaded');
-        return;
-      }
-
-      // Only initialize the map once, unless user location changes from null to actual location
-      if (isInitializedRef.current && mapInstanceRef.current) {
-        // If map exists and user location is now available, update center
-        if (userLocation) {
-          mapInstanceRef.current.setCenter(userLocation);
-        }
+      if (!window.google || !window.google.maps) {
+        console.error('GoogleMap: Google Maps API not available');
         return;
       }
 
       try {
-        mapInstanceRef.current = new window.google.maps.Map(mapRef.current, {
-          center: userLocation || center,
+        console.log('GoogleMap: Initializing map...');
+
+        const mapOptions = {
+          center,
           zoom,
+          mapTypeControl: false,
+          streetViewControl: false,
+          fullscreenControl: false,
           styles: [
             {
-              featureType: "poi",
-              elementType: "labels",
-              stylers: [{ visibility: "off" }]
+              featureType: 'poi',
+              elementType: 'labels',
+              stylers: [{ visibility: 'off' }]
             }
           ]
+        };
+
+        mapInstanceRef.current = new window.google.maps.Map(mapRef.current, mapOptions);
+
+        // Wait for map to be ready before adding markers
+        window.google.maps.event.addListenerOnce(mapInstanceRef.current, 'idle', () => {
+          console.log('GoogleMap: Map ready, adding markers...');
+          addMarkersToMap();
         });
-        isInitializedRef.current = true;
-        console.log('Map initialized successfully');
       } catch (error) {
-        console.error('Error initializing map:', error);
+        console.error('GoogleMap: Error initializing map:', error);
+        throw error;
       }
 
-      // Add click listener to map if onClick prop is provided and not using center pin
-      if (onClick && !showCenterPin) {
-        mapInstanceRef.current.addListener('click', (event: google.maps.MapMouseEvent) => {
-          if (event.latLng) {
-            const lat = event.latLng.lat();
-            const lng = event.latLng.lng();
-            onClick({ lat, lng });
-
-            // Prevent any default map behavior
-            event.stop();
-          }
-        });
-      }
+      // Add markers after map is ready
+      addMarkersToMap();
 
       // Add idle listener for center pin functionality
       if (showCenterPin && onCenterChange) {
@@ -104,6 +97,46 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
             }
           }
         });
+      }
+    };
+
+    const addMarkersToMap = () => {
+      if (!mapInstanceRef.current || !window.google || !window.google.maps) {
+        console.warn('GoogleMap: Cannot add markers - map or API not ready');
+        return;
+      }
+
+      try {
+        // Clear existing markers
+        markersRef.current.forEach(marker => marker.setMap(null));
+        markersRef.current = [];
+
+        // Add new markers
+        markers.forEach(markerData => {
+          const marker = new window.google.maps.Marker({
+            position: { lat: markerData.lat, lng: markerData.lng },
+            map: mapInstanceRef.current,
+            title: markerData.title,
+            icon: {
+              url: '/figmaAssets/map-pin-6.png',
+              scaledSize: new window.google.maps.Size(53, 53)
+            }
+          });
+
+          if (markerData.buildingId && onMarkerClick) {
+            marker.addListener('click', (event: google.maps.MapMouseEvent) => {
+              onMarkerClick(markerData);
+              // Prevent map from moving or changing zoom when clicking markers
+              event.stop();
+            });
+          }
+
+          markersRef.current.push(marker);
+        });
+
+        console.log(`GoogleMap: Added ${markers.length} markers to map`);
+      } catch (error) {
+        console.error('GoogleMap: Error adding markers:', error);
       }
     };
 
@@ -145,35 +178,10 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     document.head.appendChild(script);
   }, [center, zoom, userLocation]); // Re-initialize or update center when user location becomes available
 
-  // Handle building markers separately
+  // Update markers when markers prop changes
   useEffect(() => {
-    if (!mapInstanceRef.current || !window.google) return;
-
-    // Clear existing markers (except selected and user location)
-    // Note: In a real app, you'd want to keep track of these markers to clean them up
-
-    // Add markers if provided
-    if (markers.length > 0) {
-      markers.forEach((marker) => {
-        const googleMarker = new window.google.maps.Marker({
-          position: { lat: marker.lat, lng: marker.lng },
-          map: mapInstanceRef.current,
-          title: marker.title,
-          icon: {
-            url: '/figmaAssets/map-pin-6.png',
-            scaledSize: new window.google.maps.Size(53, 53)
-          }
-        });
-
-        // Add click listener to marker
-        if (marker.buildingId && onMarkerClick) {
-          googleMarker.addListener('click', (event: google.maps.MapMouseEvent) => {
-            onMarkerClick(marker);
-            // Prevent map from moving or changing zoom when clicking markers
-            event.stop();
-          });
-        }
-      });
+    if (mapInstanceRef.current) {
+      addMarkersToMap();
     }
   }, [markers, onMarkerClick]);
 
