@@ -12,21 +12,56 @@ export const PhotoUploadPage: React.FC = () => {
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
   const { t } = useLanguage();
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files) {
+      console.log('Gallery files selected:', files.length);
       Array.from(files).forEach(file => {
         const reader = new FileReader();
         reader.onload = (e) => {
           if (e.target?.result) {
+            console.log('Gallery photo processed successfully');
             setUploadedPhotos(prev => [...prev, e.target!.result as string]);
           }
+        };
+        reader.onerror = (e) => {
+          console.error('Error reading gallery file:', e);
         };
         reader.readAsDataURL(file);
       });
     }
+    // Clear the input value to allow selecting the same file again
+    event.target.value = '';
+  };
+
+  const handleCameraCapture = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (files) {
+      console.log('Camera files captured:', files.length);
+      Array.from(files).forEach(file => {
+        console.log('Processing camera file:', file.name, file.size);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          if (e.target?.result) {
+            console.log('Camera photo processed successfully');
+            setUploadedPhotos(prev => {
+              const newPhotos = [...prev, e.target!.result as string];
+              console.log('Total photos after camera capture:', newPhotos.length);
+              return newPhotos;
+            });
+          }
+        };
+        reader.onerror = (e) => {
+          console.error('Error reading camera file:', e);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    // Clear the input value to allow taking another photo
+    event.target.value = '';
   };
 
   const handleSubmit = async () => {
@@ -127,26 +162,8 @@ export const PhotoUploadPage: React.FC = () => {
               {/* Take a photo option */}
               <div 
                 onClick={() => {
-                  // Trigger camera on mobile devices
-                  const input = document.createElement('input');
-                  input.type = 'file';
-                  input.accept = 'image/*';
-                  input.capture = 'environment';
-                  input.onchange = (e) => {
-                    const files = (e.target as HTMLInputElement).files;
-                    if (files) {
-                      Array.from(files).forEach(file => {
-                        const reader = new FileReader();
-                        reader.onload = (e) => {
-                          if (e.target?.result) {
-                            setUploadedPhotos(prev => [...prev, e.target!.result as string]);
-                          }
-                        };
-                        reader.readAsDataURL(file);
-                      });
-                    }
-                  };
-                  input.click();
+                  console.log('Camera button clicked');
+                  cameraInputRef.current?.click();
                 }}
                 className="border-2 border-dashed border-gray-300 rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer hover:border-gray-400 transition-colors"
               >
@@ -228,13 +245,21 @@ export const PhotoUploadPage: React.FC = () => {
           </Button>
         </div>
 
-        {/* Hidden file input */}
+        {/* Hidden file inputs */}
         <input
           ref={fileInputRef}
           type="file"
           accept="image/*"
           multiple
           onChange={handleFileUpload}
+          className="hidden"
+        />
+        <input
+          ref={cameraInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onChange={handleCameraCapture}
           className="hidden"
         />
       </div>
