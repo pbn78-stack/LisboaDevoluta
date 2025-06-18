@@ -190,6 +190,16 @@ export const MarkLocationPage: React.FC = () => {
             userLocation={userLocation}
           />
           
+          {/* Center pin overlay */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10">
+            <div className="w-8 h-8 flex items-center justify-center">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 0C10.4 0 5.6 4.8 5.6 10.4C5.6 18.4 16 32 16 32S26.4 18.4 26.4 10.4C26.4 4.8 21.6 0 16 0ZM16 14.4C13.6 14.4 11.6 12.4 11.6 10C11.6 7.6 13.6 5.6 16 5.6C18.4 5.6 20.4 7.6 20.4 10C20.4 12.4 18.4 14.4 16 14.4Z" fill="#FF4444"/>
+                <circle cx="16" cy="10" r="3" fill="white"/>
+              </svg>
+            </div>
+          </div>
+          
           {/* Instruction overlay */}
           <div className="absolute top-20 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-4 max-w-sm z-10 w-80">
             <div className="flex flex-col gap-2 text-sm">
