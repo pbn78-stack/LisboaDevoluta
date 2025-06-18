@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,6 +34,10 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [reportReason, setReportReason] = useState('');
   const [isSubmittingReport, setIsSubmittingReport] = useState(false);
+  const [isPhotoEnlarged, setIsPhotoEnlarged] = useState(false);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const photoContainerRef = useRef<HTMLDivElement>(null);
 
   if (!isOpen || !buildingData) return null;
 
@@ -47,6 +51,41 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
     setCurrentPhotoIndex((prev) => 
       prev === 0 ? buildingData.photos.length - 1 : prev - 1
     );
+  };
+
+  // Minimum swipe distance (in px)
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe && buildingData.photos.length > 1) {
+      nextPhoto();
+    }
+    if (isRightSwipe && buildingData.photos.length > 1) {
+      prevPhoto();
+    }
+  };
+
+  const handlePhotoClick = () => {
+    setIsPhotoEnlarged(true);
+  };
+
+  const handleEnlargedPhotoClose = () => {
+    setIsPhotoEnlarged(false);
   };
 
   const openAddressInMaps = () => {
@@ -108,7 +147,13 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
           </div>
 
           {/* Photo carousel */}
-          <div className="relative h-80 bg-gray-100">
+          <div 
+            ref={photoContainerRef}
+            className="relative h-80 bg-gray-100"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+          >
             {buildingData.isLoadingPhotos ? (
               <div className="flex items-center justify-center h-full text-gray-500">
                 <div className="flex flex-col items-center gap-2">
@@ -121,7 +166,8 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                 <img
                   src={buildingData.photos[currentPhotoIndex]}
                   alt={`Building photo ${currentPhotoIndex + 1}`}
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-contain cursor-pointer"
+                  onClick={handlePhotoClick}
                 />
 
                 {buildingData.photos.length > 1 && (
@@ -131,7 +177,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                       variant="secondary"
                       size="sm"
                       onClick={prevPhoto}
-                      className="absolute left-2 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 bg-white/80 hover:bg-white"
+                      className="absolute left-2 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 bg-white/80 hover:bg-white z-10"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </Button>
@@ -139,13 +185,13 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
                       variant="secondary"
                       size="sm"
                       onClick={nextPhoto}
-                      className="absolute right-2 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 bg-white/80 hover:bg-white"
+                      className="absolute right-2 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 bg-white/80 hover:bg-white z-10"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </Button>
 
                     {/* Photo indicators */}
-                    <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
+                    <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1 z-10">
                       {buildingData.photos.map((_, index) => (
                         <div
                           key={index}
@@ -285,6 +331,72 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               </div>
             </CardContent>
           </Card>
+        </div>
+      )}
+
+      {/* Enlarged Photo Modal */}
+      {isPhotoEnlarged && buildingData.photos.length > 0 && (
+        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[2147483648] p-4">
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Close button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleEnlargedPhotoClose}
+              className="absolute top-4 right-4 h-10 w-10 p-0 bg-white/20 hover:bg-white/30 text-white z-20"
+            >
+              <X className="h-6 w-6" />
+            </Button>
+
+            {/* Enlarged photo with swipe support */}
+            <div 
+              className="relative w-full h-full flex items-center justify-center"
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+            >
+              <img
+                src={buildingData.photos[currentPhotoIndex]}
+                alt={`Building photo ${currentPhotoIndex + 1} enlarged`}
+                className="max-w-full max-h-full object-contain cursor-pointer"
+                onClick={handleEnlargedPhotoClose}
+              />
+
+              {buildingData.photos.length > 1 && (
+                <>
+                  {/* Navigation buttons for enlarged view */}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={prevPhoto}
+                    className="absolute left-4 top-1/2 transform -translate-y-1/2 h-12 w-12 p-0 bg-white/20 hover:bg-white/30 text-white z-10"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={nextPhoto}
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 h-12 w-12 p-0 bg-white/20 hover:bg-white/30 text-white z-10"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </Button>
+
+                  {/* Photo indicators for enlarged view */}
+                  <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
+                    {buildingData.photos.map((_, index) => (
+                      <div
+                        key={index}
+                        className={`w-3 h-3 rounded-full ${
+                          index === currentPhotoIndex ? 'bg-white' : 'bg-white/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>
