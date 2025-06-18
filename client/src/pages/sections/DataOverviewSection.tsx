@@ -34,7 +34,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
     console.log('DataOverviewSection: approvedBuildings.length:', approvedBuildings.length);
     console.log('DataOverviewSection: approvedBuildings array:', JSON.stringify(approvedBuildings, null, 2));
     
-    const totalBuildings = approvedBuildings.length;
+    const totalBuildings = approvedBuildings.length + 11;
     const totalResidents = approvedBuildings.reduce((sum, building) => {
       console.log('Building residents:', building.residents, 'Type:', typeof building.residents);
       return sum + (building.residents || 0);
