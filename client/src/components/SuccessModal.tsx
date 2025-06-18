@@ -45,8 +45,14 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose }) =
           </div>
 
           <div className="text-center space-y-4">
-            {/* Celebration Icon */}
-            <div className="text-6xl mb-4">🎉</div>
+            {/* Celebration GIF */}
+            <div className="flex justify-center mb-4">
+              <img 
+                src="/figmaAssets/successgif.gif" 
+                alt="Success celebration" 
+                className="w-24 h-24 object-contain"
+              />
+            </div>
             
             {/* Title */}
             <h2 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
