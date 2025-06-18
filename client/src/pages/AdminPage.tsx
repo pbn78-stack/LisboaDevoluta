@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, ChevronLeft, ChevronRight, LogOut } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, LogOut, X } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -209,6 +209,8 @@ export const AdminPage: React.FC = () => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
     const [residents, setResidents] = useState('');
     const [co2Saved, setCo2Saved] = useState('');
+    const [isPhotoEnlarged, setIsPhotoEnlarged] = useState(false);
+    const [touchStartX, setTouchStartX] = useState(0);
 
     const handleApprove = async () => {
       // Validate required fields
@@ -283,15 +285,57 @@ export const AdminPage: React.FC = () => {
       }
     };
 
+    const handlePhotoClick = () => {
+      setIsPhotoEnlarged(true);
+    };
+  
+    const handleEnlargedPhotoClose = () => {
+      setIsPhotoEnlarged(false);
+    };
+  
+    const onTouchStart = (e: React.TouchEvent) => {
+      setTouchStartX(e.changedTouches[0].clientX);
+    };
+  
+    const onTouchMove = (e: React.TouchEvent) => {
+      if (!touchStartX) return;
+  
+      const currentX = e.changedTouches[0].clientX;
+      const diffX = touchStartX - currentX;
+  
+      if (diffX > 50) {
+        // swipe left
+        setCurrentPhotoIndex(prev => (prev === building.photos.length - 1 ? 0 : prev + 1));
+        setTouchStartX(0);
+      }
+  
+      if (diffX < -50) {
+        // swipe right
+        setCurrentPhotoIndex(prev => (prev === 0 ? building.photos.length - 1 : prev - 1));
+        setTouchStartX(0);
+      }
+    };
+  
+    const onTouchEnd = () => {
+      setTouchStartX(0);
+    };
+
     return (
+      <>
       <Card className="bg-amber-50 rounded-2xl max-w-md w-full mb-4">
         <CardContent className="p-0">
           {/* Photo carousel */}
-          <div className="relative h-64 bg-gray-100 rounded-t-2xl overflow-hidden">
+          <div 
+            className="relative h-64 bg-amber-50 rounded-t-2xl overflow-hidden"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+          >
             <img
               src={building.photos[currentPhotoIndex]}
               alt={`Building photo ${currentPhotoIndex + 1}`}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain cursor-pointer"
+              onClick={handlePhotoClick}
             />
 
             {building.photos.length > 1 && (
@@ -419,11 +463,84 @@ export const AdminPage: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Enlarged Photo Modal */}
+      {isPhotoEnlarged && building.photos.length > 0 && (
+        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[2147483648] p-4">
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Close button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleEnlargedPhotoClose}
+              className="absolute top-4 right-4 h-10 w-10 p-0 bg-white/20 hover:bg-white/30 text-white z-20"
+            >
+              <X className="h-6 w-6" />
+            </Button>
+
+            {/* Enlarged photo with swipe support */}
+            <div 
+              className="relative w-full h-full flex items-center justify-center"
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+            >
+              <img
+                src={building.photos[currentPhotoIndex]}
+                alt={`Building photo ${currentPhotoIndex + 1} enlarged`}
+                className="max-w-full max-h-full object-contain cursor-pointer"
+                onClick={handleEnlargedPhotoClose}
+              />
+
+              {building.photos.length > 1 && (
+                <>
+                  {/* Navigation buttons for enlarged view */}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setCurrentPhotoIndex(prev => 
+                      prev === 0 ? building.photos.length - 1 : prev - 1
+                    )}
+                    className="absolute left-4 top-1/2 transform -translate-y-1/2 h-12 w-12 p-0 bg-white/20 hover:bg-white/30 text-white z-10"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setCurrentPhotoIndex(prev => 
+                      prev === building.photos.length - 1 ? 0 : prev + 1
+                    )}
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 h-12 w-12 p-0 bg-white/20 hover:bg-white/30 text-white z-10"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </Button>
+
+                  {/* Photo indicators for enlarged view */}
+                  <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
+                    {building.photos.map((_, index) => (
+                      <div
+                        key={index}
+                        className={`w-3 h-3 rounded-full ${
+                          index === currentPhotoIndex ? 'bg-white' : 'bg-white/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
     );
   };
 
   const ReportCard: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
+    const [isPhotoEnlarged, setIsPhotoEnlarged] = useState(false);
+    const [touchStartX, setTouchStartX] = useState(0);
 
     const handleResolve = async () => {
       if (!building.reportId) return;
@@ -487,15 +604,57 @@ export const AdminPage: React.FC = () => {
       }
     };
 
+    const handlePhotoClick = () => {
+      setIsPhotoEnlarged(true);
+    };
+  
+    const handleEnlargedPhotoClose = () => {
+      setIsPhotoEnlarged(false);
+    };
+  
+    const onTouchStart = (e: React.TouchEvent) => {
+      setTouchStartX(e.changedTouches[0].clientX);
+    };
+  
+    const onTouchMove = (e: React.TouchEvent) => {
+      if (!touchStartX) return;
+  
+      const currentX = e.changedTouches[0].clientX;
+      const diffX = touchStartX - currentX;
+  
+      if (diffX > 50) {
+        // swipe left
+        setCurrentPhotoIndex(prev => (prev === building.photos.length - 1 ? 0 : prev + 1));
+        setTouchStartX(0);
+      }
+  
+      if (diffX < -50) {
+        // swipe right
+        setCurrentPhotoIndex(prev => (prev === 0 ? building.photos.length - 1 : prev - 1));
+        setTouchStartX(0);
+      }
+    };
+  
+    const onTouchEnd = () => {
+      setTouchStartX(0);
+    };
+
     return (
+      <>
       <Card className="bg-amber-50 rounded-2xl max-w-md w-full mb-4">
         <CardContent className="p-0">
           {/* Photo carousel */}
-          <div className="relative h-64 bg-gray-100 rounded-t-2xl overflow-hidden">
+          <div 
+            className="relative h-64 bg-amber-50 rounded-t-2xl overflow-hidden"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+          >
             <img
               src={building.photos[currentPhotoIndex]}
               alt={`Building photo ${currentPhotoIndex + 1}`}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain cursor-pointer"
+              onClick={handlePhotoClick}
             />
 
             {building.photos.length > 1 && (
@@ -600,6 +759,77 @@ export const AdminPage: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Enlarged Photo Modal */}
+      {isPhotoEnlarged && building.photos.length > 0 && (
+        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[2147483648] p-4">
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Close button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleEnlargedPhotoClose}
+              className="absolute top-4 right-4 h-10 w-10 p-0 bg-white/20 hover:bg-white/30 text-white z-20"
+            >
+              <X className="h-6 w-6" />
+            </Button>
+
+            {/* Enlarged photo with swipe support */}
+            <div 
+              className="relative w-full h-full flex items-center justify-center"
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+            >
+              <img
+                src={building.photos[currentPhotoIndex]}
+                alt={`Building photo ${currentPhotoIndex + 1} enlarged`}
+                className="max-w-full max-h-full object-contain cursor-pointer"
+                onClick={handleEnlargedPhotoClose}
+              />
+
+              {building.photos.length > 1 && (
+                <>
+                  {/* Navigation buttons for enlarged view */}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setCurrentPhotoIndex(prev => 
+                      prev === 0 ? building.photos.length - 1 : prev - 1
+                    )}
+                    className="absolute left-4 top-1/2 transform -translate-y-1/2 h-12 w-12 p-0 bg-white/20 hover:bg-white/30 text-white z-10"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setCurrentPhotoIndex(prev => 
+                      prev === building.photos.length - 1 ? 0 : prev + 1
+                    )}
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 h-12 w-12 p-0 bg-white/20 hover:bg-white/30 text-white z-10"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </Button>
+
+                  {/* Photo indicators for enlarged view */}
+                  <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
+                    {building.photos.map((_, index) => (
+                      <div
+                        key={index}
+                        className={`w-3 h-3 rounded-full ${
+                          index === currentPhotoIndex ? 'bg-white' : 'bg-white/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
     );
   };
 
