@@ -80,7 +80,7 @@ export const storage = {
         co2Saved: buildings.co2Saved,
         comments: buildings.comments,
         status: buildings.status
-      }).from(buildings).where(eq(buildings.status, "approved")).limit(20);
+      }).from(buildings).where(eq(buildings.status, "approved"));
       
       const duration = Date.now() - start;
       console.log(`Storage: Found ${approvedBuildings.length} approved buildings in ${duration}ms`);
