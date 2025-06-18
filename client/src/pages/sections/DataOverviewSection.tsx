@@ -33,7 +33,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
     console.log('DataOverviewSection: Calculating data from approvedBuildings:', approvedBuildings);
     console.log('DataOverviewSection: approvedBuildings.length:', approvedBuildings.length);
     console.log('DataOverviewSection: approvedBuildings array:', JSON.stringify(approvedBuildings, null, 2));
-    
+
     const totalBuildings = approvedBuildings.length + 11;
     const totalResidents = approvedBuildings.reduce((sum, building) => {
       console.log('Building residents:', building.residents, 'Type:', typeof building.residents);
@@ -61,6 +61,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
       value: calculatedData.markedBuildings,
       descriptionKey: "data.marked_buildings",
       alt: "Frame",
+      isAnimating: false
     },
     {
       id: 2,
@@ -68,6 +69,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
       value: calculatedData.potentialResidents,
       descriptionKey: "data.potential_residents",
       alt: "Frame",
+      isAnimating: false
     },
     {
       id: 3,
@@ -75,6 +77,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
       value: calculatedData.co2Saved,
       descriptionKey: "data.saved_co2",
       alt: "Ic baseline",
+      isAnimating: false
     },
   ];
 
@@ -94,7 +97,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                       <img className="w-8 h-8" alt={item.alt} src={item.icon} />
 
                       <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
-                        <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                        <div className={`font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica] ${item.isAnimating ? 'transition-all duration-100' : ''}`}>
                           {item.value}
                         </div>
 
@@ -142,7 +145,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                       <img className="w-8 h-8" alt={item.alt} src={item.icon} />
 
                       <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
-                        <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                        <div className={`font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica] ${item.isAnimating ? 'transition-all duration-100' : ''}`}>
                           {item.value}
                         </div>
 
@@ -190,7 +193,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
                       <img className="w-9 h-9" alt={item.alt} src={item.icon} />
 
                       <div className="flex flex-col items-center gap-0.5 w-full flex-grow justify-center">
-                        <div className="font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica]">
+                        <div className={`font-medium text-black text-xl text-center tracking-[0.10px] leading-5 font-['Work_Sans',Helvetica] ${item.isAnimating ? 'transition-all duration-100' : ''}`}>
                           {item.value}
                         </div>
 
