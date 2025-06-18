@@ -127,6 +127,7 @@ const translations: Record<Language, Record<string, string>> = {
     'location.help': 'Mova o mapa para posicionar o pin na localização exata do edifício',
     'location.selected': 'Localização selecionada',
     'location.continue': 'CONFIRMAR LOCALIZAÇÃO',
+    'location.existing.buildings': 'Edifícios existentes já submetidos',
 
     // MapSection (Why is this project important)
     'map.importance.title': 'Porque é importante este projeto?',
@@ -279,6 +280,7 @@ const translations: Record<Language, Record<string, string>> = {
     'location.help': 'Move the map to position the pin on the exact building location',
     'location.selected': 'Location selected',
     'location.continue': 'CONFIRM LOCATION',
+    'location.existing.buildings': 'Existing buildings already submitted',
 
     // MapSection (Why is this project important)
     'map.importance.title': 'Why is this project important?',

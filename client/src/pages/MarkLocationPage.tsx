@@ -204,7 +204,7 @@ export const MarkLocationPage: React.FC = () => {
                   <img src="/figmaAssets/map-pin-6.png" alt="Existing building" className="w-3 h-3" />
                 </div>
                 <span className="font-['Work_Sans',Helvetica] text-gray-600 text-xs">
-                  Existing buildings already submitted
+                  {t('location.existing.buildings')}
                 </span>
               </div>
             </div>
