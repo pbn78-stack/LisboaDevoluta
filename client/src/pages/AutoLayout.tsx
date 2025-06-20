@@ -229,12 +229,12 @@ export const AutoLayout = (): JSX.Element => {
 
             {/* Desktop layout: Data cards on left, map on right */}
             <div className="hidden lg:flex gap-6 items-start">
-              {/* Data cards - left side, narrow width like mobile */}
-              <div className="flex-shrink-0">
-                <DataOverviewSection approvedBuildings={approvedBuildingData} isDesktopVertical={false} />
+              {/* Data cards - left side */}
+              <div className="flex-shrink-0 w-[280px]">
+                <DataOverviewSection approvedBuildings={approvedBuildingData} isDesktopVertical={true} />
               </div>
 
-              {/* Map - right side, takes remaining space */}
+              {/* Map - right side */}
               <div className="relative flex-1 h-[600px] min-h-[600px]">
                 <GoogleMap 
                   center={{ lat: 38.7223, lng: -9.1393 }}
