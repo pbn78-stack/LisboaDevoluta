@@ -119,12 +119,10 @@ export const AdminPage: React.FC = () => {
           const reportedBuildingsData = await Promise.all(
             reports.map(async (report: any) => {
               try {
-                // Fetch the building details for this report
-                const buildingResponse = await fetch(`/api/buildings/approved/all`);
-                const allBuildings = await buildingResponse.json();
-                const building = allBuildings.find((b: any) => b.id === report.buildingId);
-
-                if (building) {
+                // Fetch the building details for this report from the specific building endpoint
+                const buildingResponse = await fetch(`/api/buildings/${report.buildingId}/details`);
+                if (buildingResponse.ok) {
+                  const building = await buildingResponse.json();
                   return {
                     id: `report-${report.id}`,
                     reportId: report.id,
@@ -146,8 +144,36 @@ export const AdminPage: React.FC = () => {
                     reportReason: report.reason
                   };
                 } else {
-                  // Fallback if building is not found
-                  return {
+                  // Fallback to approved buildings endpoint
+                  const approvedResponse = await fetch(`/api/buildings/approved/all`);
+                  const allBuildings = await approvedResponse.json();
+                  const building = allBuildings.find((b: any) => b.id === report.buildingId);
+
+                  if (building) {
+                    return {
+                      id: `report-${report.id}`,
+                      reportId: report.id,
+                      buildingId: report.buildingId,
+                      address: building.address,
+                      photos: building.photos || [],
+                      dateAdded: new Date(report.reportedAt).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                      }),
+                      timeAdded: new Date(report.reportedAt).toLocaleTimeString('en-US', { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                      }),
+                      comments: building.comments || '',
+                      coordinates: building.coordinates,
+                      status: 'reported' as const,
+                      reportReason: report.reason
+                    };
+                  }
+                }
+                // Fallback if building is not found
+                return {
                     id: `report-${report.id}`,
                     reportId: report.id,
                     buildingId: report.buildingId,
