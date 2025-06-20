@@ -229,7 +229,7 @@ export const MarkLocationPage: React.FC = () => {
             showCenterPin={true}
             onCenterChange={setSelectedLocation}
             onMarkerClick={handleMarkerClick}
-            userLocation={userLocation}
+            userLocation={userLocation ?? undefined}
           />
           
           {/* Center pin overlay */}
