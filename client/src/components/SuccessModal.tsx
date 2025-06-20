@@ -48,7 +48,7 @@ export const SuccessModal: React.FC<SuccessModalProps> = ({ isOpen, onClose }) =
             {/* Celebration GIF */}
             <div className="flex justify-center mb-4">
               <img 
-                src="/figmaAssets/successgif.gif" 
+                src="/figmaAssets/gif2.gif" 
                 alt="Success celebration" 
                 className="w-24 h-24 object-contain"
               />
