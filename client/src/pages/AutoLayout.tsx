@@ -205,40 +205,62 @@ export const AutoLayout = (): JSX.Element => {
           <ImportanceSection />
           <ProjectDescriptionSection />
 
-          {/* Our data heading */}
-          <div className="flex items-center justify-center gap-2.5 pt-0 pb-4 px-0 w-full">
-            <h2 className="flex-1 font-semibold text-[22px] text-center tracking-[0.66px] leading-normal [font-family:'Work_Sans',Helvetica] text-black">
-              {t('data.our.title')}
-            </h2>
-          </div>
+          {/* Combined Data + Map section for desktop */}
+          <section className="w-full">
+            {/* Data heading */}
+            <div className="flex items-center justify-center gap-2.5 pt-0 pb-4 px-0 w-full">
+              <h2 className="flex-1 font-semibold text-[22px] text-center tracking-[0.66px] leading-normal [font-family:'Work_Sans',Helvetica] text-black max-w-[60ch] mx-auto">
+                {t('data.our.title')}
+              </h2>
+            </div>
 
-          <DataOverviewSection approvedBuildings={approvedBuildingData} />
+            {/* Mobile layout: Data cards above map */}
+            <div className="block lg:hidden">
+              <DataOverviewSection approvedBuildings={approvedBuildingData} />
+              <div className="relative w-full h-[440px] md:h-[500px]">
+                <GoogleMap 
+                  center={{ lat: 38.7223, lng: -9.1393 }}
+                  zoom={13}
+                  markers={mapPins}
+                  onMarkerClick={handleMarkerClick}
+                />
+              </div>
+            </div>
 
-          {/* Map section */}
-          <div className="relative w-full h-[440px] md:h-[500px] lg:h-[600px]">
-            <GoogleMap 
-              center={{ lat: 38.7223, lng: -9.1393 }}
-              zoom={13}
-              markers={mapPins}
-              onMarkerClick={handleMarkerClick}
-            />
-          </div>
+            {/* Desktop layout: Data cards on left, map on right */}
+            <div className="hidden lg:flex gap-6 items-start">
+              {/* Data cards - left side */}
+              <div className="flex-shrink-0 w-[280px]">
+                <DataOverviewSection approvedBuildings={approvedBuildingData} isDesktopVertical={true} />
+              </div>
+
+              {/* Map - right side */}
+              <div className="relative flex-1 h-[600px] min-h-[600px]">
+                <GoogleMap 
+                  center={{ lat: 38.7223, lng: -9.1393 }}
+                  zoom={13}
+                  markers={mapPins}
+                  onMarkerClick={handleMarkerClick}
+                />
+              </div>
+            </div>
+          </section>
 
           <MapSection />
           {/* Contact Us Section */}
           <section className="flex flex-col items-center gap-6 pt-12 pb-6 px-6 w-full">
-            <div className="flex flex-col items-center gap-6 max-w-[342px] md:max-w-md lg:max-w-lg w-full">
+            <div className="flex flex-col items-center gap-6 max-w-[342px] md:max-w-md lg:max-w-[60ch] w-full">
               <h2 className="font-['Work_Sans',Helvetica] font-bold text-2xl text-center tracking-[0.12px] leading-[32px] text-black">
                 {t('contact.title')}
               </h2>
-              <div className="relative w-full">
+              <div className="relative w-full max-w-md mx-auto">
                 <Button
                   onClick={() => {
                     navigator.clipboard.writeText(t('contact.email'));
                     setShowCopiedMessage(true);
                     setTimeout(() => setShowCopiedMessage(false), 2000);
                   }}
-                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-['Work_Sans',Helvetica] font-semibold px-12 py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
+                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-['Work_Sans',Helvetica] font-semibold px-6 py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-shadow duration-200"
                 >
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
@@ -319,13 +341,13 @@ export const AutoLayout = (): JSX.Element => {
         </div>
 
         {/* Fixed contribute button */}
-        <Card className="w-[327px] sm:w-[342px] md:w-[500px] lg:w-[600px] xl:w-[700px] fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#ffbc12] rounded-lg overflow-hidden border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a]">
+        <Card className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#ffbc12] rounded-lg overflow-hidden border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] inline-block">
           <CardContent className="p-0">
             <Button
-              className="w-full h-full p-4 bg-transparent hover:bg-transparent rounded-lg border-none shadow-none"
+              className="h-full px-4 py-4 bg-transparent hover:bg-transparent rounded-lg border-none shadow-none whitespace-nowrap"
               onClick={() => navigate('/mark-location')}
             >
-              <span className="[font-family:'Work_Sans',Helvetica] font-bold text-colors-black text-lg text-center tracking-[0] leading-normal whitespace-nowrap">
+              <span className="[font-family:'Work_Sans',Helvetica] font-bold text-colors-black text-lg text-center tracking-[0] leading-normal px-4">
                 {t('contribute.button')}
               </span>
             </Button>

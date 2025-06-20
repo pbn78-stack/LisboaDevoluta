@@ -9,7 +9,7 @@ export const MapSection = (): JSX.Element => {
     <section className="flex flex-col w-full py-8 px-6 gap-6">
       <Card className="border-none shadow-none">
         <CardContent className="p-0 pb-6">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 max-w-[66ch] mx-auto">
             <h2 className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black">
               {t('map.importance.title')}
             </h2>

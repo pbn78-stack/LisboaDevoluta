@@ -12,9 +12,10 @@ interface ApprovedBuilding {
 
 interface DataOverviewSectionProps {
   approvedBuildings?: ApprovedBuilding[];
+  isDesktopVertical?: boolean;
 }
 
-export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSectionProps): JSX.Element => {
+export const DataOverviewSection = ({ approvedBuildings = [], isDesktopVertical = false }: DataOverviewSectionProps): JSX.Element => {
   const { t } = useLanguage();
   const [showTooltip, setShowTooltip] = useState(false);
   const [showSecondTooltip, setShowSecondTooltip] = useState(false);
@@ -88,14 +89,14 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
 
   return (
     <TooltipProvider>
-      <section className="flex flex-col items-start gap-2.5 pb-8">
-        <div className="flex w-full justify-between gap-4">
+      <section className={`flex flex-col items-start gap-2.5 ${isDesktopVertical ? 'pb-0' : 'pb-8'}`}>
+        <div className={`${isDesktopVertical ? 'flex flex-col gap-4 w-full' : 'flex w-full justify-between gap-4'}`}>
           {overviewData.map((item, index) => (
             index === 0 ? (
               <Tooltip key={item.id} open={showTooltip}>
                 <TooltipTrigger asChild>
                   <Card
-                    className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
+                    className={`flex flex-col ${isDesktopVertical ? 'w-full h-[140px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
                     onClick={() => setShowTooltip(!showTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">
@@ -143,7 +144,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
               <Tooltip key={item.id} open={showSecondTooltip}>
                 <TooltipTrigger asChild>
                   <Card
-                    className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
+                    className={`flex flex-col ${isDesktopVertical ? 'w-full h-[140px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
                     onClick={() => setShowSecondTooltip(!showSecondTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">
@@ -191,7 +192,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
               <Tooltip key={item.id} open={showThirdTooltip}>
                 <TooltipTrigger asChild>
                   <Card
-                    className="flex flex-col w-[111px] h-[166px] items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer"
+                    className={`flex flex-col ${isDesktopVertical ? 'w-full h-[140px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
                     onClick={() => setShowThirdTooltip(!showThirdTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">

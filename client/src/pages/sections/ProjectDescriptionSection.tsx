@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -12,7 +11,7 @@ import { useLanguage } from "../../contexts/LanguageContext";
 
 export const ProjectDescriptionSection = (): JSX.Element => {
   const { t } = useLanguage();
-  
+
   // Data for carousel items
   const carouselItems = [
     {
@@ -43,33 +42,35 @@ export const ProjectDescriptionSection = (): JSX.Element => {
   ];
 
   return (
-    <section className="w-full py-8">
-      <Carousel className="w-full max-w-5xl mx-auto" opts={{ loop: true }}>
-        <CarouselContent>
-          {carouselItems.map((item, index) => (
-            <CarouselItem key={index} className="basis-full">
-              <div className="p-1">
-                <Card className="border-none shadow-none">
-                  <CardContent className="flex flex-col items-center p-0">
-                    <div className="relative w-[267px] h-[300px] overflow-hidden">
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="mt-4 mb-2 font-bold text-lg text-center font-['Work_Sans',Helvetica]">
-                      {t(item.captionKey)}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="left-0" />
-        <CarouselNext className="right-0" />
-      </Carousel>
+    <section className="flex flex-col items-center gap-6 pt-8 pb-8 px-6 w-full">
+      <div className="flex flex-col items-center gap-6 max-w-[342px] md:max-w-md lg:max-w-[66ch] w-full">
+        <Carousel className="w-full max-w-5xl mx-auto" opts={{ loop: true }}>
+          <CarouselContent>
+            {carouselItems.map((item, index) => (
+              <CarouselItem key={index} className="basis-full">
+                <div className="p-1">
+                  <Card className="border-none shadow-none">
+                    <CardContent className="flex flex-col items-center p-0">
+                      <div className="relative w-[267px] h-[300px] overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="mt-4 mb-2 font-bold text-lg text-center font-['Work_Sans',Helvetica]">
+                        {t(item.captionKey)}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="left-0" />
+          <CarouselNext className="right-0" />
+        </Carousel>
+      </div>
     </section>
   );
 };

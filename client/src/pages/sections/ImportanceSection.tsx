@@ -4,7 +4,7 @@ import { useLanguage } from "../../contexts/LanguageContext";
 
 export const ImportanceSection = (): JSX.Element => {
   const { t } = useLanguage();
-  
+
   return (
     <Card className="border-none shadow-none w-full">
       <CardContent className="flex flex-col items-center gap-4 py-8 px-6">
