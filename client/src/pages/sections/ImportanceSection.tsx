@@ -8,7 +8,7 @@ export const ImportanceSection = (): JSX.Element => {
   return (
     <Card className="border-none shadow-none w-full">
       <CardContent className="flex flex-col items-center gap-4 py-8 px-6">
-        <p className="font-normal text-lg text-center tracking-[0.54px] leading-[27px] text-black font-['Work_Sans',Helvetica]">
+        <p className="font-normal text-lg text-center tracking-[0.54px] leading-[27px] text-black font-['Work_Sans',Helvetica] max-w-[60ch] mx-auto">
           <span className="tracking-[0.10px]">
             {t('home.importance.text')}{" "}
           </span>
