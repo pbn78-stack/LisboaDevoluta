@@ -69,7 +69,6 @@ export const AdminPage: React.FC = () => {
         // Fetch pending buildings
         console.log('AdminPage: Fetching pending buildings...', { isAuthenticated, timestamp: new Date().toISOString() });
 
-        // Don't require authentication in development/deployed environment
         const buildingsResponse = await fetch('/api/buildings/pending');
         console.log('AdminPage: Buildings response status:', buildingsResponse.status);
 
@@ -101,14 +100,6 @@ export const AdminPage: React.FC = () => {
           console.error('Failed to fetch buildings:', buildingsResponse.status);
         }
 
-        // Also fetch approved buildings for debugging/stats
-        const approvedResponse = await fetch('/api/buildings/approved/all');
-        if (approvedResponse.ok) {
-          const approvedData = await approvedResponse.json();
-          console.log('Admin: Found approved buildings:', approvedData.length);
-          console.log('Admin: Approved buildings data:', approvedData);
-        }
-
         // Fetch pending reports
         const reportsResponse = await fetch('/api/reports/pending');
         if (reportsResponse.ok) {
@@ -119,12 +110,10 @@ export const AdminPage: React.FC = () => {
           const reportedBuildingsData = await Promise.all(
             reports.map(async (report: any) => {
               try {
-                // Fetch the building details for this report
-                const buildingResponse = await fetch(`/api/buildings/approved/all`);
-                const allBuildings = await buildingResponse.json();
-                const building = allBuildings.find((b: any) => b.id === report.buildingId);
-
-                if (building) {
+                // Fetch the building details for this report from the specific building endpoint
+                const buildingResponse = await fetch(`/api/buildings/${report.buildingId}/details`);
+                if (buildingResponse.ok) {
+                  const building = await buildingResponse.json();
                   return {
                     id: `report-${report.id}`,
                     reportId: report.id,
@@ -203,7 +192,7 @@ export const AdminPage: React.FC = () => {
     };
 
     fetchData();
-  }, []); // Remove dependency on isAuthenticated since we bypass auth for data fetching
+  }, []);
 
   const AdditionCard: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
@@ -331,14 +320,20 @@ export const AdminPage: React.FC = () => {
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
           >
-            <img
-              src={building.photos[currentPhotoIndex]}
-              alt={`Building photo ${currentPhotoIndex + 1}`}
-              className="w-full h-full object-contain cursor-pointer"
-              onClick={handlePhotoClick}
-            />
+            {building.photos && building.photos.length > 0 ? (
+              <img
+                src={building.photos[currentPhotoIndex]}
+                alt={`Building photo ${currentPhotoIndex + 1}`}
+                className="w-full h-full object-contain cursor-pointer"
+                onClick={handlePhotoClick}
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gray-200">
+                <p className="text-gray-500 text-sm">No photos available</p>
+              </div>
+            )}
 
-            {building.photos.length > 1 && (
+            {building.photos && building.photos.length > 1 && (
               <>
                 <button
                   onClick={() => setCurrentPhotoIndex(prev => 
@@ -410,9 +405,9 @@ export const AdminPage: React.FC = () => {
             )}
 
             {/* Admin input fields */}
-            <div className="space-y-3">
+            <div className="space-y-3 pt-2 border-t border-gray-200">
               <div>
-                <Label htmlFor={`residents-${building.id}`} className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
+                <Label htmlFor={`residents-${building.id}`} className="text-sm font-medium text-gray-600">
                   Number of Residents
                 </Label>
                 <Input
@@ -425,15 +420,16 @@ export const AdminPage: React.FC = () => {
                 />
               </div>
               <div>
-                <Label htmlFor={`co2-${building.id}`} className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600">
-                  CO₂ Saved (t)
+                <Label htmlFor={`co2-${building.id}`} className="text-sm font-medium text-gray-600">
+                  CO₂ Saved (tons)
                 </Label>
                 <Input
                   id={`co2-${building.id}`}
                   type="number"
+                  step="0.1"
                   value={co2Saved}
                   onChange={(e) => setCo2Saved(e.target.value)}
-                  placeholder="Enter CO₂ saved in tons"
+                  placeholder="Enter CO₂ saved"
                   className="mt-1"
                 />
               </div>
@@ -450,12 +446,7 @@ export const AdminPage: React.FC = () => {
               </Button>
               <Button
                 onClick={handleApprove}
-                disabled={!residents || !co2Saved || isNaN(parseInt(residents)) || isNaN(parseFloat(co2Saved))}
-                className={`${
-                  !residents || !co2Saved || isNaN(parseInt(residents)) || isNaN(parseFloat(co2Saved))
-                    ? 'bg-gray-300 text-gray-500 cursor-not-allowed hover:bg-gray-300'
-                    : 'bg-green-600 hover:bg-green-700 text-white'
-                }`}
+                className="bg-blue-600 hover:bg-blue-700 text-white"
               >
                 Approve
               </Button>
@@ -465,7 +456,7 @@ export const AdminPage: React.FC = () => {
       </Card>
 
       {/* Enlarged Photo Modal */}
-      {isPhotoEnlarged && building.photos.length > 0 && (
+      {isPhotoEnlarged && building.photos && building.photos.length > 0 && (
         <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[2147483648] p-4">
           <div className="relative w-full h-full flex items-center justify-center">
             {/* Close button */}
@@ -650,14 +641,20 @@ export const AdminPage: React.FC = () => {
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
           >
-            <img
-              src={building.photos[currentPhotoIndex]}
-              alt={`Building photo ${currentPhotoIndex + 1}`}
-              className="w-full h-full object-contain cursor-pointer"
-              onClick={handlePhotoClick}
-            />
+            {building.photos && building.photos.length > 0 ? (
+              <img
+                src={building.photos[currentPhotoIndex]}
+                alt={`Building photo ${currentPhotoIndex + 1}`}
+                className="w-full h-full object-contain cursor-pointer"
+                onClick={handlePhotoClick}
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gray-200">
+                <p className="text-gray-500 text-sm">No photos available</p>
+              </div>
+            )}
 
-            {building.photos.length > 1 && (
+            {building.photos && building.photos.length > 1 && (
               <>
                 <button
                   onClick={() => setCurrentPhotoIndex(prev => 
@@ -761,7 +758,7 @@ export const AdminPage: React.FC = () => {
       </Card>
 
       {/* Enlarged Photo Modal */}
-      {isPhotoEnlarged && building.photos.length > 0 && (
+      {isPhotoEnlarged && building.photos && building.photos.length > 0 && (
         <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[2147483648] p-4">
           <div className="relative w-full h-full flex items-center justify-center">
             {/* Close button */}
@@ -844,24 +841,19 @@ export const AdminPage: React.FC = () => {
     }
   };
 
-  const handleLoginSuccess = () => {
-    setIsAuthenticated(true);
-  };
-
-  // Show loading spinner while checking auth
   if (checkingAuth) {
     return (
       <div className="bg-amber-50 min-h-screen flex items-center justify-center">
-        <div className="text-center py-8 text-gray-500">
-          Checking authentication...
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-900 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Checking authentication...</p>
         </div>
       </div>
     );
   }
 
-  // Show login form if not authenticated
   if (!isAuthenticated) {
-    return <AdminLogin onLoginSuccess={handleLoginSuccess} />;
+    return <AdminLogin onLoginSuccess={() => setIsAuthenticated(true)} />;
   }
 
   return (
@@ -880,35 +872,37 @@ export const AdminPage: React.FC = () => {
           <h1 className="font-['Work_Sans',Helvetica] font-bold text-xl text-black">
             ADMIN PORTAL
           </h1>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleLogout}
-            className="p-2"
-            title="Logout"
-          >
-            <LogOut className="h-5 w-5" />
-          </Button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleLogout}
+              className="p-2"
+            >
+              <LogOut className="h-5 w-5" />
+            </Button>
+          </div>
         </header>
 
-        {/* Tab navigation */}
-        <div className="flex bg-white mx-4 rounded-lg mb-4">
+        {/* Tab Navigation */}
+        <div className="flex bg-amber-50 border-b border-gray-200 mx-4">
           <button
             onClick={() => setActiveTab('additions')}
-            className={`flex-1 py-3 px-4 rounded-lg font-['Work_Sans',Helvetica] font-semibold text-sm transition-colors ${
+            className={`flex-1 py-3 text-center font-medium ${
               activeTab === 'additions'
-                ? 'bg-[#ffbc12] text-black'
-                : 'text-gray-600 hover:text-black'
+                ? 'text-blue-600 border-b-2 border-blue-600'
+                : 'text-gray-500'
             }`}
           >
             Additions ({pendingBuildings.length})
           </button>
           <button
             onClick={() => setActiveTab('reports')}
-            className={`flex-1 py-3 px-4 rounded-lg font-['Work_Sans',Helvetica] font-semibold text-sm transition-colors ${
+            className={`flex-1 py-3 text-center font-medium ${
               activeTab === 'reports'
-                ? 'bg-[#ffbc12] text-black'
-                : 'text-gray-600 hover:text-black'
+                ? 'text-blue-600 border-b-2 border-blue-600'
+                : 'text-gray-500'
             }`}
           >
             Reports ({reportedBuildings.length})
@@ -916,49 +910,52 @@ export const AdminPage: React.FC = () => {
         </div>
 
         {/* Content */}
-        <div className="flex-1 px-4 pb-6">
+        <div className="flex-1 p-4">
           {loading ? (
-            <div className="text-center py-8 text-gray-500">
-              Loading...
-            </div>
-          ) : activeTab === 'additions' ? (
-            <div>
-              <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
-                Pending Additions
-              </h2>
-              {(() => {
-                console.log('Rendering additions tab with pendingBuildings.length:', pendingBuildings.length);
-                console.log('pendingBuildings array:', pendingBuildings);
-                return pendingBuildings.length === 0;
-              })() ? (
-                <div className="text-center py-8 text-gray-500">
-                  No pending additions to review
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {pendingBuildings.map(building => (
-                    <AdditionCard key={building.id} building={building} />
-                  ))}
-                </div>
-              )}
+            <div className="text-center py-8">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 mx-auto"></div>
+              <p className="mt-2 text-gray-600">Loading...</p>
             </div>
           ) : (
-            <div>
-              <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black mb-4">
-                Reported Buildings
-              </h2>
-              {reportedBuildings.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
-                  No reports to review
-                </div>
-              ) : (
+            <>
+              {activeTab === 'additions' && (
                 <div className="space-y-4">
-                  {reportedBuildings.map(building => (
-                    <ReportCard key={building.id} building={building} />
-                  ))}
+                  <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
+                    Pending Additions ({pendingBuildings.length})
+                  </h2>
+                  {pendingBuildings.length === 0 ? (
+                    <div className="text-center py-8">
+                      <p className="text-gray-500">No pending additions to review</p>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center space-y-4">
+                      {pendingBuildings.map((building) => (
+                        <AdditionCard key={building.id} building={building} />
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
+
+              {activeTab === 'reports' && (
+                <div className="space-y-4">
+                  <h2 className="font-['Work_Sans',Helvetica] font-bold text-lg text-black">
+                    Pending Reports ({reportedBuildings.length})
+                  </h2>
+                  {reportedBuildings.length === 0 ? (
+                    <div className="text-center py-8">
+                      <p className="text-gray-500">No reports to review</p>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center space-y-4">
+                      {reportedBuildings.map((building) => (
+                        <ReportCard key={building.id} building={building} />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

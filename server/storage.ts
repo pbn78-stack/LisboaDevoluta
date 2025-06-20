@@ -70,12 +70,11 @@ export const storage = {
     console.log('Storage: Querying for approved buildings...');
     const start = Date.now();
     try {
-      // Select all fields including photos for complete building data
+      // Select only essential fields, exclude photos to reduce response size
       const approvedBuildings = await db.select({
         id: buildings.id,
         address: buildings.address,
         coordinates: buildings.coordinates,
-        photos: buildings.photos,
         submittedAt: buildings.submittedAt,
         estimatedResidents: buildings.estimatedResidents,
         co2Saved: buildings.co2Saved,
