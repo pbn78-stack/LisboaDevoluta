@@ -50,34 +50,76 @@ export const MarkLocationPage: React.FC = () => {
     }
   }, []);
 
-  // Fetch approved buildings to show on map
+  // Fetch approved buildings to show on map with retry logic
   useEffect(() => {
-    console.log('MarkLocationPage: Fetching approved buildings...');
+    let isMounted = true;
+    let retryCount = 0;
+    const maxRetries = 3;
     
-    fetch('/api/buildings/approved/all')
-      .then(response => {
-        if (response.ok) {
-          return response.json();
+    const fetchApprovedBuildings = async () => {
+      try {
+        console.log('MarkLocationPage: Fetching approved buildings...', retryCount > 0 ? `(retry ${retryCount})` : '');
+        
+        const response = await fetch('/api/buildings/approved/all', {
+          headers: {
+            'Cache-Control': 'no-cache'
+          }
+        });
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      })
-      .then(buildings => {
+        
+        const buildings = await response.json();
+        
+        if (!isMounted) return;
+        
         console.log('MarkLocationPage: Received approved buildings:', buildings?.length || 0);
+        
         if (buildings && Array.isArray(buildings)) {
-          const transformed = buildings.map((building: any, index: number) => ({
+          // Validate and transform building data
+          const validBuildings = buildings.filter(building => 
+            building && 
+            building.coordinates && 
+            typeof building.coordinates.lat === 'number' && 
+            typeof building.coordinates.lng === 'number'
+          );
+          
+          const transformed = validBuildings.map((building: any, index: number) => ({
             id: building.id?.toString() || `building_${index}`,
             address: building.address || 'Unknown Address',
-            coordinates: building.coordinates || { lat: 38.7223, lng: -9.1393 },
+            coordinates: {
+              lat: Number(building.coordinates.lat),
+              lng: Number(building.coordinates.lng)
+            },
             submittedAt: building.submittedAt,
             comments: building.comments || ''
           }));
+          
+          console.log('MarkLocationPage: Setting approved buildings data:', transformed.length);
           setApprovedBuildingsData(transformed);
+        } else {
+          console.warn('MarkLocationPage: Invalid buildings data received');
+          setApprovedBuildingsData([]);
         }
-      })
-      .catch(error => {
+      } catch (error) {
         console.error('MarkLocationPage: Error fetching approved buildings:', error);
-        setApprovedBuildingsData([]);
-      });
+        
+        if (retryCount < maxRetries && isMounted) {
+          retryCount++;
+          console.log('MarkLocationPage: Retrying in 2 seconds...');
+          setTimeout(fetchApprovedBuildings, 2000);
+        } else {
+          setApprovedBuildingsData([]);
+        }
+      }
+    };
+
+    fetchApprovedBuildings();
+    
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const handleMarkerClick = async (markerData: any) => {
@@ -117,14 +159,14 @@ export const MarkLocationPage: React.FC = () => {
           console.log('MarkLocationPage: Loaded building photos:', buildingDetails.photos?.length || 0);
           
           // Update the modal data with photos
-          setSelectedBuilding(prev => ({
+          setSelectedBuilding((prev: any) => ({
             ...prev,
             photos: buildingDetails.photos || [],
             isLoadingPhotos: false
           }));
         } else {
           console.error('MarkLocationPage: Failed to load building details');
-          setSelectedBuilding(prev => ({
+          setSelectedBuilding((prev: any) => ({
             ...prev,
             isLoadingPhotos: false
           }));
@@ -132,7 +174,7 @@ export const MarkLocationPage: React.FC = () => {
       }
     } catch (error) {
       console.error('MarkLocationPage: Error loading building details:', error);
-      setSelectedBuilding(prev => prev ? {
+      setSelectedBuilding((prev: any) => prev ? {
         ...prev,
         isLoadingPhotos: false
       } : null);

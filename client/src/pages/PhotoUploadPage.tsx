@@ -38,30 +38,69 @@ export const PhotoUploadPage: React.FC = () => {
   };
 
   const handleCameraCapture = (event: React.ChangeEvent<HTMLInputElement>) => {
+    console.log('Camera capture triggered');
     const files = event.target.files;
-    if (files) {
-      console.log('Camera files captured:', files.length);
-      Array.from(files).forEach(file => {
-        console.log('Processing camera file:', file.name, file.size);
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          if (e.target?.result) {
-            console.log('Camera photo processed successfully');
-            setUploadedPhotos(prev => {
-              const newPhotos = [...prev, e.target!.result as string];
-              console.log('Total photos after camera capture:', newPhotos.length);
-              return newPhotos;
-            });
-          }
-        };
-        reader.onerror = (e) => {
-          console.error('Error reading camera file:', e);
-        };
-        reader.readAsDataURL(file);
-      });
+    
+    if (!files || files.length === 0) {
+      console.log('No files captured from camera');
+      return;
     }
+    
+    console.log('Camera files captured:', files.length);
+    
+    // Process each file
+    Array.from(files).forEach((file, index) => {
+      console.log(`Processing camera file ${index + 1}:`, file.name, 'Size:', file.size);
+      
+      // Validate file
+      if (!file.type.startsWith('image/')) {
+        console.error('Invalid file type:', file.type);
+        return;
+      }
+      
+      if (file.size > 50 * 1024 * 1024) { // 50MB limit
+        console.error('File too large:', file.size);
+        alert('Photo is too large. Please try again.');
+        return;
+      }
+      
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          console.log(`Camera photo ${index + 1} processed successfully`);
+          setUploadedPhotos(prev => {
+            const newPhotos = [...prev, e.target!.result as string];
+            console.log('Total photos after camera capture:', newPhotos.length);
+            return newPhotos;
+          });
+        } else {
+          console.error('Failed to read camera file result');
+        }
+      };
+      
+      reader.onerror = (e) => {
+        console.error('Error reading camera file:', e);
+        alert('Failed to process photo. Please try again.');
+      };
+      
+      reader.onabort = () => {
+        console.error('Camera file reading was aborted');
+      };
+      
+      // Start reading the file
+      try {
+        reader.readAsDataURL(file);
+      } catch (error) {
+        console.error('Error starting file read:', error);
+        alert('Failed to process photo. Please try again.');
+      }
+    });
+    
     // Clear the input value to allow taking another photo
-    event.target.value = '';
+    setTimeout(() => {
+      event.target.value = '';
+    }, 100);
   };
 
   const handleSubmit = async () => {

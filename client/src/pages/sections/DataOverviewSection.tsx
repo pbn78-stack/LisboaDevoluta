@@ -30,18 +30,26 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
 
   // Calculate totals from approved buildings
   const calculatedData = useMemo(() => {
-    console.log('DataOverviewSection: Calculating data from approvedBuildings:', approvedBuildings);
-    console.log('DataOverviewSection: approvedBuildings.length:', approvedBuildings.length);
-    console.log('DataOverviewSection: approvedBuildings array:', JSON.stringify(approvedBuildings, null, 2));
+    if (!Array.isArray(approvedBuildings)) {
+      console.warn('DataOverviewSection: approvedBuildings is not an array:', typeof approvedBuildings);
+      return {
+        markedBuildings: "11",
+        potentialResidents: "0", 
+        co2Saved: "0t"
+      };
+    }
     
-    const totalBuildings = approvedBuildings.length + 11;
+    const baseBuildings = 11; // Base count from original buildings
+    const totalBuildings = approvedBuildings.length + baseBuildings;
+    
     const totalResidents = approvedBuildings.reduce((sum, building) => {
-      console.log('Building residents:', building.residents, 'Type:', typeof building.residents);
-      return sum + (building.residents || 0);
+      const residents = Number(building.residents) || 0;
+      return sum + residents;
     }, 0);
+    
     const totalCo2Saved = approvedBuildings.reduce((sum, building) => {
-      console.log('Building co2Saved:', building.co2Saved, 'Type:', typeof building.co2Saved);
-      return sum + (building.co2Saved || 0);
+      const co2Saved = Number(building.co2Saved) || 0;
+      return sum + co2Saved;
     }, 0);
 
     const result = {
@@ -49,7 +57,7 @@ export const DataOverviewSection = ({ approvedBuildings = [] }: DataOverviewSect
       potentialResidents: totalResidents.toLocaleString(),
       co2Saved: `${totalCo2Saved}t`
     };
-    console.log('DataOverviewSection: Calculated result:', result);
+    
     return result;
   }, [approvedBuildings]);
 

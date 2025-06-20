@@ -99,50 +99,91 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     }
   };
 
-  // Load Google Maps API
+  // Load Google Maps API with better error handling
   useEffect(() => {
-    // If Google Maps is already loaded, initialize immediately
-    if (window.google?.maps) {
-      initializeMap();
-      return;
-    }
-
-    // Check if script is already loading or loaded
-    const existingScript = document.querySelector('script[src*="maps.googleapis.com"]');
-    if (existingScript) {
-      // Wait for existing script to load
-      const checkLoaded = () => {
-        if (window.google?.maps) {
-          initializeMap();
-        } else {
-          setTimeout(checkLoaded, 100);
-        }
-      };
-      checkLoaded();
-      return;
-    }
-
-    // Load the script
-    if (!isLoading) {
-      setIsLoading(true);
-      const script = document.createElement('script');
-      script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=initGoogleMapsCallback`;
-      script.async = true;
-      script.defer = true;
-
-      // Set up callback
-      window.initGoogleMapsCallback = () => {
-        setIsLoading(false);
+    let timeoutId: NodeJS.Timeout;
+    
+    const loadGoogleMaps = () => {
+      // If Google Maps is already loaded, initialize immediately
+      if (window.google?.maps) {
+        console.log('Google Maps already loaded, initializing...');
         initializeMap();
-      };
+        return;
+      }
 
-      script.onerror = () => {
-        console.error('Failed to load Google Maps API');
-        setIsLoading(false);
-      };
+      // Check if script is already loading
+      const existingScript = document.querySelector('script[src*="maps.googleapis.com"]');
+      if (existingScript && !window.google?.maps) {
+        console.log('Google Maps script found but not loaded, waiting...');
+        // Wait for existing script to load with timeout
+        let attempts = 0;
+        const checkLoaded = () => {
+          attempts++;
+          if (window.google?.maps) {
+            console.log('Google Maps loaded after waiting');
+            initializeMap();
+          } else if (attempts < 50) { // 5 seconds max wait
+            setTimeout(checkLoaded, 100);
+          } else {
+            console.error('Timeout waiting for Google Maps to load');
+            // Remove the failed script and try again
+            existingScript.remove();
+            loadGoogleMaps();
+          }
+        };
+        checkLoaded();
+        return;
+      }
 
-      document.head.appendChild(script);
-    }
+      // Load the script if not already loading
+      if (!isLoading && !existingScript) {
+        console.log('Loading Google Maps script...');
+        setIsLoading(true);
+        
+        // Create a unique callback name to avoid conflicts
+        const callbackName = `initGoogleMapsCallback_${Date.now()}`;
+        
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=${callbackName}`;
+        script.async = true;
+        script.defer = true;
+
+        // Set up callback
+        (window as any)[callbackName] = () => {
+          console.log('Google Maps API loaded successfully');
+          setIsLoading(false);
+          delete (window as any)[callbackName]; // Clean up
+          initializeMap();
+        };
+
+        script.onerror = () => {
+          console.error('Failed to load Google Maps API');
+          setIsLoading(false);
+          delete (window as any)[callbackName]; // Clean up
+          script.remove();
+        };
+
+        // Set timeout as fallback
+        timeoutId = setTimeout(() => {
+          if (isLoading) {
+            console.error('Google Maps loading timeout');
+            setIsLoading(false);
+            script.remove();
+            delete (window as any)[callbackName];
+          }
+        }, 10000);
+
+        document.head.appendChild(script);
+      }
+    };
+
+    loadGoogleMaps();
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+    };
   }, []);
 
   // Update map center when user location changes
@@ -152,36 +193,72 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     }
   }, [userLocation]);
 
-  // Handle building markers
+  // Handle building markers with performance optimization
   useEffect(() => {
-    if (!mapInstanceRef.current || !isLoaded || !window.google?.maps) return;
+    if (!mapInstanceRef.current || !isLoaded || !window.google?.maps) {
+      console.log('GoogleMap: Skipping markers - map not ready');
+      return;
+    }
+
+    console.log('GoogleMap: Processing markers:', markers.length);
 
     // Clear existing building markers
-    markersRef.current.forEach(marker => marker.setMap(null));
+    markersRef.current.forEach(marker => {
+      try {
+        marker.setMap(null);
+      } catch (error) {
+        console.warn('Error clearing marker:', error);
+      }
+    });
     markersRef.current = [];
 
-    // Add new markers
-    markers.forEach((marker) => {
-      const googleMarker = new window.google.maps.Marker({
-        position: { lat: marker.lat, lng: marker.lng },
-        map: mapInstanceRef.current,
-        title: marker.title,
-        icon: {
-          url: '/figmaAssets/map-pin-6.png',
-          scaledSize: new window.google.maps.Size(53, 53)
+    // Process markers in batches to avoid blocking UI
+    const batchSize = 10;
+    let currentBatch = 0;
+    
+    const processBatch = () => {
+      const startIndex = currentBatch * batchSize;
+      const endIndex = Math.min(startIndex + batchSize, markers.length);
+      
+      for (let i = startIndex; i < endIndex; i++) {
+        const marker = markers[i];
+        try {
+          const googleMarker = new window.google.maps.Marker({
+            position: { lat: marker.lat, lng: marker.lng },
+            map: mapInstanceRef.current,
+            title: marker.title,
+            icon: {
+              url: '/figmaAssets/map-pin-6.png',
+              scaledSize: new window.google.maps.Size(53, 53)
+            }
+          });
+
+          // Add click listener
+          if (marker.buildingId && onMarkerClick) {
+            googleMarker.addListener('click', (event: any) => {
+              onMarkerClick(marker);
+              event.stop?.();
+            });
+          }
+
+          markersRef.current.push(googleMarker);
+        } catch (error) {
+          console.error('Error creating marker:', error);
         }
-      });
-
-      // Add click listener
-      if (marker.buildingId && onMarkerClick) {
-        googleMarker.addListener('click', (event: any) => {
-          onMarkerClick(marker);
-          event.stop?.();
-        });
       }
+      
+      currentBatch++;
+      if (endIndex < markers.length) {
+        // Process next batch
+        setTimeout(processBatch, 50);
+      } else {
+        console.log('GoogleMap: All markers processed successfully');
+      }
+    };
 
-      markersRef.current.push(googleMarker);
-    });
+    if (markers.length > 0) {
+      processBatch();
+    }
   }, [markers, onMarkerClick, isLoaded]);
 
   // Handle selected location marker
