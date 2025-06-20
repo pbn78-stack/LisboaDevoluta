@@ -47,7 +47,6 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
   const markersRef = useRef<any[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Initialize map once Google Maps API is loaded
   const initializeMap = () => {
@@ -312,72 +311,17 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
     }
   }, [userLocation, isLoaded]);
 
-  const toggleFullscreen = () => {
-    setIsFullscreen(!isFullscreen);
-  };
-
-  const handleFullscreenClose = () => {
-    setIsFullscreen(false);
-  };
-
   return (
-    <>
-      <div className="relative w-full h-full">
-        <div ref={mapRef} className="w-full h-full" />
-        
-        {/* Fullscreen button */}
-        <button
-          onClick={toggleFullscreen}
-          className="absolute top-2 right-2 bg-white hover:bg-gray-50 border border-gray-300 rounded-md p-2 shadow-sm z-10"
-          title="Toggle fullscreen"
-        >
-          <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-          </svg>
-        </button>
-
-        {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-            <div className="flex flex-col items-center gap-2">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
-              <span className="text-sm text-gray-600">Loading map...</span>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Fullscreen Modal */}
-      {isFullscreen && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[2147483647]">
-          <div className="relative w-full h-full">
-            {/* Close button */}
-            <button
-              onClick={handleFullscreenClose}
-              className="absolute top-4 right-4 bg-white hover:bg-gray-50 border border-gray-300 rounded-md p-2 shadow-sm z-10"
-              title="Exit fullscreen"
-            >
-              <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-
-            {/* Fullscreen map */}
-            <div className="w-full h-full">
-              <GoogleMap
-                center={center}
-                zoom={zoom}
-                markers={markers}
-                onMarkerClick={onMarkerClick}
-                onClick={onClick}
-                selectedLocation={selectedLocation}
-                showCenterPin={showCenterPin}
-                onCenterChange={onCenterChange}
-                userLocation={userLocation}
-              />
-            </div>
+    <div className="relative w-full h-full">
+      <div ref={mapRef} className="w-full h-full" />
+      {isLoading && (
+        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+          <div className="flex flex-col items-center gap-2">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
+            <span className="text-sm text-gray-600">Loading map...</span>
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };
