@@ -89,7 +89,7 @@ export const DataOverviewSection = ({ approvedBuildings = [], isDesktopVertical 
 
   return (
     <TooltipProvider>
-      <section className={`flex flex-col items-start gap-2.5 ${isDesktopVertical ? 'pb-0' : 'pb-8'}`}>
+      <section className={`flex flex-col items-start gap-2.5 ${isDesktopVertical ? 'pb-0 w-[111px]' : 'pb-8'}`}>
         <div className={`${isDesktopVertical ? 'flex flex-col gap-4 w-full' : 'flex w-full justify-between gap-4'}`}>
           {overviewData.map((item, index) => (
             index === 0 ? (

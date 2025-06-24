@@ -43,7 +43,7 @@ export const AutoLayout = (): JSX.Element => {
   // Load approved buildings from API
   useEffect(() => {
     console.log('AutoLayout: Component mounted, starting fetch...');
-    
+
     fetch('/api/buildings/approved/all')
       .then(response => {
         console.log('AutoLayout: Got response:', response.status, response.statusText);
@@ -64,10 +64,10 @@ export const AutoLayout = (): JSX.Element => {
         console.log('AutoLayout: Buildings type:', typeof buildings);
         console.log('AutoLayout: Buildings is array:', Array.isArray(buildings));
         console.log('AutoLayout: Buildings length:', buildings?.length);
-        
+
         if (buildings && Array.isArray(buildings) && buildings.length > 0) {
           console.log('AutoLayout: Processing', buildings.length, 'buildings');
-          
+
           const transformed = buildings.map((building: any, index: number) => {
             console.log(`AutoLayout: Processing building ${index + 1}:`, building);
             const result = {
@@ -83,7 +83,7 @@ export const AutoLayout = (): JSX.Element => {
             console.log(`AutoLayout: Transformed building ${index + 1}:`, result);
             return result;
           });
-          
+
           console.log('AutoLayout: Final transformed array:', transformed);
           console.log('AutoLayout: About to call setApprovedBuildingData with:', transformed.length, 'items');
           setApprovedBuildingData(transformed);
@@ -116,10 +116,10 @@ export const AutoLayout = (): JSX.Element => {
   const handleMarkerClick = async (markerData: any) => {
     try {
       console.log('AutoLayout: Loading building details for ID:', markerData.buildingId);
-      
+
       // Find basic building data from approved buildings
       const basicBuilding = approvedBuildingData.find(building => building.id === markerData.buildingId);
-      
+
       if (basicBuilding) {
         // Show modal immediately with basic data
         const modalData = {
@@ -139,16 +139,16 @@ export const AutoLayout = (): JSX.Element => {
           coordinates: basicBuilding.coordinates,
           isLoadingPhotos: true // Flag to show loading state
         };
-        
+
         setSelectedBuilding(modalData);
         setIsModalOpen(true);
-        
+
         // Load photos asynchronously
         const response = await fetch(`/api/buildings/${markerData.buildingId}/details`);
         if (response.ok) {
           const buildingDetails = await response.json();
           console.log('AutoLayout: Loaded building photos:', buildingDetails.photos?.length || 0);
-          
+
           // Update modal with photos
           setSelectedBuilding(prev => prev ? {
             ...prev,
@@ -228,9 +228,9 @@ export const AutoLayout = (): JSX.Element => {
             </div>
 
             {/* Desktop layout: Data cards on left, map on right */}
-            <div className="hidden lg:flex gap-4 items-start">
-              {/* Data cards - left side, vertical layout with constrained width */}
-              <div className="flex-shrink-0 w-[342px]">
+            <div className="hidden lg:flex gap-2 items-start">
+              {/* Data cards - left side, vertical layout with auto width */}
+              <div className="flex-shrink-0">
                 <DataOverviewSection approvedBuildings={approvedBuildingData} isDesktopVertical={true} />
               </div>
 
