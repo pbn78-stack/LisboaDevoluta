@@ -10,19 +10,19 @@ export const HowToSpotARuin = (): JSX.Element => {
   const ruinCriteriaItems = [
     {
       textKey: "ruin.criteria.boarded",
-      icon: "/figmaAssets/frame-1.svg"
+      icon: "/figmaAssets/door.png"
     },
     {
       textKey: "ruin.criteria.no.warning", 
-      icon: "/figmaAssets/frame.svg"
+      icon: "/figmaAssets/warning.png"
     },
     {
       textKey: "ruin.criteria.one.wall",
-      icon: "/figmaAssets/frame-1.svg"
+      icon: "/figmaAssets/ph_wall.png"
     },
     {
       textKey: "ruin.criteria.no.residents",
-      icon: "/figmaAssets/frame.svg"
+      icon: "/figmaAssets/ghost.png"
     }
   ];
 
