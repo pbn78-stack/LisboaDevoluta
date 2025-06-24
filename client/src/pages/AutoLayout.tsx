@@ -228,7 +228,7 @@ export const AutoLayout = (): JSX.Element => {
             </div>
 
             {/* Desktop layout: Data cards on left, map on right */}
-            <div className="hidden lg:flex gap-6 items-start">
+            <div className="hidden lg:flex gap-4 items-start">
               {/* Data cards - left side, vertical layout with constrained width */}
               <div className="flex-shrink-0 w-[342px]">
                 <DataOverviewSection approvedBuildings={approvedBuildingData} isDesktopVertical={true} />
