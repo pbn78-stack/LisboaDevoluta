@@ -228,7 +228,7 @@ const translations: Record<Language, Record<string, string>> = {
     'partners.just.change': 'JUST A CHANGE',
 
     // Contribute button
-    'contribute.button': 'CONTRIBUTE RUIN',
+    'contribute.button': 'MARK A RUIN',
 
     // Submit building page
     'submit.title': 'SUBMIT BUILDING',
