@@ -11,33 +11,114 @@ export const PhotoUploadPage: React.FC = () => {
   const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);
+  const [isProcessingPhoto, setIsProcessingPhoto] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
+  const objectUrlsRef = useRef<Set<string>>(new Set());
   const { t } = useLanguage();
 
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files;
-    if (files) {
-      console.log('Gallery files selected:', files.length);
-      Array.from(files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          if (e.target?.result) {
-            console.log('Gallery photo processed successfully');
-            setUploadedPhotos(prev => [...prev, e.target!.result as string]);
-          }
-        };
-        reader.onerror = (e) => {
-          console.error('Error reading gallery file:', e);
-        };
-        reader.readAsDataURL(file);
+  // Cleanup object URLs on unmount to prevent memory leaks
+  useEffect(() => {
+    return () => {
+      objectUrlsRef.current.forEach(url => {
+        try {
+          URL.revokeObjectURL(url);
+        } catch (error) {
+          console.warn('Failed to revoke object URL:', error);
+        }
       });
-    }
-    // Clear the input value to allow selecting the same file again
-    event.target.value = '';
+      objectUrlsRef.current.clear();
+    };
+  }, []);
+
+  const processImageFile = async (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      // Validate file type
+      if (!file.type.startsWith('image/')) {
+        reject(new Error(`Invalid file type: ${file.type}. Please select an image file.`));
+        return;
+      }
+
+      // Check file size (50MB limit)
+      if (file.size > 50 * 1024 * 1024) {
+        reject(new Error(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Maximum size is 50MB.`));
+        return;
+      }
+
+      // Check available memory
+      if (navigator.deviceMemory && navigator.deviceMemory < 2) {
+        console.warn('Low device memory detected, processing smaller images');
+      }
+
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          const dataUrl = e.target.result as string;
+          console.log(`Image processed successfully: ${file.name}, Size: ${(file.size / 1024).toFixed(1)}KB`);
+          resolve(dataUrl);
+        } else {
+          reject(new Error('Failed to read file result'));
+        }
+      };
+      
+      reader.onerror = () => {
+        reject(new Error(`Failed to read file: ${file.name}`));
+      };
+      
+      reader.onabort = () => {
+        reject(new Error(`File reading was aborted: ${file.name}`));
+      };
+      
+      // Start reading the file
+      try {
+        reader.readAsDataURL(file);
+      } catch (error) {
+        reject(new Error(`Error starting file read: ${error}`));
+      }
+    });
   };
 
-  const handleCameraCapture = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (!files || files.length === 0) {
+      console.log('No gallery files selected');
+      return;
+    }
+
+    setIsProcessingPhoto(true);
+    console.log('Gallery files selected:', files.length);
+
+    try {
+      const fileArray = Array.from(files);
+      const processedPhotos: string[] = [];
+
+      // Process files sequentially to avoid memory issues
+      for (const file of fileArray) {
+        try {
+          const dataUrl = await processImageFile(file);
+          processedPhotos.push(dataUrl);
+        } catch (error) {
+          console.error('Error processing gallery file:', error);
+          alert(error instanceof Error ? error.message : 'Failed to process image. Please try again.');
+        }
+      }
+
+      if (processedPhotos.length > 0) {
+        setUploadedPhotos(prev => [...prev, ...processedPhotos]);
+        console.log(`Successfully processed ${processedPhotos.length} gallery photos`);
+      }
+    } catch (error) {
+      console.error('Unexpected error in file upload:', error);
+      alert('Failed to process images. Please try again.');
+    } finally {
+      setIsProcessingPhoto(false);
+      // Clear the input value to allow selecting the same files again
+      event.target.value = '';
+    }
+  };
+
+  const handleCameraCapture = async (event: React.ChangeEvent<HTMLInputElement>) => {
     console.log('Camera capture triggered');
     const files = event.target.files;
     
@@ -46,61 +127,71 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
     
+    setIsProcessingPhoto(true);
     console.log('Camera files captured:', files.length);
     
-    // Process each file
-    Array.from(files).forEach((file, index) => {
-      console.log(`Processing camera file ${index + 1}:`, file.name, 'Size:', file.size);
-      
-      // Validate file
-      if (!file.type.startsWith('image/')) {
-        console.error('Invalid file type:', file.type);
-        return;
-      }
-      
-      if (file.size > 50 * 1024 * 1024) { // 50MB limit
-        console.error('File too large:', file.size);
-        alert('Photo is too large. Please try again.');
-        return;
-      }
-      
-      const reader = new FileReader();
-      
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          console.log(`Camera photo ${index + 1} processed successfully`);
-          setUploadedPhotos(prev => {
-            const newPhotos = [...prev, e.target!.result as string];
-            console.log('Total photos after camera capture:', newPhotos.length);
-            return newPhotos;
-          });
-        } else {
-          console.error('Failed to read camera file result');
+    try {
+      const fileArray = Array.from(files);
+      const processedPhotos: string[] = [];
+
+      // Process camera files sequentially with full error handling
+      for (let i = 0; i < fileArray.length; i++) {
+        const file = fileArray[i];
+        console.log(`Processing camera file ${i + 1}:`, file.name, 'Size:', file.size);
+        
+        try {
+          // Use the same robust processing function
+          const dataUrl = await processImageFile(file);
+          processedPhotos.push(dataUrl);
+          console.log(`Camera photo ${i + 1} processed successfully`);
+        } catch (error) {
+          console.error(`Error processing camera file ${i + 1}:`, error);
+          alert(error instanceof Error ? error.message : 'Failed to process camera photo. Please try again.');
+          // Continue processing other files if multiple were selected
+          continue;
         }
-      };
-      
-      reader.onerror = (e) => {
-        console.error('Error reading camera file:', e);
-        alert('Failed to process photo. Please try again.');
-      };
-      
-      reader.onabort = () => {
-        console.error('Camera file reading was aborted');
-      };
-      
-      // Start reading the file
-      try {
-        reader.readAsDataURL(file);
-      } catch (error) {
-        console.error('Error starting file read:', error);
-        alert('Failed to process photo. Please try again.');
       }
+
+      // Update state with all successfully processed photos
+      if (processedPhotos.length > 0) {
+        setUploadedPhotos(prev => {
+          const newPhotos = [...prev, ...processedPhotos];
+          console.log('Total photos after camera capture:', newPhotos.length);
+          return newPhotos;
+        });
+        console.log(`Successfully processed ${processedPhotos.length} camera photos`);
+      }
+    } catch (error) {
+      console.error('Unexpected error in camera capture:', error);
+      alert('Failed to process camera photos. Please try again.');
+    } finally {
+      setIsProcessingPhoto(false);
+      // Clear the input value to allow taking another photo
+      setTimeout(() => {
+        if (event.target) {
+          event.target.value = '';
+        }
+      }, 100);
+    }
+  };
+
+  const removePhoto = (index: number) => {
+    setUploadedPhotos(prev => {
+      const newPhotos = [...prev];
+      const removedPhoto = newPhotos.splice(index, 1)[0];
+      
+      // Clean up object URL if it's a blob URL to prevent memory leaks
+      if (removedPhoto && removedPhoto.startsWith('blob:')) {
+        try {
+          URL.revokeObjectURL(removedPhoto);
+          objectUrlsRef.current.delete(removedPhoto);
+        } catch (error) {
+          console.warn('Failed to revoke object URL:', error);
+        }
+      }
+      
+      return newPhotos;
     });
-    
-    // Clear the input value to allow taking another photo
-    setTimeout(() => {
-      event.target.value = '';
-    }, 100);
   };
 
   const handleSubmit = async () => {
@@ -110,11 +201,17 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
 
+    // Prevent submission while processing photos
+    if (isProcessingPhoto) {
+      alert('Please wait for photos to finish processing before submitting.');
+      return;
+    }
+
     // Set loading state
     setIsUploading(true);
 
     try {
-      console.log('Photos uploaded:', uploadedPhotos);
+      console.log('Photos uploaded:', uploadedPhotos.length);
       console.log('Comments:', comments);
 
       // Get location data from localStorage (set by MarkLocationPage)
@@ -123,6 +220,7 @@ export const PhotoUploadPage: React.FC = () => {
 
       if (!selectedLocation) {
         alert('Location data missing. Please go back and select a location.');
+        setIsUploading(false);
         return;
       }
 
@@ -136,7 +234,7 @@ export const PhotoUploadPage: React.FC = () => {
         comments: comments || undefined,
       };
 
-      console.log('Submitting building data:', buildingData);
+      console.log('Submitting building data with', uploadedPhotos.length, 'photos');
 
       const response = await fetch('/api/buildings', {
         method: 'POST',
@@ -149,6 +247,18 @@ export const PhotoUploadPage: React.FC = () => {
       if (response.ok) {
         const result = await response.json();
         console.log('Building submitted successfully:', result);
+
+        // Clean up object URLs before navigation
+        uploadedPhotos.forEach(photo => {
+          if (photo.startsWith('blob:')) {
+            try {
+              URL.revokeObjectURL(photo);
+            } catch (error) {
+              console.warn('Failed to revoke object URL during cleanup:', error);
+            }
+          }
+        });
+        objectUrlsRef.current.clear();
 
         // Clear localStorage
         localStorage.removeItem('selectedLocation');
@@ -201,25 +311,47 @@ export const PhotoUploadPage: React.FC = () => {
               {/* Take a photo option */}
               <div 
                 onClick={() => {
+                  if (isProcessingPhoto) {
+                    alert('Please wait for the current photo to finish processing.');
+                    return;
+                  }
                   console.log('Camera button clicked');
                   cameraInputRef.current?.click();
                 }}
-                className="border-2 border-dashed border-gray-300 rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer hover:border-gray-400 transition-colors"
+                className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
+                  isProcessingPhoto 
+                    ? 'border-gray-200 cursor-not-allowed opacity-50' 
+                    : 'border-gray-300 hover:border-gray-400'
+                }`}
               >
-                <Camera className="h-8 w-8 text-gray-400 mb-2" />
-                <span className="font-['Work_Sans',Helvetica] text-gray-500 text-sm text-center">
-                  {t('photo.take')}
+                <Camera className={`h-8 w-8 mb-2 ${isProcessingPhoto ? 'text-gray-300' : 'text-gray-400'}`} />
+                <span className={`font-['Work_Sans',Helvetica] text-sm text-center ${
+                  isProcessingPhoto ? 'text-gray-300' : 'text-gray-500'
+                }`}>
+                  {isProcessingPhoto ? 'Processing...' : t('photo.take')}
                 </span>
               </div>
 
               {/* Add photo from gallery option */}
               <div 
-                onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-gray-300 rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer hover:border-gray-400 transition-colors"
+                onClick={() => {
+                  if (isProcessingPhoto) {
+                    alert('Please wait for the current photo to finish processing.');
+                    return;
+                  }
+                  fileInputRef.current?.click();
+                }}
+                className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
+                  isProcessingPhoto 
+                    ? 'border-gray-200 cursor-not-allowed opacity-50' 
+                    : 'border-gray-300 hover:border-gray-400'
+                }`}
               >
-                <Plus className="h-8 w-8 text-gray-400 mb-2" />
-                <span className="font-['Work_Sans',Helvetica] text-gray-500 text-sm text-center">
-                  {t('photo.gallery')}
+                <Plus className={`h-8 w-8 mb-2 ${isProcessingPhoto ? 'text-gray-300' : 'text-gray-400'}`} />
+                <span className={`font-['Work_Sans',Helvetica] text-sm text-center ${
+                  isProcessingPhoto ? 'text-gray-300' : 'text-gray-500'
+                }`}>
+                  {isProcessingPhoto ? 'Processing...' : t('photo.gallery')}
                 </span>
               </div>
             </div>
@@ -235,9 +367,7 @@ export const PhotoUploadPage: React.FC = () => {
                       className="w-full h-24 object-cover rounded-lg border border-gray-200"
                     />
                     <Button
-                      onClick={() => {
-                        setUploadedPhotos(prev => prev.filter((_, i) => i !== index));
-                      }}
+                      onClick={() => removePhoto(index)}
                       className="absolute -top-2 -right-2 h-6 w-6 p-0 bg-red-500 hover:bg-red-600 text-white rounded-full"
                     >
                       <X className="h-3 w-3" />
@@ -273,14 +403,21 @@ export const PhotoUploadPage: React.FC = () => {
         <div className="p-4">
           <Button
             onClick={handleSubmit}
-            disabled={uploadedPhotos.length === 0 || isUploading}
+            disabled={uploadedPhotos.length === 0 || isUploading || isProcessingPhoto}
             className={`w-full h-16 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg ${
-              uploadedPhotos.length === 0 || isUploading
+              uploadedPhotos.length === 0 || isUploading || isProcessingPhoto
                 ? 'bg-gray-300 text-gray-500 cursor-not-allowed hover:bg-gray-300' 
                 : 'bg-[#ffbc12] hover:bg-[#e6a610] text-black'
             }`}
           >
-            {isUploading ? t('photo.uploading') : uploadedPhotos.length === 0 ? t('photo.upload.required') : t('photo.submit')}
+            {isProcessingPhoto 
+              ? 'Processing photos...' 
+              : isUploading 
+                ? t('photo.uploading') 
+                : uploadedPhotos.length === 0 
+                  ? t('photo.upload.required') 
+                  : t('photo.submit')
+            }
           </Button>
         </div>
 
@@ -299,6 +436,7 @@ export const PhotoUploadPage: React.FC = () => {
           accept="image/*"
           capture="environment"
           onChange={handleCameraCapture}
+          disabled={isProcessingPhoto}
           className="hidden"
         />
       </div>
