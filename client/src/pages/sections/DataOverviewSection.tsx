@@ -96,7 +96,7 @@ export const DataOverviewSection = ({ approvedBuildings = [], isDesktopVertical 
               <Tooltip key={item.id} open={showTooltip}>
                 <TooltipTrigger asChild>
                   <Card
-                    className={`flex flex-col ${isDesktopVertical ? 'w-full h-[190px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
+                    className={`flex flex-col ${isDesktopVertical ? 'w-[111px] h-[190px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
                     onClick={() => setShowTooltip(!showTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">
@@ -144,7 +144,7 @@ export const DataOverviewSection = ({ approvedBuildings = [], isDesktopVertical 
               <Tooltip key={item.id} open={showSecondTooltip}>
                 <TooltipTrigger asChild>
                   <Card
-                    className={`flex flex-col ${isDesktopVertical ? 'w-full h-[190px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
+                    className={`flex flex-col ${isDesktopVertical ? 'w-[111px] h-[190px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
                     onClick={() => setShowSecondTooltip(!showSecondTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">
@@ -192,7 +192,7 @@ export const DataOverviewSection = ({ approvedBuildings = [], isDesktopVertical 
               <Tooltip key={item.id} open={showThirdTooltip}>
                 <TooltipTrigger asChild>
                   <Card
-                    className={`flex flex-col ${isDesktopVertical ? 'w-full h-[190px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
+                    className={`flex flex-col ${isDesktopVertical ? 'w-[111px] h-[190px]' : 'w-[111px] h-[166px]'} items-center border-[1.5px] border-[#00000033] rounded-lg bg-white cursor-pointer`}
                     onClick={() => setShowThirdTooltip(!showThirdTooltip)}
                   >
                     <CardContent className="flex flex-col items-center h-full p-0 pt-3">
