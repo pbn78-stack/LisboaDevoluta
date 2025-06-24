@@ -56,7 +56,7 @@ const translations: Record<Language, Record<string, string>> = {
     'data.tooltip.co2.dismiss': 'Ok, entendi!',
 
     // Ruin criteria section
-    'ruin.criteria.title': 'O que pode ser considerado uma devoluta?',
+    'ruin.criteria.title': 'O que pode ser considerado um edifício devoluto?',
     'ruin.criteria.boarded': 'Janelas e portas tapadas',
     'ruin.criteria.no.warning': 'Sem aviso de construção',
     'ruin.criteria.one.wall': 'Às vezes apenas uma parede de pé',
