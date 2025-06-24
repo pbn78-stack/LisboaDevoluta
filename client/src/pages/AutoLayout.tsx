@@ -5,6 +5,7 @@ import { ImportanceSection } from "./sections/ImportanceSection";
 import { DataOverviewSection } from "./sections/DataOverviewSection";
 import { MapSection } from "./sections/MapSection";
 import { ContactSection } from "./sections/ContactSection";
+import { HowToSpotARuin } from "./sections/HowToSpotARuin";
 import { SuccessModal } from "../components/SuccessModal";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -247,6 +248,10 @@ export const AutoLayout = (): JSX.Element => {
           </section>
 
           <MapSection />
+          
+          {/* How to spot a ruin section */}
+          <HowToSpotARuin />
+
           {/* Contact Us Section */}
           <section className="flex flex-col items-center gap-6 pt-12 pb-6 px-6 w-full">
             <div className="flex flex-col items-center gap-6 max-w-[342px] md:max-w-md lg:max-w-[60ch] w-full">
