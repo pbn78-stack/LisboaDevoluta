@@ -27,7 +27,7 @@ export const HowToSpotARuin = (): JSX.Element => {
   ];
 
   return (
-    <section className="flex flex-col w-full py-8 px-6 gap-6">
+    <section className="flex flex-col w-full py-8 px-6 gap-6 pt-[0px] pb-[0px]">
       <Card className="w-full rounded-2xl bg-white border-none shadow-sm">
         <CardContent className="flex flex-col gap-6 p-6 py-8">
           <h2 className="font-['Work_Sans',Helvetica] font-bold text-xl tracking-[0.12px] leading-[27px] text-black">
