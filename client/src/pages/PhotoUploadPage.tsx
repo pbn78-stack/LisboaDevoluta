@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Camera, X, Plus } from "lucide-react";
@@ -148,12 +148,20 @@ export const PhotoUploadPage: React.FC = () => {
     
     if (!files || files.length === 0) {
       console.log('No files captured from camera');
+      resetCameraInput();
       return;
     }
     
-    // Immediately clear the input to prevent conflicts
+    // Immediately clear the input and copy files to prevent conflicts
     const fileArray = Array.from(files);
     input.value = '';
+    
+    // Set processing timeout to prevent indefinite loading
+    processingTimeoutRef.current = setTimeout(() => {
+      console.warn('Photo processing timeout - resetting state');
+      resetCameraInput();
+      alert('Photo processing took too long. Please try again.');
+    }, 30000); // 30 second timeout
     
     setIsProcessingPhoto(true);
     console.log('Camera files captured:', fileArray.length);
@@ -173,12 +181,13 @@ export const PhotoUploadPage: React.FC = () => {
         try {
           const dataUrl = await processImageFile(file);
           processedPhotos.push(dataUrl);
-          console.log(`✅ Camera photo ${i + 1} processed successfully`);
+          console.log(`Camera photo ${i + 1} processed successfully`);
         } catch (error) {
-          console.error(`❌ Error processing camera file ${i + 1}:`, error);
+          console.error(`Error processing camera file ${i + 1}:`, error);
           const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
           console.error('Full error details:', errorMessage);
-          // Don't show alert for every single photo failure to avoid disrupting UX
+          
+          // Only show alert for single photo failures
           if (fileArray.length === 1) {
             alert(`Failed to process camera photo: ${errorMessage}`);
           }
@@ -190,26 +199,31 @@ export const PhotoUploadPage: React.FC = () => {
       if (processedPhotos.length > 0) {
         setUploadedPhotos(prev => {
           const newPhotos = [...prev, ...processedPhotos];
-          console.log(`✅ Total photos after camera capture: ${newPhotos.length} (added ${processedPhotos.length})`);
+          console.log(`Total photos after camera capture: ${newPhotos.length} (added ${processedPhotos.length})`);
           return newPhotos;
         });
         
-        // Show success feedback
-        if (processedPhotos.length === 1) {
-          console.log('✅ Camera photo saved successfully');
-        } else {
-          console.log(`✅ ${processedPhotos.length} camera photos saved successfully`);
-        }
+        console.log(`${processedPhotos.length} camera photo${processedPhotos.length === 1 ? '' : 's'} saved successfully`);
       } else {
-        console.warn('⚠️ No photos were successfully processed from camera');
+        console.warn('No photos were successfully processed from camera');
         alert('Failed to process camera photos. Please try again.');
       }
     } catch (error) {
-      console.error('💥 Unexpected error in camera capture:', error);
+      console.error('Unexpected error in camera capture:', error);
       alert('An unexpected error occurred. Please try taking the photo again.');
     } finally {
-      setIsProcessingPhoto(false);
-      console.log('🔄 Camera capture process completed');
+      // Clear timeout and reset state
+      if (processingTimeoutRef.current) {
+        clearTimeout(processingTimeoutRef.current);
+        processingTimeoutRef.current = null;
+      }
+      
+      // Reset camera input to ensure fresh state for next photo
+      setTimeout(() => {
+        resetCameraInput();
+      }, 100);
+      
+      console.log('Camera capture process completed');
     }
   };
 
@@ -495,7 +509,7 @@ export const PhotoUploadPage: React.FC = () => {
           onChange={handleCameraCapture}
           disabled={isProcessingPhoto}
           className="hidden"
-          key={`camera-${uploadedPhotos.length}`}
+          key={`camera-${cameraInputKey}`}
         />
       </div>
     </div>
