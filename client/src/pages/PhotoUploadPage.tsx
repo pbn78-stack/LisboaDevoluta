@@ -12,14 +12,22 @@ export const PhotoUploadPage: React.FC = () => {
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [isProcessingPhoto, setIsProcessingPhoto] = useState<boolean>(false);
+  const [cameraInputKey, setCameraInputKey] = useState<number>(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const objectUrlsRef = useRef<Set<string>>(new Set());
+  const processingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { t } = useLanguage();
 
-  // Cleanup object URLs on unmount to prevent memory leaks
+  // Cleanup object URLs on unmount and clear processing timeout
   useEffect(() => {
     return () => {
+      // Clear any pending timeouts
+      if (processingTimeoutRef.current) {
+        clearTimeout(processingTimeoutRef.current);
+      }
+      
+      // Cleanup object URLs
       objectUrlsRef.current.forEach(url => {
         try {
           URL.revokeObjectURL(url);
@@ -29,6 +37,16 @@ export const PhotoUploadPage: React.FC = () => {
       });
       objectUrlsRef.current.clear();
     };
+  }, []);
+
+  // Reset camera input after each photo to prevent conflicts
+  const resetCameraInput = useCallback(() => {
+    setCameraInputKey(prev => prev + 1);
+    setIsProcessingPhoto(false);
+    if (processingTimeoutRef.current) {
+      clearTimeout(processingTimeoutRef.current);
+      processingTimeoutRef.current = null;
+    }
   }, []);
 
   const processImageFile = async (file: File): Promise<string> => {
@@ -45,9 +63,14 @@ export const PhotoUploadPage: React.FC = () => {
         return;
       }
 
-      // Check available memory
-      if (navigator.deviceMemory && navigator.deviceMemory < 2) {
-        console.warn('Low device memory detected, processing smaller images');
+      // Check available memory (optional feature for performance optimization)
+      try {
+        const nav = navigator as any;
+        if (nav.deviceMemory && nav.deviceMemory < 2) {
+          console.warn('Low device memory detected, processing smaller images');
+        }
+      } catch (e) {
+        // deviceMemory not supported, continue normally
       }
 
       const reader = new FileReader();
@@ -120,58 +143,73 @@ export const PhotoUploadPage: React.FC = () => {
 
   const handleCameraCapture = async (event: React.ChangeEvent<HTMLInputElement>) => {
     console.log('Camera capture triggered');
-    const files = event.target.files;
+    const input = event.target;
+    const files = input.files;
     
     if (!files || files.length === 0) {
       console.log('No files captured from camera');
       return;
     }
     
+    // Immediately clear the input to prevent conflicts
+    const fileArray = Array.from(files);
+    input.value = '';
+    
     setIsProcessingPhoto(true);
-    console.log('Camera files captured:', files.length);
+    console.log('Camera files captured:', fileArray.length);
     
     try {
-      const fileArray = Array.from(files);
       const processedPhotos: string[] = [];
 
-      // Process camera files sequentially with full error handling
+      // Process camera files sequentially with enhanced error handling
       for (let i = 0; i < fileArray.length; i++) {
         const file = fileArray[i];
-        console.log(`Processing camera file ${i + 1}:`, file.name, 'Size:', file.size);
+        console.log(`Processing camera file ${i + 1}:`, {
+          name: file.name,
+          size: `${(file.size / 1024).toFixed(1)}KB`,
+          type: file.type
+        });
         
         try {
-          // Use the same robust processing function
           const dataUrl = await processImageFile(file);
           processedPhotos.push(dataUrl);
-          console.log(`Camera photo ${i + 1} processed successfully`);
+          console.log(`✅ Camera photo ${i + 1} processed successfully`);
         } catch (error) {
-          console.error(`Error processing camera file ${i + 1}:`, error);
-          alert(error instanceof Error ? error.message : 'Failed to process camera photo. Please try again.');
-          // Continue processing other files if multiple were selected
+          console.error(`❌ Error processing camera file ${i + 1}:`, error);
+          const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+          console.error('Full error details:', errorMessage);
+          // Don't show alert for every single photo failure to avoid disrupting UX
+          if (fileArray.length === 1) {
+            alert(`Failed to process camera photo: ${errorMessage}`);
+          }
           continue;
         }
       }
 
-      // Update state with all successfully processed photos
+      // Update state with successfully processed photos
       if (processedPhotos.length > 0) {
         setUploadedPhotos(prev => {
           const newPhotos = [...prev, ...processedPhotos];
-          console.log('Total photos after camera capture:', newPhotos.length);
+          console.log(`✅ Total photos after camera capture: ${newPhotos.length} (added ${processedPhotos.length})`);
           return newPhotos;
         });
-        console.log(`Successfully processed ${processedPhotos.length} camera photos`);
+        
+        // Show success feedback
+        if (processedPhotos.length === 1) {
+          console.log('✅ Camera photo saved successfully');
+        } else {
+          console.log(`✅ ${processedPhotos.length} camera photos saved successfully`);
+        }
+      } else {
+        console.warn('⚠️ No photos were successfully processed from camera');
+        alert('Failed to process camera photos. Please try again.');
       }
     } catch (error) {
-      console.error('Unexpected error in camera capture:', error);
-      alert('Failed to process camera photos. Please try again.');
+      console.error('💥 Unexpected error in camera capture:', error);
+      alert('An unexpected error occurred. Please try taking the photo again.');
     } finally {
       setIsProcessingPhoto(false);
-      // Clear the input value to allow taking another photo
-      setTimeout(() => {
-        if (event.target) {
-          event.target.value = '';
-        }
-      }, 100);
+      console.log('🔄 Camera capture process completed');
     }
   };
 
@@ -310,13 +348,32 @@ export const PhotoUploadPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-3 mb-6">
               {/* Take a photo option */}
               <div 
-                onClick={() => {
+                onClick={async () => {
                   if (isProcessingPhoto) {
                     alert('Please wait for the current photo to finish processing.');
                     return;
                   }
-                  console.log('Camera button clicked');
-                  cameraInputRef.current?.click();
+                  
+                  try {
+                    console.log('📷 Camera button clicked');
+                    
+                    // Ensure the input is clean before triggering
+                    if (cameraInputRef.current) {
+                      cameraInputRef.current.value = '';
+                      
+                      // Small delay to ensure state is clean
+                      await new Promise(resolve => setTimeout(resolve, 50));
+                      
+                      console.log('📷 Triggering camera input');
+                      cameraInputRef.current.click();
+                    } else {
+                      console.error('❌ Camera input ref not available');
+                      alert('Camera not available. Please try again.');
+                    }
+                  } catch (error) {
+                    console.error('❌ Error triggering camera:', error);
+                    alert('Failed to open camera. Please try again.');
+                  }
                 }}
                 className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
                   isProcessingPhoto 
@@ -438,6 +495,7 @@ export const PhotoUploadPage: React.FC = () => {
           onChange={handleCameraCapture}
           disabled={isProcessingPhoto}
           className="hidden"
+          key={`camera-${uploadedPhotos.length}`}
         />
       </div>
     </div>
