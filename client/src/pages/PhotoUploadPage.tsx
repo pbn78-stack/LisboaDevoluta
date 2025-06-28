@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Camera, X, Plus } from "lucide-react";
@@ -12,22 +12,14 @@ export const PhotoUploadPage: React.FC = () => {
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [isProcessingPhoto, setIsProcessingPhoto] = useState<boolean>(false);
-  const [cameraInputKey, setCameraInputKey] = useState<number>(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const objectUrlsRef = useRef<Set<string>>(new Set());
-  const processingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const { t } = useLanguage();
 
-  // Cleanup object URLs on unmount and clear processing timeout
+  // Cleanup object URLs on unmount to prevent memory leaks
   useEffect(() => {
     return () => {
-      // Clear any pending timeouts
-      if (processingTimeoutRef.current) {
-        clearTimeout(processingTimeoutRef.current);
-      }
-      
-      // Cleanup object URLs
       objectUrlsRef.current.forEach(url => {
         try {
           URL.revokeObjectURL(url);
@@ -37,16 +29,6 @@ export const PhotoUploadPage: React.FC = () => {
       });
       objectUrlsRef.current.clear();
     };
-  }, []);
-
-  // Reset camera input after each photo to prevent conflicts
-  const resetCameraInput = useCallback(() => {
-    setCameraInputKey(prev => prev + 1);
-    setIsProcessingPhoto(false);
-    if (processingTimeoutRef.current) {
-      clearTimeout(processingTimeoutRef.current);
-      processingTimeoutRef.current = null;
-    }
   }, []);
 
   const processImageFile = async (file: File): Promise<string> => {
@@ -141,90 +123,49 @@ export const PhotoUploadPage: React.FC = () => {
     }
   };
 
-  const handleCameraCapture = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCameraCapture = (event: React.ChangeEvent<HTMLInputElement>) => {
     console.log('Camera capture triggered');
-    const input = event.target;
-    const files = input.files;
+    const files = event.target.files;
     
     if (!files || files.length === 0) {
       console.log('No files captured from camera');
-      resetCameraInput();
       return;
     }
     
-    // Immediately clear the input and copy files to prevent conflicts
-    const fileArray = Array.from(files);
-    input.value = '';
-    
-    // Set processing timeout to prevent indefinite loading
-    processingTimeoutRef.current = setTimeout(() => {
-      console.warn('Photo processing timeout - resetting state');
-      resetCameraInput();
-      alert('Photo processing took too long. Please try again.');
-    }, 30000); // 30 second timeout
-    
     setIsProcessingPhoto(true);
-    console.log('Camera files captured:', fileArray.length);
+    console.log('Camera files captured:', files.length);
     
-    try {
-      const processedPhotos: string[] = [];
-
-      // Process camera files sequentially with enhanced error handling
-      for (let i = 0; i < fileArray.length; i++) {
-        const file = fileArray[i];
-        console.log(`Processing camera file ${i + 1}:`, {
-          name: file.name,
-          size: `${(file.size / 1024).toFixed(1)}KB`,
-          type: file.type
-        });
-        
-        try {
-          const dataUrl = await processImageFile(file);
-          processedPhotos.push(dataUrl);
-          console.log(`Camera photo ${i + 1} processed successfully`);
-        } catch (error) {
-          console.error(`Error processing camera file ${i + 1}:`, error);
-          const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-          console.error('Full error details:', errorMessage);
-          
-          // Only show alert for single photo failures
-          if (fileArray.length === 1) {
-            alert(`Failed to process camera photo: ${errorMessage}`);
-          }
-          continue;
+    // Process each file
+    Array.from(files).forEach((file, index) => {
+      console.log(`Processing camera file ${index + 1}:`, file.name, 'Size:', file.size);
+      
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          console.log(`Camera photo ${index + 1} processed successfully`);
+          setUploadedPhotos(prev => {
+            const newPhotos = [...prev, e.target!.result as string];
+            console.log('Total photos after camera capture:', newPhotos.length);
+            return newPhotos;
+          });
         }
-      }
-
-      // Update state with successfully processed photos
-      if (processedPhotos.length > 0) {
-        setUploadedPhotos(prev => {
-          const newPhotos = [...prev, ...processedPhotos];
-          console.log(`Total photos after camera capture: ${newPhotos.length} (added ${processedPhotos.length})`);
-          return newPhotos;
-        });
-        
-        console.log(`${processedPhotos.length} camera photo${processedPhotos.length === 1 ? '' : 's'} saved successfully`);
-      } else {
-        console.warn('No photos were successfully processed from camera');
-        alert('Failed to process camera photos. Please try again.');
-      }
-    } catch (error) {
-      console.error('Unexpected error in camera capture:', error);
-      alert('An unexpected error occurred. Please try taking the photo again.');
-    } finally {
-      // Clear timeout and reset state
-      if (processingTimeoutRef.current) {
-        clearTimeout(processingTimeoutRef.current);
-        processingTimeoutRef.current = null;
-      }
+      };
       
-      // Reset camera input to ensure fresh state for next photo
-      setTimeout(() => {
-        resetCameraInput();
-      }, 100);
+      reader.onerror = (e) => {
+        console.error('Error reading camera file:', e);
+        alert('Failed to process camera photo. Please try again.');
+      };
       
-      console.log('Camera capture process completed');
-    }
+      reader.readAsDataURL(file);
+    });
+    
+    setIsProcessingPhoto(false);
+    
+    // Clear the input value to allow taking another photo
+    setTimeout(() => {
+      event.target.value = '';
+    }, 100);
   };
 
   const removePhoto = (index: number) => {
@@ -362,32 +303,13 @@ export const PhotoUploadPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-3 mb-6">
               {/* Take a photo option */}
               <div 
-                onClick={async () => {
+                onClick={() => {
                   if (isProcessingPhoto) {
                     alert('Please wait for the current photo to finish processing.');
                     return;
                   }
-                  
-                  try {
-                    console.log('📷 Camera button clicked');
-                    
-                    // Ensure the input is clean before triggering
-                    if (cameraInputRef.current) {
-                      cameraInputRef.current.value = '';
-                      
-                      // Small delay to ensure state is clean
-                      await new Promise(resolve => setTimeout(resolve, 50));
-                      
-                      console.log('📷 Triggering camera input');
-                      cameraInputRef.current.click();
-                    } else {
-                      console.error('❌ Camera input ref not available');
-                      alert('Camera not available. Please try again.');
-                    }
-                  } catch (error) {
-                    console.error('❌ Error triggering camera:', error);
-                    alert('Failed to open camera. Please try again.');
-                  }
+                  console.log('Camera button clicked');
+                  cameraInputRef.current?.click();
                 }}
                 className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
                   isProcessingPhoto 
@@ -509,7 +431,6 @@ export const PhotoUploadPage: React.FC = () => {
           onChange={handleCameraCapture}
           disabled={isProcessingPhoto}
           className="hidden"
-          key={`camera-${cameraInputKey}`}
         />
       </div>
     </div>
