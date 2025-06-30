@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation } from "wouter";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 import { ImportanceSection } from "./sections/ImportanceSection";
 import { DataOverviewSection } from "./sections/DataOverviewSection";
@@ -15,7 +15,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 export const AutoLayout = (): JSX.Element => {
-  const navigate = useNavigate();
+  const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedBuilding, setSelectedBuilding] = useState<any>(null);

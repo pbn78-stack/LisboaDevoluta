@@ -2,14 +2,15 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MapPin } from "lucide-react";
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'wouter';
+import { trackEvent } from '../lib/analytics';
 import { GoogleMap } from '@/components/GoogleMap';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { BuildingModal } from '@/components/BuildingModal';
 
 export const MarkLocationPage: React.FC = () => {
-  const navigate = useNavigate();
+  const [, setLocation] = useLocation();
   const { t } = useLanguage();
   
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
