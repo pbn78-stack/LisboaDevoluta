@@ -117,7 +117,11 @@ This is a full-stack web application for mapping and reporting vacant buildings 
 - Google Maps API key integration (client-side)
 
 ## Changelog
-- June 30, 2025. Added Google Analytics tracking for user interactions on key pages (/, /mark-location, /upload-photos)
+- June 30, 2025. Added privacy-compliant Google Analytics with consent banner system
+  - Cookie consent banner with Portuguese/English support
+  - User opt-out functionality with persistent preferences
+  - Privacy-first analytics initialization (only tracks with explicit consent)
+  - Event tracking for key user interactions on main pages
 - June 24, 2025. Initial setup
 
 ## User Preferences

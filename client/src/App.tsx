@@ -10,9 +10,10 @@ import { MarkLocationPage } from "./pages/MarkLocationPage";
 import { PhotoUploadPage } from "./pages/PhotoUploadPage";
 import { SubmitBuildingPage } from "./pages/SubmitBuildingPage";
 import { AdminPage } from "./pages/AdminPage";
-import { useEffect } from "react";
-import { initGA } from "./lib/analytics";
+import { useEffect, useState } from "react";
+import { initGA, enableAnalytics, disableAnalytics } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
+import { CookieConsentBanner } from "./components/CookieConsentBanner";
 
 function Router() {
   // Track page views when routes change
@@ -31,13 +32,32 @@ function Router() {
 }
 
 function App() {
-  // Initialize Google Analytics when app loads
+  const [analyticsInitialized, setAnalyticsInitialized] = useState(false);
+
+  // Handle consent changes
+  const handleConsentChange = (hasConsent: boolean) => {
+    if (hasConsent && !analyticsInitialized) {
+      enableAnalytics();
+      setAnalyticsInitialized(true);
+    } else if (!hasConsent && analyticsInitialized) {
+      disableAnalytics();
+      setAnalyticsInitialized(false);
+    }
+  };
+
+  // Initialize Google Analytics when app loads (only if consent exists)
   useEffect(() => {
     // Verify required environment variable is present
     if (!import.meta.env.VITE_GA_MEASUREMENT_ID) {
       console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
-    } else {
+      return;
+    }
+
+    // Check if user has already given consent
+    const consent = localStorage.getItem('ga-consent');
+    if (consent === 'true') {
       initGA();
+      setAnalyticsInitialized(true);
     }
   }, []);
 
@@ -47,6 +67,7 @@ function App() {
         <TooltipProvider>
           <Router />
           <Toaster />
+          <CookieConsentBanner onConsentChange={handleConsentChange} />
         </TooltipProvider>
       </LanguageProvider>
     </QueryClientProvider>
