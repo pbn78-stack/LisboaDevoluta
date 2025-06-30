@@ -49,11 +49,20 @@ export const initGA = () => {
 
 // Track page views - useful for single-page applications
 export const trackPageView = (url: string) => {
-  if (typeof window === 'undefined' || !window.gtag || !hasAnalyticsConsent()) return;
+  if (typeof window === 'undefined' || !window.gtag || !hasAnalyticsConsent()) {
+    console.log('Google Analytics: Page view not tracked -', {
+      hasWindow: typeof window !== 'undefined',
+      hasGtag: typeof window !== 'undefined' && !!window.gtag,
+      hasConsent: hasAnalyticsConsent(),
+      url
+    });
+    return;
+  }
   
   const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
   if (!measurementId) return;
   
+  console.log('Google Analytics: Tracking page view -', url);
   window.gtag('config', measurementId, {
     page_path: url
   });
@@ -66,8 +75,19 @@ export const trackEvent = (
   label?: string, 
   value?: number
 ) => {
-  if (typeof window === 'undefined' || !window.gtag || !hasAnalyticsConsent()) return;
+  if (typeof window === 'undefined' || !window.gtag || !hasAnalyticsConsent()) {
+    console.log('Google Analytics: Event not tracked -', {
+      hasWindow: typeof window !== 'undefined',
+      hasGtag: typeof window !== 'undefined' && !!window.gtag,
+      hasConsent: hasAnalyticsConsent(),
+      action,
+      category,
+      label
+    });
+    return;
+  }
   
+  console.log('Google Analytics: Tracking event -', { action, category, label, value });
   window.gtag('event', action, {
     event_category: category,
     event_label: label,
