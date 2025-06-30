@@ -2,12 +2,13 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Camera, X, Plus } from "lucide-react";
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'wouter';
+import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export const PhotoUploadPage: React.FC = () => {
-  const navigate = useNavigate();
+  const [, setLocation] = useLocation();
   const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);

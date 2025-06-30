@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "wouter";
+import { trackEvent } from "../lib/analytics";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 import { ImportanceSection } from "./sections/ImportanceSection";
 import { DataOverviewSection } from "./sections/DataOverviewSection";
@@ -350,7 +351,10 @@ export const AutoLayout = (): JSX.Element => {
           <CardContent className="p-0">
             <Button
               className="h-full px-4 py-4 bg-transparent hover:bg-transparent rounded-lg border-none shadow-none whitespace-nowrap"
-              onClick={() => navigate('/mark-location')}
+              onClick={() => {
+                trackEvent('engagement', 'home_page', 'contribute_button_click');
+                setLocation('/mark-location');
+              }}
             >
               <span className="[font-family:'Work_Sans',Helvetica] font-bold text-colors-black text-lg text-center tracking-[0] leading-normal px-4">
                 {t('contribute.button')}
