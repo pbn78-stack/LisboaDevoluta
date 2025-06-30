@@ -198,6 +198,7 @@ export const MarkLocationPage: React.FC = () => {
       const finalAddress = `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`;
       localStorage.setItem('selectedAddress', finalAddress);
       
+      trackEvent('interaction', 'mark_location', 'location_selected');
       setLocation('/upload-photos');
     }
   };
@@ -210,7 +211,10 @@ export const MarkLocationPage: React.FC = () => {
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => setLocation("/")}
+            onClick={() => {
+              trackEvent('navigation', 'mark_location', 'back_to_home');
+              setLocation("/");
+            }}
             className="p-2"
           >
             <ArrowLeft className="h-6 w-6" />

@@ -145,6 +145,7 @@ export const PhotoUploadPage: React.FC = () => {
       reader.onload = (e) => {
         if (e.target?.result) {
           console.log(`Camera photo ${index + 1} processed successfully`);
+          trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
           setUploadedPhotos(prev => {
             const newPhotos = [...prev, e.target!.result as string];
             console.log('Total photos after camera capture:', newPhotos.length);
@@ -258,7 +259,8 @@ export const PhotoUploadPage: React.FC = () => {
         localStorage.removeItem('selectedLocation');
         localStorage.removeItem('selectedAddress');
 
-        navigate('/?submission=success');
+        trackEvent('form_submission', 'photo_upload', 'building_submitted');
+        setLocation('/?submission=success');
       } else {
         const errorData = await response.text();
         console.error('Failed to submit building:', errorData);
@@ -281,7 +283,10 @@ export const PhotoUploadPage: React.FC = () => {
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => navigate("/mark-location")}
+            onClick={() => {
+              trackEvent('navigation', 'photo_upload', 'back_to_location');
+              setLocation("/mark-location");
+            }}
             className="p-2"
           >
             <ArrowLeft className="h-6 w-6" />

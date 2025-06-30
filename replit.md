@@ -117,6 +117,7 @@ This is a full-stack web application for mapping and reporting vacant buildings 
 - Google Maps API key integration (client-side)
 
 ## Changelog
+- June 30, 2025. Added Google Analytics tracking for user interactions on key pages (/, /mark-location, /upload-photos)
 - June 24, 2025. Initial setup
 
 ## User Preferences
