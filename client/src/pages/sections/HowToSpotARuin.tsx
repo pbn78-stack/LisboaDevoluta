@@ -85,7 +85,7 @@ export const HowToSpotARuin = (): JSX.Element => {
 
           <AccordionItem value="how-reconstructing-saves-co2" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              How reconstructing saves CO2?
+              {t('accordion.co2.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
@@ -96,7 +96,7 @@ export const HowToSpotARuin = (): JSX.Element => {
 
           <AccordionItem value="regenerative-processes" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              Regeneration: the missing link
+              {t('accordion.regeneration.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
@@ -107,7 +107,7 @@ export const HowToSpotARuin = (): JSX.Element => {
 
           <AccordionItem value="floods-ecosystems" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              Floods and vanishing ecosystems
+              {t('accordion.floods.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
@@ -118,7 +118,7 @@ export const HowToSpotARuin = (): JSX.Element => {
 
           <AccordionItem value="get-data" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              How to get to our data?
+              {t('accordion.data.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">

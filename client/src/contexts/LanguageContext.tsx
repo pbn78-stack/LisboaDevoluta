@@ -160,6 +160,12 @@ const translations: Record<Language, Record<string, string>> = {
     'success.stay.updated': 'Mantenha-se atualizado com o nosso progresso:',
     'success.instagram': 'Siga-nos no Instagram',
 
+    // Accordion sections
+    'accordion.co2.title': 'Como a reconstrução poupa CO2?',
+    'accordion.regeneration.title': 'Regeneração: o elo perdido',
+    'accordion.floods.title': 'Cheias e ecossistemas em desaparecimento',
+    'accordion.data.title': 'Como aceder aos nossos dados?',
+
     // Error messages
     'error.general': 'Ocorreu um erro. Tente novamente.',
     'error.network': 'Erro de rede. Verifique a sua ligação.',
@@ -312,6 +318,12 @@ const translations: Record<Language, Record<string, string>> = {
     'success.review': 'Our project team will review your submission and add it to the map once verified.',
     'success.stay.updated': 'Stay updated with our progress:',
     'success.instagram': 'Follow us on Instagram',
+
+    // Accordion sections
+    'accordion.co2.title': 'How reconstructing saves CO2?',
+    'accordion.regeneration.title': 'Regeneration: the missing link',
+    'accordion.floods.title': 'Floods and vanishing ecosystems',
+    'accordion.data.title': 'How to get to our data?',
 
     // Error messages
     'error.general': 'An error occurred. Please try again.',
