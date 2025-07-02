@@ -96,7 +96,7 @@ export const HowToSpotARuin = (): JSX.Element => {
 
           <AccordionItem value="regenerative-processes" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              How regenerative processes could help?
+          Role of regenerative processes
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
