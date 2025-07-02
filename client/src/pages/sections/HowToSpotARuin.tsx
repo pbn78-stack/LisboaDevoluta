@@ -89,7 +89,7 @@ export const HowToSpotARuin = (): JSX.Element => {
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                Content for "How reconstructing saves CO2?" will be added here.
+                Reconstructing <strong>saves massive CO2</strong> compared to new construction. <strong>Reusing existing infrastructure</strong> (roads, pipes, electrical systems) and <strong>building materials</strong> eliminates carbon-heavy processes like mining and cement production. Savings range from <strong>tons to hundreds of tons</strong> per building. Plus, city center locations <strong>reduce commuting emissions</strong> thanks to better public transport versus distant suburbs.
               </p>
             </AccordionContent>
           </AccordionItem>
