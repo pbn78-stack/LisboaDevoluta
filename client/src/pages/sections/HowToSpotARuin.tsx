@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "../../contexts/LanguageContext";
 
 export const HowToSpotARuin = (): JSX.Element => {
@@ -52,6 +53,70 @@ export const HowToSpotARuin = (): JSX.Element => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Accordion sections */}
+      <div className="w-full max-w-[66ch] mx-auto">
+        <Accordion type="single" collapsible className="w-full">
+          <AccordionItem value="why-important" className="border-none">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+              {t('map.importance.title')}
+            </AccordionTrigger>
+            <AccordionContent className="pb-6">
+              <div className="flex flex-col gap-4">
+                <p 
+                  className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                  dangerouslySetInnerHTML={{ __html: t('map.importance.para1') }}
+                />
+                <p 
+                  className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                  dangerouslySetInnerHTML={{ __html: t('map.importance.para2') }}
+                />
+                <p 
+                  className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                  dangerouslySetInnerHTML={{ __html: t('map.importance.para3') }}
+                />
+                <p 
+                  className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                  dangerouslySetInnerHTML={{ __html: t('map.importance.para4') }}
+                />
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="how-contribute" className="border-none">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+              How can you contribute?
+            </AccordionTrigger>
+            <AccordionContent className="pb-6">
+              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
+                Content for "How can you contribute?" will be added here.
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="what-happens-next" className="border-none">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+              What happens next?
+            </AccordionTrigger>
+            <AccordionContent className="pb-6">
+              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
+                Content for "What happens next?" will be added here.
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+
+          <AccordionItem value="how-spot-ruin" className="border-none">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+              How to spot a ruin?
+            </AccordionTrigger>
+            <AccordionContent className="pb-6">
+              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
+                Content for "How to spot a ruin?" will be added here.
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
     </section>
   );
 };
