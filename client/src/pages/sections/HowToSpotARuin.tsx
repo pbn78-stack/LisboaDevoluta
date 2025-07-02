@@ -96,11 +96,11 @@ export const HowToSpotARuin = (): JSX.Element => {
 
           <AccordionItem value="regenerative-processes" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-          Role of regenerative processes
+              Regeneration: the missing link
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                Content for "How regenerative processes could help?" will be added here.
+                <strong>Lisbon's rich history</strong> comes with <strong>aging buildings</strong>. Without proper regeneration processes, our <strong>city becomes ruins</strong>. Buildings pass through multiple phases before becoming ruins - at each stage, <strong>targeted incentives could help</strong> owners maintain or rebuild. Current situation prove <strong>regeneration is failing</strong>, and more buildings will crumble yearly <strong>without intervention</strong>. This shrinking housing supply <strong>drives up rents and pushes residents toward expensive suburbs</strong> with longer commutes.
               </p>
             </AccordionContent>
           </AccordionItem>
