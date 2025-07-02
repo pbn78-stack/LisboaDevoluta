@@ -88,9 +88,10 @@ export const HowToSpotARuin = (): JSX.Element => {
               {t('accordion.co2.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                Reconstructing <strong>saves massive CO2</strong> compared to new construction. <strong>Reusing existing infrastructure</strong> (roads, pipes, electrical systems) and <strong>building materials</strong> eliminates carbon-heavy processes like mining and cement production. Savings range from <strong>tons to hundreds of tons</strong> per building. Plus, city center locations <strong>reduce commuting emissions</strong> thanks to better public transport versus distant suburbs.
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('accordion.co2.content') }}
+              />
             </AccordionContent>
           </AccordionItem>
 
@@ -99,9 +100,10 @@ export const HowToSpotARuin = (): JSX.Element => {
               {t('accordion.regeneration.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                <strong>Lisbon's rich history</strong> comes with <strong>aging buildings</strong>. Without proper regeneration processes, our <strong>city becomes ruins</strong>. Buildings pass through multiple phases before becoming ruins - at each stage, <strong>targeted incentives could help</strong> owners maintain or rebuild. Current situation prove <strong>regeneration is failing</strong>, and more buildings will crumble yearly <strong>without intervention</strong>. This shrinking housing supply <strong>drives up rents and pushes residents toward expensive suburbs</strong> with longer commutes.
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('accordion.regeneration.content') }}
+              />
             </AccordionContent>
           </AccordionItem>
 
@@ -110,9 +112,10 @@ export const HowToSpotARuin = (): JSX.Element => {
               {t('accordion.floods.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                <strong>Without regenerating aging buildings</strong>, Lisbon expands to outskirts 15-20km away, <strong>covering natural flood plains</strong>. This forces rainwater into city sewers that weren't designed for this volume - <strong>causing urban flooding</strong>. Paving over natural habitats <strong>destroys biodiversity</strong> and <strong>eliminates ecosystem</strong> services like flood control and water purification. <strong>Reconstructing</strong> city buildings <strong>preserves these critical natural areas</strong> that regulate water flow and support wildlife around Lisbon.
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('accordion.floods.content') }}
+              />
             </AccordionContent>
           </AccordionItem>
 
@@ -121,9 +124,10 @@ export const HowToSpotARuin = (): JSX.Element => {
               {t('accordion.data.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
-              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                <strong>Our data is publicly accessible</strong>, but we're concerned about potential misuse by speculative developers that could worsen the housing situation. <strong>Organizations genuinely committed to solving this crisis</strong> can request access by contacting us at <strong>lisboadevolutainfo@gmail.com</strong>. We prioritize partnerships that align with our mission to revitalize abandoned buildings.
-              </p>
+              <p 
+                className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                dangerouslySetInnerHTML={{ __html: t('accordion.data.content') }}
+              />
             </AccordionContent>
           </AccordionItem>
         </Accordion>

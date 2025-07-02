@@ -162,9 +162,13 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Accordion sections
     'accordion.co2.title': 'Como a reconstrução poupa CO2?',
+    'accordion.co2.content': 'A reconstrução <strong>poupa CO2 massivo</strong> comparado com nova construção. <strong>Reutilizar infraestrutura existente</strong> (estradas, canos, sistemas elétricos) e <strong>materiais de construção</strong> elimina processos intensivos em carbono como mineração e produção de cimento. As poupanças variam de <strong>toneladas a centenas de toneladas</strong> por edifício. Além disso, localizações no centro da cidade <strong>reduzem emissões de deslocação</strong> graças ao melhor transporte público versus subúrbios distantes.',
     'accordion.regeneration.title': 'Regeneração: o elo perdido',
+    'accordion.regeneration.content': '<strong>A rica história de Lisboa</strong> vem com <strong>edifícios envelhecidos</strong>. Sem processos de regeneração adequados, a nossa <strong>cidade torna-se ruínas</strong>. Os edifícios passam por múltiplas fases antes de se tornarem ruínas - em cada etapa, <strong>incentivos direcionados poderiam ajudar</strong> os proprietários a manter ou reconstruir. A situação atual prova que <strong>a regeneração está a falhar</strong>, e mais edifícios vão desmoronar anualmente <strong>sem intervenção</strong>. Esta diminuição da oferta habitacional <strong>aumenta as rendas e empurra os residentes para subúrbios caros</strong> com viagens mais longas.',
     'accordion.floods.title': 'Cheias e ecossistemas em desaparecimento',
+    'accordion.floods.content': '<strong>Sem regenerar edifícios envelhecidos</strong>, Lisboa expande-se para a periferia 15-20km de distância, <strong>cobrindo planícies de inundação naturais</strong>. Isto força a água da chuva para os esgotos da cidade que não foram projetados para este volume - <strong>causando inundações urbanas</strong>. Pavimentar habitats naturais <strong>destrói a biodiversidade</strong> e <strong>elimina serviços de ecossistema</strong> como controlo de inundações e purificação da água. <strong>Reconstruir</strong> edifícios da cidade <strong>preserva estas áreas naturais críticas</strong> que regulam o fluxo de água e apoiam a vida selvagem em redor de Lisboa.',
     'accordion.data.title': 'Como aceder aos nossos dados?',
+    'accordion.data.content': '<strong>Os nossos dados são publicamente acessíveis</strong>, mas estamos preocupados com o potencial uso indevido por promotores especulativos que poderiam piorar a situação habitacional. <strong>Organizações genuinamente comprometidas em resolver esta crise</strong> podem solicitar acesso contactando-nos em <strong>lisboadevolutainfo@gmail.com</strong>. Priorizamos parcerias que se alinham com a nossa missão de revitalizar edifícios abandonados.',
 
     // Error messages
     'error.general': 'Ocorreu um erro. Tente novamente.',
@@ -321,9 +325,13 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Accordion sections
     'accordion.co2.title': 'How reconstructing saves CO2?',
+    'accordion.co2.content': 'Reconstructing <strong>saves massive CO2</strong> compared to new construction. <strong>Reusing existing infrastructure</strong> (roads, pipes, electrical systems) and <strong>building materials</strong> eliminates carbon-heavy processes like mining and cement production. Savings range from <strong>tons to hundreds of tons</strong> per building. Plus, city center locations <strong>reduce commuting emissions</strong> thanks to better public transport versus distant suburbs.',
     'accordion.regeneration.title': 'Regeneration: the missing link',
+    'accordion.regeneration.content': '<strong>Lisbon\'s rich history</strong> comes with <strong>aging buildings</strong>. Without proper regeneration processes, our <strong>city becomes ruins</strong>. Buildings pass through multiple phases before becoming ruins - at each stage, <strong>targeted incentives could help</strong> owners maintain or rebuild. Current situation prove <strong>regeneration is failing</strong>, and more buildings will crumble yearly <strong>without intervention</strong>. This shrinking housing supply <strong>drives up rents and pushes residents toward expensive suburbs</strong> with longer commutes.',
     'accordion.floods.title': 'Floods and vanishing ecosystems',
+    'accordion.floods.content': '<strong>Without regenerating aging buildings</strong>, Lisbon expands to outskirts 15-20km away, <strong>covering natural flood plains</strong>. This forces rainwater into city sewers that weren\'t designed for this volume - <strong>causing urban flooding</strong>. Paving over natural habitats <strong>destroys biodiversity</strong> and <strong>eliminates ecosystem</strong> services like flood control and water purification. <strong>Reconstructing</strong> city buildings <strong>preserves these critical natural areas</strong> that regulate water flow and support wildlife around Lisbon.',
     'accordion.data.title': 'How to get to our data?',
+    'accordion.data.content': '<strong>Our data is publicly accessible</strong>, but we\'re concerned about potential misuse by speculative developers that could worsen the housing situation. <strong>Organizations genuinely committed to solving this crisis</strong> can request access by contacting us at <strong>lisboadevolutainfo@gmail.com</strong>. We prioritize partnerships that align with our mission to revitalize abandoned buildings.',
 
     // Error messages
     'error.general': 'An error occurred. Please try again.',
