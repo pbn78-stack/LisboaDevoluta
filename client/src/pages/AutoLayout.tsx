@@ -4,7 +4,7 @@ import { trackEvent } from "../lib/analytics";
 import { ProjectDescriptionSection } from "./sections/ProjectDescriptionSection";
 import { ImportanceSection } from "./sections/ImportanceSection";
 import { DataOverviewSection } from "./sections/DataOverviewSection";
-import { MapSection } from "./sections/MapSection";
+import { ProjectImportant } from "./sections/ProjectImportant";
 import { ContactSection } from "./sections/ContactSection";
 import { HowToSpotARuin } from "./sections/HowToSpotARuin";
 import { SuccessModal } from "../components/SuccessModal";
@@ -248,7 +248,7 @@ export const AutoLayout = (): JSX.Element => {
             </div>
           </section>
 
-          <MapSection />
+          <ProjectImportant />
           
           {/* How to spot a ruin section */}
           <HowToSpotARuin />
