@@ -248,10 +248,10 @@ export const AutoLayout = (): JSX.Element => {
             </div>
           </section>
 
-          <ProjectImportant />
-          
           {/* How to spot a ruin section */}
           <HowToSpotARuin />
+          
+          <ProjectImportant />
 
           {/* Contact Us Section */}
           <section className="flex flex-col items-center gap-6 pt-12 pb-6 px-6 w-full">
