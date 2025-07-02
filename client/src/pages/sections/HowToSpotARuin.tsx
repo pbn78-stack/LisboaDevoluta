@@ -111,7 +111,7 @@ export const HowToSpotARuin = (): JSX.Element => {
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                Content for "How to get to our data?" will be added here.
+                <strong>Our data is publicly accessible</strong>, but we're concerned about potential misuse by speculative developers that could worsen the housing situation. <strong>Organizations genuinely committed to solving this crisis</strong> can request access by contacting us at <strong>lisboadevolutainfo@gmail.com</strong>. We prioritize partnerships that align with our mission to revitalize abandoned buildings.
               </p>
             </AccordionContent>
           </AccordionItem>
