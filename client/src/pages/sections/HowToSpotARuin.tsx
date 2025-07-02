@@ -83,35 +83,35 @@ export const HowToSpotARuin = (): JSX.Element => {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="how-contribute" className="border-none">
+          <AccordionItem value="how-reconstructing-saves-co2" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              How can you contribute?
+              How reconstructing saves CO2?
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                Content for "How can you contribute?" will be added here.
+                Content for "How reconstructing saves CO2?" will be added here.
               </p>
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="what-happens-next" className="border-none">
+          <AccordionItem value="regenerative-processes" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              What happens next?
+              How regenerative processes could help?
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                Content for "What happens next?" will be added here.
+                Content for "How regenerative processes could help?" will be added here.
               </p>
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem value="how-spot-ruin" className="border-none">
+          <AccordionItem value="get-data" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
-              How to spot a ruin?
+              How to get to our data?
             </AccordionTrigger>
             <AccordionContent className="pb-6">
               <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
-                Content for "How to spot a ruin?" will be added here.
+                Content for "How to get to our data?" will be added here.
               </p>
             </AccordionContent>
           </AccordionItem>
