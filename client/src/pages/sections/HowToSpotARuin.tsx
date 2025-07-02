@@ -105,6 +105,17 @@ export const HowToSpotARuin = (): JSX.Element => {
             </AccordionContent>
           </AccordionItem>
 
+          <AccordionItem value="floods-ecosystems" className="border-none">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+              Floods and vanishing ecosystems
+            </AccordionTrigger>
+            <AccordionContent className="pb-6">
+              <p className="font-work-sans text-base tracking-[0.08px] leading-6 text-black">
+                <strong>Without regenerating aging buildings</strong>, Lisbon expands to outskirts 15-20km away, <strong>covering natural flood plains</strong>. This forces rainwater into city sewers that weren't designed for this volume - <strong>causing urban flooding</strong>. Paving over natural habitats <strong>destroys biodiversity</strong> and <strong>eliminates ecosystem</strong> services like flood control and water purification. <strong>Reconstructing</strong> city buildings <strong>preserves these critical natural areas</strong> that regulate water flow and support wildlife around Lisbon.
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+
           <AccordionItem value="get-data" className="border-none">
             <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
               How to get to our data?
