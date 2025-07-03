@@ -89,8 +89,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
   };
 
   const openAddressInMaps = () => {
-    const encodedAddress = encodeURIComponent(buildingData.address);
-    window.open(`https://www.google.com/maps/search/${encodedAddress}`, '_blank');
+    window.open(`https://www.google.com/maps?q=${buildingData.coordinates.lat},${buildingData.coordinates.lng}`, '_blank');
   };
 
   const handleReportSubmit = async () => {
@@ -218,14 +217,15 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
                 {t('modal.building.address')}
               </h4>
-              <Button
-                variant="link"
-                onClick={openAddressInMaps}
-                className="p-0 h-auto font-['Work_Sans',Helvetica] text-blue-600 hover:text-blue-800 underline text-left"
+              <a
+                href={`https://www.google.com/maps?q=${buildingData.coordinates.lat},${buildingData.coordinates.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-['Work_Sans',Helvetica] text-blue-600 hover:text-blue-800 underline text-left inline-flex items-center"
               >
                 {buildingData.address}
-                <ExternalLink className="h-3 w-3 ml-1 inline" />
-              </Button>
+                <ExternalLink className="h-3 w-3 ml-1" />
+              </a>
             </div>
 
             {/* Date and time */}
