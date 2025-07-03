@@ -58,7 +58,7 @@ export const HowToSpotARuin = (): JSX.Element => {
       <div className="w-full max-w-[66ch] mx-auto">
         <Accordion type="single" collapsible className="w-full">
           <AccordionItem value="why-important" className="border-none">
-            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6 text-left">
               {t('map.importance.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
@@ -84,7 +84,7 @@ export const HowToSpotARuin = (): JSX.Element => {
           </AccordionItem>
 
           <AccordionItem value="how-reconstructing-saves-co2" className="border-none">
-            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6 text-left">
               {t('accordion.co2.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
@@ -96,7 +96,7 @@ export const HowToSpotARuin = (): JSX.Element => {
           </AccordionItem>
 
           <AccordionItem value="regenerative-processes" className="border-none">
-            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6 text-left">
               {t('accordion.regeneration.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
@@ -108,7 +108,7 @@ export const HowToSpotARuin = (): JSX.Element => {
           </AccordionItem>
 
           <AccordionItem value="floods-ecosystems" className="border-none">
-            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6 text-left">
               {t('accordion.floods.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
@@ -120,7 +120,7 @@ export const HowToSpotARuin = (): JSX.Element => {
           </AccordionItem>
 
           <AccordionItem value="get-data" className="border-none">
-            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6">
+            <AccordionTrigger className="font-work-sans font-bold text-xl tracking-[0.12px] leading-[27px] text-black hover:no-underline py-6 text-left">
               {t('accordion.data.title')}
             </AccordionTrigger>
             <AccordionContent className="pb-6">
