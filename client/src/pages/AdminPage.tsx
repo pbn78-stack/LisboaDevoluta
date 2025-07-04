@@ -8,6 +8,7 @@ import { useLocation } from 'wouter';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { AdminLogin } from '@/components/AdminLogin';
+import { GoogleMap } from '@/components/GoogleMap';
 
 interface BuildingData {
   id: string;
@@ -32,6 +33,8 @@ export const AdminPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
+  const [approvedBuildings, setApprovedBuildings] = useState<BuildingData[]>([]);
+  const [editingLocation, setEditingLocation] = useState<string | null>(null);
 
   // Check authentication status on mount
   useEffect(() => {
@@ -98,6 +101,23 @@ export const AdminPage: React.FC = () => {
           console.log('State should be updated with', transformedBuildings.length, 'buildings');
         } else {
           console.error('Failed to fetch buildings:', buildingsResponse.status);
+        }
+
+        // Fetch approved buildings for map display
+        try {
+          const approvedResponse = await fetch('/api/buildings/approved/all');
+          if (approvedResponse.ok) {
+            const approvedBuildings = await approvedResponse.json();
+            const transformedApproved = approvedBuildings.map((building: any) => ({
+              id: building.id.toString(),
+              address: building.address,
+              coordinates: building.coordinates,
+              status: 'approved'
+            }));
+            setApprovedBuildings(transformedApproved);
+          }
+        } catch (error) {
+          console.error('Failed to fetch approved buildings:', error);
         }
 
         // Fetch pending reports
@@ -193,6 +213,126 @@ export const AdminPage: React.FC = () => {
 
     fetchData();
   }, []);
+
+  const LocationMap: React.FC<{ building: BuildingData }> = ({ building }) => {
+    const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
+    const [isChangingAddress, setIsChangingAddress] = useState(false);
+
+    // Create markers for approved buildings + current building
+    const allMarkers = [
+      ...approvedBuildings.map(b => ({
+        lat: b.coordinates.lat,
+        lng: b.coordinates.lng,
+        title: b.address,
+        buildingId: b.id
+      })),
+      {
+        lat: building.coordinates.lat,
+        lng: building.coordinates.lng,
+        title: building.address,
+        buildingId: building.id,
+        isCurrentBuilding: true
+      }
+    ];
+
+    const handleLocationChange = async () => {
+      if (!selectedLocation) return;
+
+      try {
+        const response = await fetch(`/api/buildings/${building.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            coordinates: selectedLocation,
+            address: `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`
+          }),
+        });
+
+        if (response.ok) {
+          // Update building coordinates locally
+          building.coordinates = selectedLocation;
+          building.address = `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`;
+          setIsChangingAddress(false);
+          setSelectedLocation(null);
+          alert('Location updated successfully!');
+        } else {
+          alert('Failed to update location. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error updating location:', error);
+        alert('An error occurred while updating the location.');
+      }
+    };
+
+    return (
+      <div>
+        <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
+          Location
+        </h4>
+        <div className="relative h-64 rounded-lg border overflow-hidden mb-2">
+          <GoogleMap
+            center={building.coordinates}
+            zoom={15}
+            markers={allMarkers.map(marker => ({
+              ...marker,
+              // Use red pin for current building, regular pin for approved buildings
+              icon: marker.isCurrentBuilding ? undefined : {
+                url: '/figmaAssets/map-pin-6.png',
+                scaledSize: { width: 53, height: 53 }
+              }
+            }))}
+            onClick={isChangingAddress ? (location) => setSelectedLocation(location) : undefined}
+            selectedLocation={selectedLocation}
+          />
+        </div>
+        
+        {!isChangingAddress ? (
+          <Button
+            onClick={() => setIsChangingAddress(true)}
+            variant="outline"
+            size="sm"
+            className="w-full mb-2"
+          >
+            Change Address
+          </Button>
+        ) : (
+          <div className="space-y-2 mb-2">
+            <p className="text-xs text-gray-600">
+              Click on the map to select a new location
+            </p>
+            {selectedLocation && (
+              <p className="text-xs text-blue-600">
+                New location: {selectedLocation.lat.toFixed(6)}, {selectedLocation.lng.toFixed(6)}
+              </p>
+            )}
+            <div className="flex gap-2">
+              <Button
+                onClick={handleLocationChange}
+                disabled={!selectedLocation}
+                size="sm"
+                className="flex-1"
+              >
+                Save Location
+              </Button>
+              <Button
+                onClick={() => {
+                  setIsChangingAddress(false);
+                  setSelectedLocation(null);
+                }}
+                variant="outline"
+                size="sm"
+                className="flex-1"
+              >
+                Cancel
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const AdditionCard: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
@@ -403,6 +543,9 @@ export const AdminPage: React.FC = () => {
                 </p>
               </div>
             )}
+
+            {/* Location Map */}
+            <LocationMap building={building} />
 
             {/* Admin input fields */}
             <div className="space-y-3 pt-2 border-t border-gray-200">
@@ -736,6 +879,9 @@ export const AdminPage: React.FC = () => {
                 </p>
               </div>
             )}
+
+            {/* Location Map */}
+            <LocationMap building={building} />
 
             {/* Action buttons */}
             <div className="flex justify-between items-center pt-2">
