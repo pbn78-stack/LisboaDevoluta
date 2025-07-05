@@ -37,6 +37,10 @@ export const AdminPage: React.FC = () => {
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [approvedBuildings, setApprovedBuildings] = useState<BuildingData[]>([]);
   const [editingLocation, setEditingLocation] = useState<string | null>(null);
+  const [approvedBuildingModal, setApprovedBuildingModal] = useState<{
+    isOpen: boolean;
+    building: BuildingData | null;
+  }>({ isOpen: false, building: null });
 
   // Check authentication status on mount
   useEffect(() => {
@@ -219,10 +223,6 @@ export const AdminPage: React.FC = () => {
   const LocationMap: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
     const [isChangingAddress, setIsChangingAddress] = useState(false);
-    const [approvedBuildingModal, setApprovedBuildingModal] = useState<{
-      isOpen: boolean;
-      building: BuildingData | null;
-    }>({ isOpen: false, building: null });
 
     // Create markers for approved buildings + current building
     const allMarkers = [
