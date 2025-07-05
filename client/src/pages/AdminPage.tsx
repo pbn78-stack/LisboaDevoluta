@@ -217,6 +217,10 @@ export const AdminPage: React.FC = () => {
   const LocationMap: React.FC<{ building: BuildingData }> = ({ building }) => {
     const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
     const [isChangingAddress, setIsChangingAddress] = useState(false);
+    const [approvedBuildingModal, setApprovedBuildingModal] = useState<{
+      isOpen: boolean;
+      building: BuildingData | null;
+    }>({ isOpen: false, building: null });
 
     // Create markers for approved buildings + current building
     const allMarkers = [
@@ -266,6 +270,43 @@ export const AdminPage: React.FC = () => {
       }
     };
 
+    const handleApprovedBuildingClick = async (markerData: any) => {
+      // Don't handle clicks on the current building being reviewed
+      if (markerData.isCurrentBuilding) return;
+
+      try {
+        // Find the approved building data
+        const approvedBuilding = approvedBuildings.find(b => b.id === markerData.buildingId);
+        if (approvedBuilding) {
+          // Load full building details
+          const response = await fetch(`/api/buildings/${markerData.buildingId}/details`);
+          if (response.ok) {
+            const buildingDetails = await response.json();
+            const modalData: BuildingData = {
+              id: approvedBuilding.id,
+              address: approvedBuilding.address,
+              photos: buildingDetails.photos || [],
+              dateAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+              }),
+              timeAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+              }),
+              comments: buildingDetails.comments || '',
+              coordinates: approvedBuilding.coordinates,
+              status: 'approved'
+            };
+            setApprovedBuildingModal({ isOpen: true, building: modalData });
+          }
+        }
+      } catch (error) {
+        console.error('Error loading approved building details:', error);
+      }
+    };
+
     return (
       <div>
         <h4 className="font-['Work_Sans',Helvetica] font-semibold text-sm text-gray-600 mb-1">
@@ -283,6 +324,7 @@ export const AdminPage: React.FC = () => {
                 scaledSize: { width: 53, height: 53 }
               }
             }))}
+            onMarkerClick={!isChangingAddress ? handleApprovedBuildingClick : undefined}
             onClick={isChangingAddress ? (location) => setSelectedLocation(location) : undefined}
             selectedLocation={selectedLocation}
           />
@@ -327,6 +369,63 @@ export const AdminPage: React.FC = () => {
               >
                 Cancel
               </Button>
+            </div>
+          </div>
+        )}
+        
+        {/* Approved Building Modal */}
+        {approvedBuildingModal.isOpen && approvedBuildingModal.building && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-hidden">
+              <div className="p-4 border-b flex justify-between items-center">
+                <h3 className="font-semibold text-lg">Approved Building Details</h3>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setApprovedBuildingModal({ isOpen: false, building: null })}
+                  className="p-1"
+                >
+                  <X className="h-5 w-5" />
+                </Button>
+              </div>
+              <div className="p-4 space-y-4 max-h-[70vh] overflow-y-auto">
+                <div>
+                  <h4 className="font-semibold text-sm text-gray-600 mb-1">Address</h4>
+                  <a
+                    href={`https://www.google.com/maps?q=${approvedBuildingModal.building.coordinates.lat},${approvedBuildingModal.building.coordinates.lng}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:text-blue-800 underline text-sm"
+                  >
+                    {approvedBuildingModal.building.address}
+                  </a>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-sm text-gray-600 mb-1">Added on</h4>
+                  <p className="text-sm">{approvedBuildingModal.building.dateAdded} at {approvedBuildingModal.building.timeAdded}</p>
+                </div>
+                {approvedBuildingModal.building.comments && (
+                  <div>
+                    <h4 className="font-semibold text-sm text-gray-600 mb-1">Comments</h4>
+                    <p className="text-sm">{approvedBuildingModal.building.comments}</p>
+                  </div>
+                )}
+                {approvedBuildingModal.building.photos && approvedBuildingModal.building.photos.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold text-sm text-gray-600 mb-1">Photos</h4>
+                    <div className="grid grid-cols-2 gap-2">
+                      {approvedBuildingModal.building.photos.map((photo, index) => (
+                        <img
+                          key={index}
+                          src={photo}
+                          alt={`Building photo ${index + 1}`}
+                          className="w-full h-24 object-cover rounded border"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}
