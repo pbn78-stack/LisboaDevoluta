@@ -1,3 +1,4 @@
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,41 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
   const [isPhotoEnlarged, setIsPhotoEnlarged] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [photoLoadStates, setPhotoLoadStates] = useState<{ [index: number]: 'loading' | 'loaded' | 'error' }>({});
   const photoContainerRef = useRef<HTMLDivElement>(null);
+
+  // Reset photo states when building data changes
+  useEffect(() => {
+    if (buildingData?.photos) {
+      const initialStates: { [index: number]: 'loading' | 'loaded' | 'error' } = {};
+      buildingData.photos.forEach((_, index) => {
+        initialStates[index] = 'loading';
+      });
+      setPhotoLoadStates(initialStates);
+      setCurrentPhotoIndex(0);
+    }
+  }, [buildingData?.photos]);
+
+  const handlePhotoLoad = (index: number) => {
+    setPhotoLoadStates(prev => ({
+      ...prev,
+      [index]: 'loaded'
+    }));
+  };
+
+  const handlePhotoError = (index: number) => {
+    setPhotoLoadStates(prev => ({
+      ...prev,
+      [index]: 'error'
+    }));
+  };
+
+  // Check if any photos are loaded
+  const hasAnyPhotoLoaded = Object.values(photoLoadStates).some(state => state === 'loaded');
+  
+  // Check if current photo is loaded
+  const isCurrentPhotoLoaded = photoLoadStates[currentPhotoIndex] === 'loaded';
+  const isCurrentPhotoError = photoLoadStates[currentPhotoIndex] === 'error';
 
   if (!isOpen || !buildingData) return null;
 
@@ -153,7 +188,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
           >
-            {buildingData.isLoadingPhotos ? (
+            {buildingData.isLoadingPhotos || (buildingData.photos.length > 0 && !hasAnyPhotoLoaded) ? (
               <div className="flex items-center justify-center h-full text-gray-500">
                 <div className="flex flex-col items-center gap-2">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
@@ -162,12 +197,37 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               </div>
             ) : buildingData.photos.length > 0 ? (
               <>
-                <img
-                  src={buildingData.photos[currentPhotoIndex]}
-                  alt={`Building photo ${currentPhotoIndex + 1}`}
-                  className="w-full h-full object-contain cursor-pointer"
-                  onClick={handlePhotoClick}
-                />
+                {/* Show loading state for current photo if not loaded */}
+                {!isCurrentPhotoLoaded && !isCurrentPhotoError && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-amber-50 z-10">
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
+                      <span className="font-['Work_Sans',Helvetica] text-sm">Loading photo...</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Hidden images for preloading */}
+                {buildingData.photos.map((photo, index) => (
+                  <img
+                    key={index}
+                    src={photo}
+                    alt={`Building photo ${index + 1} preload`}
+                    className="absolute opacity-0 pointer-events-none"
+                    onLoad={() => handlePhotoLoad(index)}
+                    onError={() => handlePhotoError(index)}
+                  />
+                ))}
+
+                {/* Current photo display */}
+                {(isCurrentPhotoLoaded || isCurrentPhotoError) && (
+                  <img
+                    src={buildingData.photos[currentPhotoIndex]}
+                    alt={`Building photo ${currentPhotoIndex + 1}`}
+                    className="w-full h-full object-contain cursor-pointer"
+                    onClick={handlePhotoClick}
+                  />
+                )}
 
                 {buildingData.photos.length > 1 && (
                   <>
@@ -355,12 +415,24 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               onTouchMove={onTouchMove}
               onTouchEnd={onTouchEnd}
             >
-              <img
-                src={buildingData.photos[currentPhotoIndex]}
-                alt={`Building photo ${currentPhotoIndex + 1} enlarged`}
-                className="max-w-full max-h-full object-contain cursor-pointer"
-                onClick={handleEnlargedPhotoClose}
-              />
+              {/* Show loading state for current enlarged photo if not loaded */}
+              {!isCurrentPhotoLoaded && !isCurrentPhotoError && (
+                <div className="absolute inset-0 flex items-center justify-center z-10">
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+                    <span className="font-['Work_Sans',Helvetica] text-white text-lg">Loading photo...</span>
+                  </div>
+                </div>
+              )}
+
+              {(isCurrentPhotoLoaded || isCurrentPhotoError) && (
+                <img
+                  src={buildingData.photos[currentPhotoIndex]}
+                  alt={`Building photo ${currentPhotoIndex + 1} enlarged`}
+                  className="max-w-full max-h-full object-contain cursor-pointer"
+                  onClick={handleEnlargedPhotoClose}
+                />
+              )}
 
               {buildingData.photos.length > 1 && (
                 <>
