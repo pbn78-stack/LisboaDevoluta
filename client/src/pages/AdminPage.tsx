@@ -277,7 +277,7 @@ export const AdminPage: React.FC = () => {
             zoom={15}
             markers={allMarkers.map(marker => ({
               ...marker,
-              // Use red pin for current building, regular pin for approved buildings
+              // Use default red pin for current building, custom pin for approved buildings
               icon: marker.isCurrentBuilding ? undefined : {
                 url: '/figmaAssets/map-pin-6.png',
                 scaledSize: { width: 53, height: 53 }
@@ -544,7 +544,7 @@ export const AdminPage: React.FC = () => {
               </div>
             )}
 
-            {/* Location Map */}
+            {/* Location Map - moved after photos */}
             <LocationMap building={building} />
 
             {/* Admin input fields */}
@@ -880,7 +880,7 @@ export const AdminPage: React.FC = () => {
               </div>
             )}
 
-            {/* Location Map */}
+            {/* Location Map - moved after photos */}
             <LocationMap building={building} />
 
             {/* Action buttons */}
