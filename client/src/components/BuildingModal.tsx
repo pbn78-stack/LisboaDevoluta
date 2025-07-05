@@ -188,7 +188,7 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
           >
-            {buildingData.isLoadingPhotos || (buildingData.photos.length > 0 && !hasAnyPhotoLoaded) ? (
+            {buildingData.isLoadingPhotos ? (
               <div className="flex items-center justify-center h-full text-gray-500">
                 <div className="flex flex-col items-center gap-2">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
@@ -197,37 +197,37 @@ export const BuildingModal: React.FC<BuildingModalProps> = ({
               </div>
             ) : buildingData.photos.length > 0 ? (
               <>
-                {/* Show loading state for current photo if not loaded */}
-                {!isCurrentPhotoLoaded && !isCurrentPhotoError && (
+                {/* Show loading state for current photo if not loaded and no photos loaded yet */}
+                {!hasAnyPhotoLoaded ? (
+                  <div className="absolute inset-0 flex items-center justify-center bg-amber-50 z-10">
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
+                      <span className="font-['Work_Sans',Helvetica] text-sm">Loading photos...</span>
+                    </div>
+                  </div>
+                ) : !isCurrentPhotoLoaded && !isCurrentPhotoError ? (
                   <div className="absolute inset-0 flex items-center justify-center bg-amber-50 z-10">
                     <div className="flex flex-col items-center gap-2">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-600"></div>
                       <span className="font-['Work_Sans',Helvetica] text-sm">Loading photo...</span>
                     </div>
                   </div>
-                )}
+                ) : null}
 
-                {/* Hidden images for preloading */}
+                {/* All images for preloading and display */}
                 {buildingData.photos.map((photo, index) => (
                   <img
                     key={index}
                     src={photo}
-                    alt={`Building photo ${index + 1} preload`}
-                    className="absolute opacity-0 pointer-events-none"
+                    alt={`Building photo ${index + 1}`}
+                    className={`w-full h-full object-contain cursor-pointer ${
+                      index === currentPhotoIndex ? 'block' : 'hidden'
+                    }`}
+                    onClick={handlePhotoClick}
                     onLoad={() => handlePhotoLoad(index)}
                     onError={() => handlePhotoError(index)}
                   />
                 ))}
-
-                {/* Current photo display */}
-                {(isCurrentPhotoLoaded || isCurrentPhotoError) && (
-                  <img
-                    src={buildingData.photos[currentPhotoIndex]}
-                    alt={`Building photo ${currentPhotoIndex + 1}`}
-                    className="w-full h-full object-contain cursor-pointer"
-                    onClick={handlePhotoClick}
-                  />
-                )}
 
                 {buildingData.photos.length > 1 && (
                   <>
