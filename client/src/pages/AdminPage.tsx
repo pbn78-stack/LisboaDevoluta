@@ -22,6 +22,7 @@ interface BuildingData {
   reportReason?: string;
   reportId?: number;
   buildingId?: number;
+  isLoadingPhotos?: boolean;
 }
 
 export const AdminPage: React.FC = () => {
@@ -275,35 +276,72 @@ export const AdminPage: React.FC = () => {
       if (markerData.isCurrentBuilding) return;
 
       try {
+        console.log('AdminPage: Loading building details for ID:', markerData.buildingId);
+        
         // Find the approved building data
         const approvedBuilding = approvedBuildings.find(b => b.id === markerData.buildingId);
         if (approvedBuilding) {
-          // Load full building details
+          // Show modal immediately with basic data
+          const modalData: BuildingData = {
+            id: approvedBuilding.id,
+            address: approvedBuilding.address,
+            photos: [], // Will be loaded asynchronously
+            dateAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'short', 
+              day: 'numeric' 
+            }),
+            timeAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleTimeString('en-US', { 
+              hour: '2-digit', 
+              minute: '2-digit' 
+            }),
+            comments: approvedBuilding.comments || '',
+            coordinates: approvedBuilding.coordinates,
+            status: 'approved',
+            isLoadingPhotos: true // Flag to show loading state
+          };
+          
+          setApprovedBuildingModal({ isOpen: true, building: modalData });
+          
+          // Load photos asynchronously
           const response = await fetch(`/api/buildings/${markerData.buildingId}/details`);
           if (response.ok) {
             const buildingDetails = await response.json();
-            const modalData: BuildingData = {
-              id: approvedBuilding.id,
-              address: approvedBuilding.address,
-              photos: buildingDetails.photos || [],
-              dateAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'short', 
-                day: 'numeric' 
-              }),
-              timeAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleTimeString('en-US', { 
-                hour: '2-digit', 
-                minute: '2-digit' 
-              }),
-              comments: buildingDetails.comments || '',
-              coordinates: approvedBuilding.coordinates,
-              status: 'approved'
-            };
-            setApprovedBuildingModal({ isOpen: true, building: modalData });
+            console.log('AdminPage: Loaded building photos:', buildingDetails.photos?.length || 0);
+            
+            // Update modal with photos
+            setApprovedBuildingModal(prev => prev.isOpen ? {
+              ...prev,
+              building: prev.building ? {
+                ...prev.building,
+                photos: buildingDetails.photos || [],
+                comments: buildingDetails.comments || prev.building.comments,
+                isLoadingPhotos: false
+              } : null
+            } : prev);
+          } else {
+            console.error('Failed to load building photos');
+            setApprovedBuildingModal(prev => prev.isOpen ? {
+              ...prev,
+              building: prev.building ? {
+                ...prev.building,
+                isLoadingPhotos: false
+              } : null
+            } : prev);
           }
+        } else {
+          console.error('Building not found in approved buildings list');
+          alert('Building details not available.');
         }
       } catch (error) {
-        console.error('Error loading approved building details:', error);
+        console.error('Error loading building details:', error);
+        setApprovedBuildingModal(prev => prev.isOpen ? {
+          ...prev,
+          building: prev.building ? {
+            ...prev.building,
+            isLoadingPhotos: false
+          } : null
+        } : prev);
       }
     };
 
@@ -319,7 +357,7 @@ export const AdminPage: React.FC = () => {
             markers={allMarkers.map(marker => ({
               ...marker,
               // Use default red pin for current building, custom pin for approved buildings
-              icon: marker.isCurrentBuilding ? undefined : {
+              icon: marker.isCurrentBuilding ? null : {
                 url: '/figmaAssets/map-pin-6.png',
                 scaledSize: { width: 53, height: 53 }
               }
@@ -410,9 +448,16 @@ export const AdminPage: React.FC = () => {
                     <p className="text-sm">{approvedBuildingModal.building.comments}</p>
                   </div>
                 )}
-                {approvedBuildingModal.building.photos && approvedBuildingModal.building.photos.length > 0 && (
-                  <div>
-                    <h4 className="font-semibold text-sm text-gray-600 mb-1">Photos</h4>
+                <div>
+                  <h4 className="font-semibold text-sm text-gray-600 mb-1">Photos</h4>
+                  {approvedBuildingModal.building.isLoadingPhotos ? (
+                    <div className="flex items-center justify-center h-24 text-gray-500">
+                      <div className="flex flex-col items-center gap-2">
+                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gray-600"></div>
+                        <span className="text-xs">Loading photos...</span>
+                      </div>
+                    </div>
+                  ) : approvedBuildingModal.building.photos && approvedBuildingModal.building.photos.length > 0 ? (
                     <div className="grid grid-cols-2 gap-2">
                       {approvedBuildingModal.building.photos.map((photo, index) => (
                         <img
@@ -423,8 +468,10 @@ export const AdminPage: React.FC = () => {
                         />
                       ))}
                     </div>
-                  </div>
-                )}
+                  ) : (
+                    <p className="text-gray-500 text-sm">No photos available</p>
+                  )}
+                </div>
               </div>
             </div>
           </div>
