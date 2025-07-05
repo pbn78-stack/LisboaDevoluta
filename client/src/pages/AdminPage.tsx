@@ -9,6 +9,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { AdminLogin } from '@/components/AdminLogin';
 import { GoogleMap } from '@/components/GoogleMap';
+import { BuildingModal } from '@/components/BuildingModal';
 
 interface BuildingData {
   id: string;
@@ -411,71 +412,7 @@ export const AdminPage: React.FC = () => {
           </div>
         )}
         
-        {/* Approved Building Modal */}
-        {approvedBuildingModal.isOpen && approvedBuildingModal.building && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-hidden">
-              <div className="p-4 border-b flex justify-between items-center">
-                <h3 className="font-semibold text-lg">Approved Building Details</h3>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setApprovedBuildingModal({ isOpen: false, building: null })}
-                  className="p-1"
-                >
-                  <X className="h-5 w-5" />
-                </Button>
-              </div>
-              <div className="p-4 space-y-4 max-h-[70vh] overflow-y-auto">
-                <div>
-                  <h4 className="font-semibold text-sm text-gray-600 mb-1">Address</h4>
-                  <a
-                    href={`https://www.google.com/maps?q=${approvedBuildingModal.building.coordinates.lat},${approvedBuildingModal.building.coordinates.lng}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 underline text-sm"
-                  >
-                    {approvedBuildingModal.building.address}
-                  </a>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-sm text-gray-600 mb-1">Added on</h4>
-                  <p className="text-sm">{approvedBuildingModal.building.dateAdded} at {approvedBuildingModal.building.timeAdded}</p>
-                </div>
-                {approvedBuildingModal.building.comments && (
-                  <div>
-                    <h4 className="font-semibold text-sm text-gray-600 mb-1">Comments</h4>
-                    <p className="text-sm">{approvedBuildingModal.building.comments}</p>
-                  </div>
-                )}
-                <div>
-                  <h4 className="font-semibold text-sm text-gray-600 mb-1">Photos</h4>
-                  {approvedBuildingModal.building.isLoadingPhotos ? (
-                    <div className="flex items-center justify-center h-24 text-gray-500">
-                      <div className="flex flex-col items-center gap-2">
-                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gray-600"></div>
-                        <span className="text-xs">Loading photos...</span>
-                      </div>
-                    </div>
-                  ) : approvedBuildingModal.building.photos && approvedBuildingModal.building.photos.length > 0 ? (
-                    <div className="grid grid-cols-2 gap-2">
-                      {approvedBuildingModal.building.photos.map((photo, index) => (
-                        <img
-                          key={index}
-                          src={photo}
-                          alt={`Building photo ${index + 1}`}
-                          className="w-full h-24 object-cover rounded border"
-                        />
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-gray-500 text-sm">No photos available</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        
       </div>
     );
   };
@@ -1251,6 +1188,13 @@ export const AdminPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Building Modal */}
+      <BuildingModal
+        isOpen={approvedBuildingModal.isOpen}
+        onClose={() => setApprovedBuildingModal({ isOpen: false, building: null })}
+        buildingData={approvedBuildingModal.building}
+      />
     </div>
   );
 };
