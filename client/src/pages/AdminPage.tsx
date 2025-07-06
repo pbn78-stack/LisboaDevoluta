@@ -428,6 +428,30 @@ export const AdminPage: React.FC = () => {
     const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
     const [isChangingAddress, setIsChangingAddress] = useState(false);
     
+    const handleMarkerClick = async (buildingId: string) => {
+      try {
+        const response = await fetch(`/api/buildings/${buildingId}/details`);
+        if (response.ok) {
+          const buildingDetails = await response.json();
+          
+          const modalData: BuildingData = {
+            id: buildingDetails.id.toString(),
+            address: buildingDetails.address,
+            photos: buildingDetails.photos || [],
+            dateAdded: new Date(buildingDetails.submittedAt).toLocaleDateString(),
+            timeAdded: new Date(buildingDetails.submittedAt).toLocaleTimeString(),
+            comments: buildingDetails.comments || '',
+            coordinates: buildingDetails.coordinates,
+            status: buildingDetails.status as 'pending' | 'approved' | 'reported'
+          };
+          
+          setApprovedBuildingModal({ isOpen: true, building: modalData });
+        }
+      } catch (error) {
+        console.error('Error fetching building details:', error);
+      }
+    };
+    
     // Create carousel items: photos + map
     const carouselItems = [
       ...building.photos,
