@@ -451,6 +451,52 @@ export const AdminPage: React.FC = () => {
         console.error('Error fetching building details:', error);
       }
     };
+
+    const handleChangeAddress = () => {
+      setIsChangingAddress(true);
+      setSelectedLocation(building.coordinates);
+    };
+
+    const handleLocationSelect = (location: { lat: number; lng: number }) => {
+      if (isChangingAddress) {
+        setSelectedLocation(location);
+      }
+    };
+
+    const handleSaveNewLocation = async () => {
+      if (!selectedLocation) return;
+
+      try {
+        const response = await fetch(`/api/buildings/${building.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            coordinates: selectedLocation,
+            address: `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`
+          }),
+        });
+
+        if (response.ok) {
+          // Update the building data locally
+          building.coordinates = selectedLocation;
+          building.address = `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`;
+          setIsChangingAddress(false);
+          alert('Location updated successfully!');
+        } else {
+          alert('Failed to update location. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error updating location:', error);
+        alert('An error occurred while updating the location.');
+      }
+    };
+
+    const handleCancelLocationChange = () => {
+      setIsChangingAddress(false);
+      setSelectedLocation(null);
+    };
     
     // Create carousel items: photos + map
     const carouselItems = [
@@ -701,20 +747,42 @@ export const AdminPage: React.FC = () => {
                           handleMarkerClick(markerData.buildingId);
                         }
                       }}
-                      selectedLocation={building.coordinates}
-                      showCenterPin={false}
+                      selectedLocation={selectedLocation || building.coordinates}
+                      showCenterPin={isChangingAddress}
+                      onClick={isChangingAddress ? handleLocationSelect : undefined}
                     />
                     <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded text-xs font-medium">
-                      Map View
+                      {isChangingAddress ? 'Click to select new location' : 'Map View'}
                     </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {/* Handle change address functionality here */}}
-                      className="absolute bottom-2 right-2 bg-white bg-opacity-90 hover:bg-white text-xs"
-                    >
-                      Change Address
-                    </Button>
+                    {!isChangingAddress ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handleChangeAddress}
+                        className="absolute bottom-2 right-2 bg-white bg-opacity-90 hover:bg-white text-xs"
+                      >
+                        Change Address
+                      </Button>
+                    ) : (
+                      <div className="absolute bottom-2 right-2 flex gap-1">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleCancelLocationChange}
+                          className="bg-white bg-opacity-90 hover:bg-white text-xs"
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleSaveNewLocation}
+                          className="bg-green-600 hover:bg-green-700 text-white text-xs"
+                        >
+                          Save
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 );
               } else if (building.photos && building.photos.length > 0) {
@@ -755,20 +823,42 @@ export const AdminPage: React.FC = () => {
                           handleMarkerClick(markerData.buildingId);
                         }
                       }}
-                      selectedLocation={building.coordinates}
-                      showCenterPin={false}
+                      selectedLocation={selectedLocation || building.coordinates}
+                      showCenterPin={isChangingAddress}
+                      onClick={isChangingAddress ? handleLocationSelect : undefined}
                     />
                     <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded text-xs font-medium">
-                      Map View - No Photos
+                      {isChangingAddress ? 'Click to select new location' : 'Map View - No Photos'}
                     </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {/* Handle change address functionality here */}}
-                      className="absolute bottom-2 right-2 bg-white bg-opacity-90 hover:bg-white text-xs"
-                    >
-                      Change Address
-                    </Button>
+                    {!isChangingAddress ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handleChangeAddress}
+                        className="absolute bottom-2 right-2 bg-white bg-opacity-90 hover:bg-white text-xs"
+                      >
+                        Change Address
+                      </Button>
+                    ) : (
+                      <div className="absolute bottom-2 right-2 flex gap-1">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleCancelLocationChange}
+                          className="bg-white bg-opacity-90 hover:bg-white text-xs"
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={handleSaveNewLocation}
+                          className="bg-green-600 hover:bg-green-700 text-white text-xs"
+                        >
+                          Save
+                        </Button>
+                      </div>
+                    )}
                   </div>
                 );
               }
