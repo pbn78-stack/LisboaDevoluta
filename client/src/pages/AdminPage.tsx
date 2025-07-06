@@ -467,6 +467,8 @@ export const AdminPage: React.FC = () => {
       if (!selectedLocation) return;
 
       try {
+        const newAddress = `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`;
+        
         const response = await fetch(`/api/buildings/${building.id}`, {
           method: 'PUT',
           headers: {
@@ -474,15 +476,25 @@ export const AdminPage: React.FC = () => {
           },
           body: JSON.stringify({
             coordinates: selectedLocation,
-            address: `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`
+            address: newAddress
           }),
         });
 
         if (response.ok) {
-          // Update the building data locally
+          // Update the building data locally to reflect the change immediately
           building.coordinates = selectedLocation;
-          building.address = `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`;
+          building.address = newAddress;
+          
+          // Update the parent state to refresh the list
+          setPendingBuildings(prev => 
+            prev.map(b => b.id === building.id 
+              ? { ...b, coordinates: selectedLocation, address: newAddress }
+              : b
+            )
+          );
+          
           setIsChangingAddress(false);
+          setSelectedLocation(null);
           alert('Location updated successfully!');
         } else {
           alert('Failed to update location. Please try again.');
@@ -496,6 +508,33 @@ export const AdminPage: React.FC = () => {
     const handleCancelLocationChange = () => {
       setIsChangingAddress(false);
       setSelectedLocation(null);
+    };
+
+    // Helper function to generate markers for the map
+    const getMapMarkers = () => {
+      const currentMarker = {
+        lat: (selectedLocation || building.coordinates).lat,
+        lng: (selectedLocation || building.coordinates).lng,
+        title: isChangingAddress ? 'Drag to new location' : building.address,
+        buildingId: building.id,
+        isDraggable: isChangingAddress
+      };
+
+      const approvedMarkers = isChangingAddress ? [] : approvedBuildings.map(approvedBuilding => ({
+        lat: approvedBuilding.coordinates.lat,
+        lng: approvedBuilding.coordinates.lng,
+        title: approvedBuilding.address,
+        buildingId: approvedBuilding.id,
+        isDraggable: false
+      }));
+
+      return [currentMarker, ...approvedMarkers];
+    };
+
+    const handleMarkerDragEnd = (markerData: any) => {
+      if (isChangingAddress && markerData.buildingId === building.id) {
+        setSelectedLocation({ lat: markerData.lat, lng: markerData.lng });
+      }
     };
     
     // Create carousel items: photos + map
@@ -724,31 +763,17 @@ export const AdminPage: React.FC = () => {
                 return (
                   <div className="w-full h-full relative">
                     <GoogleMap
-                      center={building.coordinates}
+                      center={selectedLocation || building.coordinates}
                       zoom={16}
-                      markers={[
-                        // Current building (red pin)
-                        {
-                          lat: building.coordinates.lat,
-                          lng: building.coordinates.lng,
-                          title: building.address,
-                          buildingId: building.id
-                        },
-                        // Approved buildings (default pins)
-                        ...approvedBuildings.map(approvedBuilding => ({
-                          lat: approvedBuilding.coordinates.lat,
-                          lng: approvedBuilding.coordinates.lng,
-                          title: approvedBuilding.address,
-                          buildingId: approvedBuilding.id
-                        }))
-                      ]}
+                      markers={getMapMarkers()}
                       onMarkerClick={(markerData) => {
-                        if (markerData.buildingId && markerData.buildingId !== building.id) {
+                        if (!isChangingAddress && markerData.buildingId && markerData.buildingId !== building.id) {
                           handleMarkerClick(markerData.buildingId);
                         }
                       }}
+                      onMarkerDragEnd={handleMarkerDragEnd}
                       selectedLocation={selectedLocation || building.coordinates}
-                      showCenterPin={isChangingAddress}
+                      showCenterPin={false}
                       onClick={isChangingAddress ? handleLocationSelect : undefined}
                     />
                     <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded text-xs font-medium">
@@ -800,31 +825,17 @@ export const AdminPage: React.FC = () => {
                 return (
                   <div className="w-full h-full relative">
                     <GoogleMap
-                      center={building.coordinates}
+                      center={selectedLocation || building.coordinates}
                       zoom={16}
-                      markers={[
-                        // Current building (red pin)
-                        {
-                          lat: building.coordinates.lat,
-                          lng: building.coordinates.lng,
-                          title: building.address,
-                          buildingId: building.id
-                        },
-                        // Approved buildings (default pins)
-                        ...approvedBuildings.map(approvedBuilding => ({
-                          lat: approvedBuilding.coordinates.lat,
-                          lng: approvedBuilding.coordinates.lng,
-                          title: approvedBuilding.address,
-                          buildingId: approvedBuilding.id
-                        }))
-                      ]}
+                      markers={getMapMarkers()}
                       onMarkerClick={(markerData) => {
-                        if (markerData.buildingId && markerData.buildingId !== building.id) {
+                        if (!isChangingAddress && markerData.buildingId && markerData.buildingId !== building.id) {
                           handleMarkerClick(markerData.buildingId);
                         }
                       }}
+                      onMarkerDragEnd={handleMarkerDragEnd}
                       selectedLocation={selectedLocation || building.coordinates}
-                      showCenterPin={isChangingAddress}
+                      showCenterPin={false}
                       onClick={isChangingAddress ? handleLocationSelect : undefined}
                     />
                     <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded text-xs font-medium">

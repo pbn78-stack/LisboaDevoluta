@@ -13,8 +13,9 @@ interface BuildingData {
 interface GoogleMapProps {
   center?: { lat: number; lng: number };
   zoom?: number;
-  markers?: Array<{ lat: number; lng: number; title?: string; buildingId?: string }>;
+  markers?: Array<{ lat: number; lng: number; title?: string; buildingId?: string; isDraggable?: boolean }>;
   onMarkerClick?: (markerData: { lat: number; lng: number; title?: string; buildingId?: string }) => void;
+  onMarkerDragEnd?: (markerData: { lat: number; lng: number; title?: string; buildingId?: string }) => void;
   onClick?: (location: { lat: number; lng: number }) => void;
   selectedLocation?: { lat: number; lng: number };
   showCenterPin?: boolean;
@@ -34,6 +35,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
   zoom = 13,
   markers = [],
   onMarkerClick,
+  onMarkerDragEnd,
   onClick,
   selectedLocation,
   showCenterPin = false,
@@ -223,14 +225,28 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
       for (let i = startIndex; i < endIndex; i++) {
         const marker = markers[i];
         try {
+          // Use different icons for draggable markers (red) vs normal markers (blue)
+          const iconConfig = marker.isDraggable 
+            ? {
+                path: window.google.maps.SymbolPath.BACKWARD_CLOSED_ARROW,
+                scale: 6,
+                fillColor: '#ff0000',
+                fillOpacity: 1,
+                strokeColor: '#ffffff',
+                strokeWeight: 2,
+                rotation: 180
+              }
+            : {
+                url: '/figmaAssets/map-pin-6.png',
+                scaledSize: new window.google.maps.Size(53, 53)
+              };
+
           const googleMarker = new window.google.maps.Marker({
             position: { lat: marker.lat, lng: marker.lng },
             map: mapInstanceRef.current,
             title: marker.title,
-            icon: {
-              url: '/figmaAssets/map-pin-6.png',
-              scaledSize: new window.google.maps.Size(53, 53)
-            }
+            icon: iconConfig,
+            draggable: marker.isDraggable || false
           });
 
           // Add click listener
@@ -238,6 +254,19 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
             googleMarker.addListener('click', (event: any) => {
               onMarkerClick(marker);
               event.stop?.();
+            });
+          }
+
+          // Add drag end listener for draggable markers
+          if (marker.isDraggable && onMarkerDragEnd) {
+            googleMarker.addListener('dragend', (event: any) => {
+              const newPosition = event.latLng;
+              onMarkerDragEnd({
+                lat: newPosition.lat(),
+                lng: newPosition.lng(),
+                title: marker.title,
+                buildingId: marker.buildingId
+              });
             });
           }
 
