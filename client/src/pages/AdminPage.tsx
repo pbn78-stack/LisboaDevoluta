@@ -41,6 +41,8 @@ export const AdminPage: React.FC = () => {
     isOpen: boolean;
     building: BuildingData | null;
   }>({ isOpen: false, building: null });
+  const [selectedBuilding, setSelectedBuilding] = useState<BuildingData | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Check authentication status on mount
   useEffect(() => {
@@ -423,6 +425,106 @@ export const AdminPage: React.FC = () => {
     const [co2Saved, setCo2Saved] = useState('');
     const [isPhotoEnlarged, setIsPhotoEnlarged] = useState(false);
     const [touchStartX, setTouchStartX] = useState(0);
+    const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number } | null>(null);
+    const [isChangingAddress, setIsChangingAddress] = useState(false);
+    
+    // Create carousel items: photos + map
+    const carouselItems = [
+      ...building.photos,
+      'MAP_VIEW' // Special item for map
+    ];
+    
+    const totalItems = carouselItems.length;
+
+    // Create markers for approved buildings + current building
+    const allMarkers = [
+      ...approvedBuildings.map(b => ({
+        lat: b.coordinates.lat,
+        lng: b.coordinates.lng,
+        title: b.address,
+        buildingId: b.id
+      })),
+      {
+        lat: building.coordinates.lat,
+        lng: building.coordinates.lng,
+        title: building.address,
+        buildingId: building.id,
+        isCurrentBuilding: true
+      }
+    ];
+
+    const handleLocationChange = async () => {
+      if (!selectedLocation) return;
+
+      try {
+        const response = await fetch(`/api/buildings/${building.id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            coordinates: selectedLocation,
+            address: `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`
+          }),
+        });
+
+        if (response.ok) {
+          // Update building coordinates locally
+          building.coordinates = selectedLocation;
+          building.address = `Location: ${selectedLocation.lat.toFixed(6)}, ${selectedLocation.lng.toFixed(6)}`;
+          setIsChangingAddress(false);
+          setSelectedLocation(null);
+          alert('Location updated successfully!');
+          // Force re-render by updating the pending buildings state
+          setPendingBuildings(prev => prev.map(b => 
+            b.id === building.id ? { ...b, coordinates: selectedLocation, address: building.address } : b
+          ));
+        } else {
+          alert('Failed to update location. Please try again.');
+        }
+      } catch (error) {
+        console.error('Error updating location:', error);
+        alert('An error occurred while updating the location.');
+      }
+    };
+
+    const handleApprovedBuildingClick = async (markerData: any) => {
+      // Don't handle clicks on the current building being reviewed
+      if (markerData.isCurrentBuilding) return;
+
+      try {
+        console.log('AdminPage: Loading building details for ID:', markerData.buildingId);
+        
+        // Find the approved building data
+        const approvedBuilding = approvedBuildings.find(b => b.id === markerData.buildingId);
+        if (approvedBuilding) {
+          // Show modal immediately with basic data
+          const modalData: BuildingData = {
+            id: approvedBuilding.id,
+            address: approvedBuilding.address,
+            photos: [], // Will be loaded asynchronously
+            dateAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'short', 
+              day: 'numeric' 
+            }),
+            timeAdded: new Date(approvedBuilding.submittedAt || Date.now()).toLocaleTimeString('en-US', { 
+              hour: '2-digit', 
+              minute: '2-digit' 
+            }),
+            comments: approvedBuilding.comments || '',
+            coordinates: approvedBuilding.coordinates,
+            status: 'approved',
+            isLoadingPhotos: true
+          };
+          
+          setSelectedBuilding(modalData);
+          setIsModalOpen(true);
+        }
+      } catch (error) {
+        console.error('AdminPage: Error handling building click:', error);
+      }
+    };
 
     const handleApprove = async () => {
       // Validate required fields
@@ -626,9 +728,6 @@ export const AdminPage: React.FC = () => {
                 </p>
               </div>
             )}
-
-            {/* Location Map - moved after photos */}
-            <LocationMap building={building} />
 
             {/* Admin input fields */}
             <div className="space-y-3 pt-2 border-t border-gray-200">
@@ -963,8 +1062,7 @@ export const AdminPage: React.FC = () => {
               </div>
             )}
 
-            {/* Location Map - moved after photos */}
-            <LocationMap building={building} />
+
 
             {/* Action buttons */}
             <div className="flex justify-between items-center pt-2">
@@ -1194,6 +1292,13 @@ export const AdminPage: React.FC = () => {
         isOpen={approvedBuildingModal.isOpen}
         onClose={() => setApprovedBuildingModal({ isOpen: false, building: null })}
         buildingData={approvedBuildingModal.building}
+      />
+      
+      {/* Secondary Building Modal for approved buildings clicked on map */}
+      <BuildingModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        buildingData={selectedBuilding}
       />
     </div>
   );
