@@ -638,53 +638,155 @@ export const AdminPage: React.FC = () => {
       <>
       <Card className="bg-amber-50 rounded-2xl max-w-md w-full mb-4">
         <CardContent className="p-0">
-          {/* Photo carousel */}
+          {/* Photo and Map carousel */}
           <div 
             className="relative h-64 bg-amber-50 rounded-t-2xl overflow-hidden"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
           >
-            {building.photos && building.photos.length > 0 ? (
-              <img
-                src={building.photos[currentPhotoIndex]}
-                alt={`Building photo ${currentPhotoIndex + 1}`}
-                className="w-full h-full object-contain cursor-pointer"
-                onClick={handlePhotoClick}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gray-200">
-                <p className="text-gray-500 text-sm">No photos available</p>
-              </div>
-            )}
+            {(() => {
+              const totalItems = (building.photos?.length || 0) + 1; // +1 for map
+              const isMapView = currentPhotoIndex === (building.photos?.length || 0);
+              
+              if (isMapView) {
+                // Show map view as last item in carousel
+                return (
+                  <div className="w-full h-full relative">
+                    <GoogleMap
+                      center={building.coordinates}
+                      zoom={16}
+                      markers={[
+                        // Current building (red pin)
+                        {
+                          lat: building.coordinates.lat,
+                          lng: building.coordinates.lng,
+                          title: building.address,
+                          buildingId: building.id
+                        },
+                        // Approved buildings (default pins)
+                        ...approvedBuildings.map(approvedBuilding => ({
+                          lat: approvedBuilding.coordinates.lat,
+                          lng: approvedBuilding.coordinates.lng,
+                          title: approvedBuilding.address,
+                          buildingId: approvedBuilding.id
+                        }))
+                      ]}
+                      onMarkerClick={(markerData) => {
+                        if (markerData.buildingId && markerData.buildingId !== building.id) {
+                          handleMarkerClick(markerData.buildingId);
+                        }
+                      }}
+                      selectedLocation={building.coordinates}
+                      showCenterPin={false}
+                    />
+                    <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded text-xs font-medium">
+                      Map View
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {/* Handle change address functionality here */}}
+                      className="absolute bottom-2 right-2 bg-white bg-opacity-90 hover:bg-white text-xs"
+                    >
+                      Change Address
+                    </Button>
+                  </div>
+                );
+              } else if (building.photos && building.photos.length > 0) {
+                // Show photo
+                return (
+                  <img
+                    src={building.photos[currentPhotoIndex]}
+                    alt={`Building photo ${currentPhotoIndex + 1}`}
+                    className="w-full h-full object-contain cursor-pointer"
+                    onClick={handlePhotoClick}
+                  />
+                );
+              } else {
+                // No photos available, show map as default view
+                return (
+                  <div className="w-full h-full relative">
+                    <GoogleMap
+                      center={building.coordinates}
+                      zoom={16}
+                      markers={[
+                        // Current building (red pin)
+                        {
+                          lat: building.coordinates.lat,
+                          lng: building.coordinates.lng,
+                          title: building.address,
+                          buildingId: building.id
+                        },
+                        // Approved buildings (default pins)
+                        ...approvedBuildings.map(approvedBuilding => ({
+                          lat: approvedBuilding.coordinates.lat,
+                          lng: approvedBuilding.coordinates.lng,
+                          title: approvedBuilding.address,
+                          buildingId: approvedBuilding.id
+                        }))
+                      ]}
+                      onMarkerClick={(markerData) => {
+                        if (markerData.buildingId && markerData.buildingId !== building.id) {
+                          handleMarkerClick(markerData.buildingId);
+                        }
+                      }}
+                      selectedLocation={building.coordinates}
+                      showCenterPin={false}
+                    />
+                    <div className="absolute top-2 left-2 bg-white bg-opacity-90 px-2 py-1 rounded text-xs font-medium">
+                      Map View - No Photos
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {/* Handle change address functionality here */}}
+                      className="absolute bottom-2 right-2 bg-white bg-opacity-90 hover:bg-white text-xs"
+                    >
+                      Change Address
+                    </Button>
+                  </div>
+                );
+              }
+            })()}
 
-            {building.photos && building.photos.length > 1 && (
+            {/* Navigation buttons - show when there are multiple items */}
+            {((building.photos?.length || 0) + 1) > 1 && (
               <>
                 <button
-                  onClick={() => setCurrentPhotoIndex(prev => 
-                    prev === 0 ? building.photos.length - 1 : prev - 1
-                  )}
+                  onClick={() => setCurrentPhotoIndex(prev => {
+                    const totalItems = (building.photos?.length || 0) + 1;
+                    return prev === 0 ? totalItems - 1 : prev - 1;
+                  })}
                   className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 rounded-full p-1 hover:bg-opacity-100"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
-                  onClick={() => setCurrentPhotoIndex(prev => 
-                    prev === building.photos.length - 1 ? 0 : prev + 1
-                  )}
+                  onClick={() => setCurrentPhotoIndex(prev => {
+                    const totalItems = (building.photos?.length || 0) + 1;
+                    return prev === totalItems - 1 ? 0 : prev + 1;
+                  })}
                   className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 rounded-full p-1 hover:bg-opacity-100"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
                 <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
-                  {building.photos.map((_, index) => (
+                  {/* Photo indicators */}
+                  {building.photos?.map((_, index) => (
                     <div
-                      key={index}
+                      key={`photo-${index}`}
                       className={`w-2 h-2 rounded-full ${
                         index === currentPhotoIndex ? 'bg-white' : 'bg-white bg-opacity-50'
                       }`}
                     />
                   ))}
+                  {/* Map indicator */}
+                  <div
+                    className={`w-2 h-2 rounded-full ${
+                      currentPhotoIndex === (building.photos?.length || 0) ? 'bg-white' : 'bg-white bg-opacity-50'
+                    }`}
+                  />
                 </div>
               </>
             )}
