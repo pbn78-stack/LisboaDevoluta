@@ -109,12 +109,17 @@ export const storage = {
 
   deleteBuilding: async (id: number): Promise<boolean> => {
     try {
+      console.log(`Attempting to delete building with ID: ${id}`);
+      
       // First delete any reports associated with this building
-      await db.delete(reports).where(eq(reports.buildingId, id));
+      const deletedReports = await db.delete(reports).where(eq(reports.buildingId, id));
+      console.log(`Deleted ${deletedReports.length} reports for building ${id}`);
 
       // Then delete the building
-      const result = await db.delete(buildings).where(eq(buildings.id, id));
-      return result.length > 0;
+      const deletedBuildings = await db.delete(buildings).where(eq(buildings.id, id));
+      console.log(`Deleted ${deletedBuildings.length} buildings with ID ${id}`);
+      
+      return deletedBuildings.length > 0;
     } catch (error) {
       console.error('Error deleting building:', error);
       return false;

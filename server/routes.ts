@@ -323,6 +323,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Building not found" });
       }
 
+      // Invalidate cache when building is deleted
+      console.log("Invalidating approved buildings cache due to building deletion");
+      approvedBuildingsCache = null;
+      cacheTimestamp = 0;
+
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ error: "Failed to delete building" });
@@ -406,6 +411,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(result);
     } catch (error) {
       res.status(500).json({ error: "Debug failed" });
+    }
+  });
+
+  // Debug route to manually refresh cache
+  app.post("/api/debug/refresh-cache", requireAdminAuth, async (req, res) => {
+    try {
+      console.log("Manually refreshing approved buildings cache");
+      approvedBuildingsCache = null;
+      cacheTimestamp = 0;
+      res.json({ success: true, message: "Cache refreshed" });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to refresh cache" });
     }
   });
 
