@@ -194,7 +194,7 @@ export const AutoLayout = (): JSX.Element => {
             <img
               className="w-[141px] h-[80px] object-cover"
               alt="Lisboa Devoluta logo"
-              src="/figmaAssets/new logo pt.png"
+              src="/figmaAssets/logo 1.png"
             />
             <img
               className="max-w-[267px] h-auto object-contain"
