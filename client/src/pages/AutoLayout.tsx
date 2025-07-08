@@ -199,7 +199,7 @@ export const AutoLayout = (): JSX.Element => {
             <img
               className="max-w-[267px] h-auto object-contain"
               alt="Lisboa Devoluta text"
-              src={language === 'pt' ? "/figmaAssets/devoluta.png" : "/figmaAssets/95857504-9531-4b0c-8a8e-2715ef937974.png"}
+              src="/figmaAssets/new logo pt.png"
             />
           </header>
 
