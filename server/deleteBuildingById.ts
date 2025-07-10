@@ -1,5 +1,16 @@
 
 import { storage } from "./storage";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+import { buildings, reports } from "../shared/schema";
+import { eq } from "drizzle-orm";
+
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL environment variable is not set");
+}
+
+const client = postgres(process.env.DATABASE_URL);
+const db = drizzle(client);
 
 async function deleteBuildingById() {
   try {
@@ -22,17 +33,28 @@ async function deleteBuildingById() {
       status: building.status
     });
     
-    // Delete the building
-    const deleted = await storage.deleteBuilding(buildingId);
+    // First delete any reports associated with this building
+    console.log(`Deleting reports for building ${buildingId}...`);
+    const deletedReports = await db.delete(reports).where(eq(reports.buildingId, buildingId));
+    console.log(`Deleted reports result:`, deletedReports);
     
-    if (deleted) {
+    // Then delete the building directly using drizzle
+    console.log(`Deleting building ${buildingId}...`);
+    const deletedBuildings = await db.delete(buildings).where(eq(buildings.id, buildingId));
+    console.log(`Deleted buildings result:`, deletedBuildings);
+    
+    // Verify deletion
+    const verifyBuilding = await storage.getBuildingById(buildingId);
+    if (!verifyBuilding) {
       console.log(`✅ Building ID ${buildingId} deleted successfully!`);
     } else {
-      console.log(`❌ Failed to delete building ID ${buildingId}`);
+      console.log(`❌ Building ID ${buildingId} still exists after deletion attempt`);
     }
     
   } catch (error) {
     console.error('Error deleting building:', error);
+  } finally {
+    await client.end();
   }
 }
 
