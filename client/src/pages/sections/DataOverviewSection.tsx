@@ -56,7 +56,7 @@ export const DataOverviewSection = ({ approvedBuildings = [], isDesktopVertical 
     const result = {
       markedBuildings: totalBuildings.toLocaleString(),
       potentialResidents: totalResidents.toLocaleString(),
-      co2Saved: `${totalCo2Saved}t`
+      co2Saved: `${Math.round(totalCo2Saved)}t`
     };
 
     return result;
