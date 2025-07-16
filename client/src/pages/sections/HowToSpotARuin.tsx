@@ -79,6 +79,10 @@ export const HowToSpotARuin = (): JSX.Element => {
                   className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
                   dangerouslySetInnerHTML={{ __html: t('map.importance.para4') }}
                 />
+                <p 
+                  className="font-work-sans text-base tracking-[0.08px] leading-6 text-black"
+                  dangerouslySetInnerHTML={{ __html: t('map.importance.para5') }}
+                />
               </div>
             </AccordionContent>
           </AccordionItem>
