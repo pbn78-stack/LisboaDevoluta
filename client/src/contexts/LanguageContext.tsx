@@ -297,7 +297,7 @@ const translations: Record<Language, Record<string, string>> = {
     'map.importance.para1': 'Lisboa Devoluta <strong>maps abandoned and decaying buildings across</strong> the Lisbon Metropolitan Area.',
     'map.importance.para2': 'Why? Because we believe the true scale of this problem is still invisible — <strong>and that needs to change</strong>.',
     'map.importance.para3': 'By collecting and publishing this data, <strong>we aim to show citizens, municipalities, and policymakers</strong> just how many buildings are being lost to neglect — and how many <strong>people could live in them</strong>.',
-    'map.importance.para4': '<strong>Our ultimate goal</strong> is to help <strong>shape urban policies and preventive processes</strong> that stop buildings from reaching the point of abandonment in the first place — <strong>keeping them habitable, lived-in, and part of a more affordable and inclusive Lisbon</strong>. <strong>Your contribution helps</strong> turn visibility into action. Let\'s stop hiding this crisis in plain sight!',
+    'map.importance.para4': '<strong>Our ultimate goal</strong> is to help <strong>shape urban policies and preventive processes</strong> that stop buildings from reaching the point of abandonment in the first place — <strong>keeping them habitable, lived-in, and part of a more affordable and inclusive Lisbon</strong>.       <strong>Your contribution helps</strong> turn visibility into action. Let\'s stop hiding this crisis in plain sight!',
 
     // Building Modal
     'modal.building.address': 'Address',
