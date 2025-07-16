@@ -293,7 +293,7 @@ const translations: Record<Language, Record<string, string>> = {
     'location.existing.buildings': 'Existing buildings already submitted',
 
     // MapSection (Why is this project important)
-    'map.importance.title': 'Why is this project important?',
+    'map.importance.title': 'The purpose of this project',
     'map.importance.para1': 'This project aims at <strong>mapping all dilapidated buildings</strong> in Lisbon city, estimate how many people could live in them, and how much CO₂ could be saved through restoration. <strong>All data will be made public</strong> to support actions by municipalities and organizations.',
     'map.importance.para2': 'Lisbon\'s <strong>housing crisis</strong> has been <strong>critical for years</strong>. While most attention goes to <strong>Airbnb</strong> and <strong>short-term rentals</strong>, freeing up those units offers only a short-term fix.',
     'map.importance.para3': '<strong>Reconstructing abandoned buildings</strong>, however, could be part of a <strong>long-term solution</strong>—especially if supported by policy changes.',
