@@ -131,10 +131,10 @@ const translations: Record<Language, Record<string, string>> = {
 
     // MapSection (Why is this project important)
     'map.importance.title': 'Porque é importante este projeto?',
-    'map.importance.para1': 'Este projeto visa <strong>mapear todos os edifícios devolutos</strong> na área metropolitana de Lisboa , estimar quantas pessoas poderiam habitá-los e quanto CO₂ poderia ser poupado através da reabilitação. <strong>Todos os dados serão públicos</strong> para apoiar ações de Câmaras Municipais e organizações.',
-    'map.importance.para2': '<strong>A crise da habitação</strong> em Lisboa é <strong>grave há anos</strong>. Embora a atenção se concentre no <strong>Alojamento Local</strong> e <strong>nas rendas de curta duração</strong>, libertar essas unidades oferece apenas uma solução temporária.',
-    'map.importance.para3': '<strong>Reabilitar edifícios devolutos</strong> pode ser <strong>uma solução a longo prazo</strong> — especialmente se acompanhada por alterações políticas.',
-    'map.importance.para4': 'Atualmente, <strong>as Câmaras Municipais não tem uma visão clara do problema</strong> e promove a <strong>construção massiva</strong> na periferia — destruindo ecossistemas, aumentando risco de cheias e criando habitação cara que <strong>não serve a maioria dos cidadãos</strong>.',
+    'map.importance.para1': 'Lisboa Devoluta <strong>mapeia edifícios abandonados e em decadência</strong> na Área Metropolitana de Lisboa.',
+    'map.importance.para2': 'Porquê? Porque acreditamos que a verdadeira escala deste problema ainda é invisível — <strong>e isso precisa de mudar</strong>.',
+    'map.importance.para3': 'Ao recolher e publicar estes dados, <strong>pretendemos mostrar a cidadãos, municípios e decisores políticos</strong> quantos edifícios estão a ser perdidos por negligência — e quantas <strong>pessoas poderiam viver neles</strong>.',
+    'map.importance.para4': '<strong>O nosso objetivo final</strong> é ajudar a <strong>moldar políticas urbanas e processos preventivos</strong> que impeçam os edifícios de chegar ao ponto de abandono — <strong>mantendo-os habitáveis, habitados e parte de uma Lisboa mais acessível e inclusiva</strong>. <strong>A sua contribuição ajuda</strong> a transformar visibilidade em ação. Vamos parar de esconder esta crise à vista de todos!',
 
     // Building Modal
     'modal.building.address': 'Morada',
@@ -294,10 +294,10 @@ const translations: Record<Language, Record<string, string>> = {
 
     // MapSection (Why is this project important)
     'map.importance.title': 'The purpose of this project',
-    'map.importance.para1': 'This project aims at <strong>mapping all dilapidated buildings</strong> in Lisbon city, estimate how many people could live in them, and how much CO₂ could be saved through restoration. <strong>All data will be made public</strong> to support actions by municipalities and organizations.',
-    'map.importance.para2': 'Lisbon\'s <strong>housing crisis</strong> has been <strong>critical for years</strong>. While most attention goes to <strong>Airbnb</strong> and <strong>short-term rentals</strong>, freeing up those units offers only a short-term fix.',
-    'map.importance.para3': '<strong>Reconstructing abandoned buildings</strong>, however, could be part of a <strong>long-term solution</strong>—especially if supported by policy changes.',
-    'map.importance.para4': 'Today, the <strong>municipality lacks a clear picture</strong> of the problem and instead promotes <strong>mass construction</strong> on the outskirts—destroying ecosystems, increasing flood risks, and offering high-priced housing <strong>that doesn\'t serve average citizens</strong>.',
+    'map.importance.para1': 'Lisboa Devoluta <strong>maps abandoned and decaying buildings across</strong> the Lisbon Metropolitan Area.',
+    'map.importance.para2': 'Why? Because we believe the true scale of this problem is still invisible — <strong>and that needs to change</strong>.',
+    'map.importance.para3': 'By collecting and publishing this data, <strong>we aim to show citizens, municipalities, and policymakers</strong> just how many buildings are being lost to neglect — and how many <strong>people could live in them</strong>.',
+    'map.importance.para4': '<strong>Our ultimate goal</strong> is to help <strong>shape urban policies and preventive processes</strong> that stop buildings from reaching the point of abandonment in the first place — <strong>keeping them habitable, lived-in, and part of a more affordable and inclusive Lisbon</strong>. <strong>Your contribution helps</strong> turn visibility into action. Let\'s stop hiding this crisis in plain sight!',
 
     // Building Modal
     'modal.building.address': 'Address',
