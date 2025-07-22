@@ -51,11 +51,11 @@ export const ProjectDescriptionSection = (): JSX.Element => {
                 <div className="p-1">
                   <Card className="border-none shadow-none">
                     <CardContent className="flex flex-col items-center p-0">
-                      <div className="relative w-[267px] h-[300px] overflow-hidden">
+                      <div className="relative w-[267px] h-[300px] overflow-hidden rounded-lg">
                         <img
                           src={item.image}
                           alt={item.alt}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover rounded-lg"
                         />
                       </div>
                       <div className="mt-4 mb-2 font-bold text-lg text-center font-['Work_Sans',Helvetica]">
