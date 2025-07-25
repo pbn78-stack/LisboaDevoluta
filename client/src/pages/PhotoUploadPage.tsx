@@ -142,17 +142,14 @@ export const PhotoUploadPage: React.FC = () => {
     console.log('Camera capture triggered', event.target.files?.length || 0, 'files');
     const files = event.target.files;
     
-    // Immediately clear the input to prevent value persistence issues on mobile
-    const input = event.target;
-    const filesCopy = files ? Array.from(files) : [];
-    
-    // Clear input value immediately to allow repeated captures
-    input.value = '';
-    
-    if (!files || files.length === 0 || filesCopy.length === 0) {
+    if (!files || files.length === 0) {
       console.log('No files captured from camera - possibly cancelled or failed');
       return;
     }
+    
+    // Make a copy of files before clearing input
+    const filesCopy = Array.from(files);
+    console.log('Files copied successfully:', filesCopy.length);
     
     setIsProcessingPhoto(true);
     console.log('Camera files captured:', filesCopy.length);
@@ -184,6 +181,10 @@ export const PhotoUploadPage: React.FC = () => {
       alert('Failed to process camera photo. Please try again.');
     } finally {
       setIsProcessingPhoto(false);
+      // Clear the input value after processing to allow taking another photo
+      setTimeout(() => {
+        event.target.value = '';
+      }, 100);
     }
   };
 
@@ -338,23 +339,15 @@ export const PhotoUploadPage: React.FC = () => {
                     alert('Please wait for the current photo to finish processing.');
                     return;
                   }
+                  console.log('Camera label clicked - Mobile:', isMobile);
+                  // Let the native label behavior handle the file input trigger
                   
-                  // Don't prevent default for mobile, let the label handle the click
-                  if (!isMobile) {
-                    console.log('Camera label clicked - Desktop');
-                    // For desktop, we can use our custom trigger
-                    e.preventDefault();
-                    triggerCameraCapture();
-                  } else {
-                    console.log('Camera label clicked - Mobile, using native label behavior');
-                    // For mobile, let the native label->input association work
-                    // but still reset the input value to ensure clean captures
-                    setTimeout(() => {
-                      const input = cameraInputRef.current;
-                      if (input) {
-                        input.value = '';
-                      }
-                    }, 10);
+                  // Add some debugging for mobile
+                  if (isMobile) {
+                    const input = cameraInputRef.current;
+                    console.log('Camera input ref exists:', !!input);
+                    console.log('Camera input disabled:', input?.disabled);
+                    console.log('Camera input value before click:', input?.value);
                   }
                 }}
               >
