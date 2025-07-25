@@ -258,14 +258,21 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
     
-    // CRITICAL: Clear input immediately BEFORE processing starts
-    const input = event.target;
-    input.value = '';
-    console.log('Input cleared immediately to prevent value persistence issues');
-    
-    // Make a copy of files for processing
+    // Make a copy of files FIRST before any operations
     const filesCopy = Array.from(files);
     console.log('Files copied successfully:', filesCopy.length);
+    
+    // Debug file accessibility immediately
+    filesCopy.forEach((file, index) => {
+      console.log(`=== CAMERA FILE DEBUG ${index + 1} ===`);
+      console.log('File name:', file.name);
+      console.log('File size:', file.size, 'bytes');
+      console.log('File type:', file.type);
+      console.log('File constructor:', file.constructor.name);
+      console.log('File lastModified:', file.lastModified);
+      console.log('File accessible:', file.size > 0);
+      console.log('=== END DEBUG ===');
+    });
     
     // Pre-validation: Check file sizes before any processing
     for (const file of filesCopy) {
@@ -282,77 +289,48 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
     
-    // Check if this is the first capture and handle memory carefully
+    // Check if this is the first capture
     const isFirstCapture = isFirstCaptureRef.current;
     if (isFirstCapture) {
-      console.log('First camera capture detected - using memory-safe processing');
+      console.log('First camera capture detected - processing immediately without delay');
       isFirstCaptureRef.current = false;
-      
-      // Force garbage collection before first capture
-      forceGarbageCollection();
-      
-      // CRITICAL: Add processing delay to let camera file settle in memory
-      console.log('Adding 2-second delay before processing first capture...');
-      await new Promise(resolve => setTimeout(resolve, 2000));
     }
     
     setIsProcessingPhoto(true);
     console.log('Camera files captured:', filesCopy.length, 'First capture:', isFirstCapture);
     
-    // Add processing timeout at the top level
-    const processingTimeoutId = setTimeout(() => {
-      console.error('Camera processing timeout - cancelling operation');
-      setIsProcessingPhoto(false);
-      alert('Photo processing timed out. Please try again with a smaller image.');
-    }, 45000); // 45 second timeout for the entire operation
+    // Test file accessibility after setting processing state
+    console.log('Testing file accessibility after state change...');
+    filesCopy.forEach((file, index) => {
+      console.log(`File ${index + 1} accessibility test:`, file.size > 0 ? 'OK' : 'FAILED');
+    });
 
     try {
       const processedPhotos: string[] = [];
 
-      // Process files sequentially to avoid memory issues
+      // Process files sequentially - camera files processed immediately like gallery files
       for (const file of filesCopy) {
         try {
           console.log(`Processing camera file: ${file.name}, Size: ${formatFileSize(file.size)}, Type: ${file.type}`);
           
-          // Monitor memory pressure during processing
-          try {
-            const memoryInfo = (performance as any).memory;
-            if (memoryInfo) {
-              const memoryUsageRatio = memoryInfo.usedJSHeapSize / memoryInfo.jsHeapSizeLimit;
-              console.log(`Memory usage: ${(memoryUsageRatio * 100).toFixed(1)}%`);
-              
-              if (memoryUsageRatio > 0.8) {
-                console.warn('High memory usage detected, forcing cleanup');
-                forceGarbageCollection();
-                await new Promise(resolve => setTimeout(resolve, 500));
-              }
-            }
-          } catch (e) {
-            // Memory API not available, continue normally
-          }
+          // Test file accessibility right before compression
+          console.log('File accessibility before compression:', file.size > 0 ? 'OK' : 'FAILED');
           
-          // For first capture, use more conservative memory management
-          if (isFirstCapture) {
-            console.log('Pre-processing memory cleanup for first capture');
-            forceGarbageCollection();
-            await new Promise(resolve => setTimeout(resolve, 200));
+          if (file.size === 0) {
+            console.error('File has become inaccessible - skipping compression');
+            throw new Error('Camera file became inaccessible');
           }
           
           const startTime = Date.now();
+          
+          // Process camera files immediately without delays - same as gallery files
           const dataUrl = await processImageFile(file, isFirstCapture);
           const processingTime = Date.now() - startTime;
           
-          console.log(`Compression completed in ${processingTime}ms`);
+          console.log(`Camera compression completed in ${processingTime}ms`);
           
           processedPhotos.push(dataUrl);
           trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
-          
-          // Post-processing cleanup for first capture
-          if (isFirstCapture) {
-            console.log('Post-processing cleanup for first capture');
-            await new Promise(resolve => setTimeout(resolve, 300));
-            forceGarbageCollection();
-          }
           
         } catch (error) {
           console.error('Error processing camera file:', error);
@@ -376,9 +354,6 @@ export const PhotoUploadPage: React.FC = () => {
         }
       }
 
-      // Clear timeout if we completed successfully
-      clearTimeout(processingTimeoutId);
-
       if (processedPhotos.length > 0) {
         setUploadedPhotos(prev => [...prev, ...processedPhotos]);
         console.log(`Successfully processed ${processedPhotos.length} camera photos`);
@@ -390,7 +365,6 @@ export const PhotoUploadPage: React.FC = () => {
         trackEvent('interaction', 'photo_upload', 'camera_capture_failed');
       }
     } catch (error) {
-      clearTimeout(processingTimeoutId);
       console.error('Unexpected error in camera capture:', error);
       
       // Enhanced error reporting
@@ -408,12 +382,12 @@ export const PhotoUploadPage: React.FC = () => {
       trackEvent('interaction', 'photo_upload', 'camera_capture_error');
       
     } finally {
-      clearTimeout(processingTimeoutId);
       setIsProcessingPhoto(false);
       
-      // Final comprehensive cleanup
-      console.log('Performing final cleanup...');
-      forceGarbageCollection();
+      // Clear input value AFTER processing completes successfully
+      const input = event.target;
+      input.value = '';
+      console.log('Input cleared after processing completion');
       
       // Reset first capture flag if needed (in case of error)
       if (isFirstCapture && uploadedPhotos.length === 0) {
