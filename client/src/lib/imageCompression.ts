@@ -256,18 +256,17 @@ export async function compressImage(
 
         // CRITICAL: Cleanup memory immediately after compression
         try {
-          // Clear canvas context
+          // Clear canvas context first
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          
-          // Reset canvas size to minimal
-          canvas.width = 1;
-          canvas.height = 1;
           
           // Clear image source
           img.src = '';
+          img.onload = null;
+          img.onerror = null;
           
-          // Remove canvas from memory
-          canvas.remove();
+          // Reset canvas to minimal size and remove
+          canvas.width = 1;
+          canvas.height = 1;
           
           console.log('Canvas and image memory cleaned up successfully');
         } catch (cleanupError) {
@@ -285,10 +284,11 @@ export async function compressImage(
         // Cleanup on error as well
         try {
           ctx?.clearRect(0, 0, canvas.width, canvas.height);
+          img.src = '';
+          img.onload = null;
+          img.onerror = null;
           canvas.width = 1;
           canvas.height = 1;
-          img.src = '';
-          canvas.remove();
         } catch (cleanupError) {
           console.warn('Failed to cleanup canvas memory after error:', cleanupError);
         }
@@ -301,10 +301,11 @@ export async function compressImage(
       // Cleanup on image load error
       try {
         ctx?.clearRect(0, 0, canvas.width, canvas.height);
+        img.src = '';
+        img.onload = null;
+        img.onerror = null;
         canvas.width = 1;
         canvas.height = 1;
-        img.src = '';
-        canvas.remove();
       } catch (cleanupError) {
         console.warn('Failed to cleanup canvas memory after image error:', cleanupError);
       }
@@ -312,21 +313,22 @@ export async function compressImage(
       reject(new Error('Failed to load image'));
     };
 
-    // Add image loading timeout
+    // Add image loading timeout (reduced to 15 seconds)
     const imageLoadTimeout = setTimeout(() => {
       // Cleanup on timeout
       try {
         ctx?.clearRect(0, 0, canvas.width, canvas.height);
+        img.src = '';
+        img.onload = null;
+        img.onerror = null;
         canvas.width = 1;
         canvas.height = 1;
-        img.src = '';
-        canvas.remove();
       } catch (cleanupError) {
         console.warn('Failed to cleanup canvas memory after timeout:', cleanupError);
       }
       
-      reject(new Error('Image loading timeout after 10 seconds'));
-    }, 10000);
+      reject(new Error('Image loading timeout after 15 seconds'));
+    }, 15000);
 
     // Load the image
     const reader = new FileReader();

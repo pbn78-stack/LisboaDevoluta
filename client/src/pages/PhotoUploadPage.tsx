@@ -254,33 +254,8 @@ export const PhotoUploadPage: React.FC = () => {
     const files = event.target.files;
     
     if (!files || files.length === 0) {
-      console.log('No files captured from camera - possibly cancelled or failed');
+      console.log('No files captured from camera');
       return;
-    }
-    
-    // Make a copy of files FIRST before any operations
-    const filesCopy = Array.from(files);
-    console.log('Files copied successfully:', filesCopy.length);
-    
-    // Debug file accessibility immediately
-    filesCopy.forEach((file, index) => {
-      console.log(`=== CAMERA FILE DEBUG ${index + 1} ===`);
-      console.log('File name:', file.name);
-      console.log('File size:', file.size, 'bytes');
-      console.log('File type:', file.type);
-      console.log('File constructor:', file.constructor.name);
-      console.log('File lastModified:', file.lastModified);
-      console.log('File accessible:', file.size > 0);
-      console.log('=== END DEBUG ===');
-    });
-    
-    // Pre-validation: Check file sizes before any processing
-    for (const file of filesCopy) {
-      if (file.size > 15 * 1024 * 1024) { // 15MB limit for mobile
-        alert(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Please use a smaller image.`);
-        return;
-      }
-      console.log(`File pre-validation passed: ${file.name}, Size: ${formatFileSize(file.size)}`);
     }
     
     // Prevent concurrent processing
@@ -289,68 +264,70 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
     
+    // Make a copy of files for processing
+    const filesCopy = Array.from(files);
+    console.log('Camera files captured:', filesCopy.length);
+    
+    // Basic file validation
+    for (const file of filesCopy) {
+      if (file.size > 50 * 1024 * 1024) { // 50MB limit
+        alert(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Maximum size is 50MB.`);
+        return;
+      }
+      if (file.size === 0) {
+        alert('Invalid file captured. Please try again.');
+        return;
+      }
+    }
+    
     // Check if this is the first capture
     const isFirstCapture = isFirstCaptureRef.current;
     if (isFirstCapture) {
-      console.log('First camera capture detected - processing immediately without delay');
+      console.log('First camera capture detected');
       isFirstCaptureRef.current = false;
     }
     
     setIsProcessingPhoto(true);
-    console.log('Camera files captured:', filesCopy.length, 'First capture:', isFirstCapture);
-    
-    // Test file accessibility after setting processing state
-    console.log('Testing file accessibility after state change...');
-    filesCopy.forEach((file, index) => {
-      console.log(`File ${index + 1} accessibility test:`, file.size > 0 ? 'OK' : 'FAILED');
-    });
 
     try {
       const processedPhotos: string[] = [];
 
-      // Process files sequentially - camera files processed immediately like gallery files
-      for (const file of filesCopy) {
+      // Process files sequentially to avoid memory issues
+      for (let i = 0; i < filesCopy.length; i++) {
+        const file = filesCopy[i];
         try {
-          console.log(`Processing camera file: ${file.name}, Size: ${formatFileSize(file.size)}, Type: ${file.type}`);
+          console.log(`Processing camera file ${i + 1}/${filesCopy.length}: ${file.name}`);
           
-          // Test file accessibility right before compression
-          console.log('File accessibility before compression:', file.size > 0 ? 'OK' : 'FAILED');
-          
-          if (file.size === 0) {
-            console.error('File has become inaccessible - skipping compression');
-            throw new Error('Camera file became inaccessible');
-          }
-          
-          const startTime = Date.now();
-          
-          // Process camera files immediately without delays - same as gallery files
-          const dataUrl = await processImageFile(file, isFirstCapture);
-          const processingTime = Date.now() - startTime;
-          
-          console.log(`Camera compression completed in ${processingTime}ms`);
-          
+          // Process the image with orientation preservation
+          const dataUrl = await processImageFile(file, isFirstCapture && i === 0);
           processedPhotos.push(dataUrl);
+          
+          console.log(`Camera photo ${i + 1} processed successfully`);
           trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
           
-        } catch (error) {
-          console.error('Error processing camera file:', error);
-          
-          // Enhanced error handling with recovery suggestions
-          if (error instanceof Error) {
-            if (error.message.includes('timeout')) {
-              alert('Photo processing timed out. Please try taking a smaller photo or use the gallery option.');
-            } else if (error.message.includes('memory') || error.message.includes('Memory')) {
-              alert('Insufficient memory to process this photo. Please try restarting the app or use a smaller image.');
-            } else {
-              alert(`Failed to process photo: ${error.message}\n\nTip: Try using the gallery upload option instead.`);
-            }
-          } else {
-            alert('Failed to process camera photo. Please try the gallery upload option instead.');
+          // Small delay between photos to prevent memory buildup
+          if (i < filesCopy.length - 1) {
+            await new Promise(resolve => setTimeout(resolve, 100));
           }
           
-          // Force cleanup after error
-          forceGarbageCollection();
-          break; // Don't continue processing if one fails
+        } catch (error) {
+          console.error(`Error processing camera file ${i + 1}:`, error);
+          
+          // Provide specific error messages
+          if (error instanceof Error) {
+            if (error.message.includes('timeout')) {
+              alert('Photo processing timed out. Please try a smaller photo.');
+            } else if (error.message.includes('memory')) {
+              alert('Not enough memory to process this photo. Please try restarting the app.');
+            } else {
+              alert(`Failed to process photo: ${error.message}`);
+            }
+          } else {
+            alert('Failed to process camera photo. Please try again.');
+          }
+          
+          // Stop processing on error to prevent crashes
+          break;
         }
       }
 
