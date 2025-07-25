@@ -23,6 +23,9 @@ export const PhotoUploadPage: React.FC = () => {
 
   // Detect if we're on mobile for better camera handling
   const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  
+  // Track if this is the first photo capture to handle memory more carefully
+  const isFirstCaptureRef = useRef(true);
 
   // Function to trigger camera with enhanced mobile support
   const triggerCameraCapture = () => {
@@ -41,6 +44,21 @@ export const PhotoUploadPage: React.FC = () => {
     }
   };
 
+  // Force garbage collection if available (for first capture memory management)
+  const forceGarbageCollection = () => {
+    if (typeof window !== 'undefined') {
+      try {
+        const w = window as any;
+        if (w.gc) {
+          w.gc();
+          console.log('Forced garbage collection');
+        }
+      } catch (e) {
+        console.log('Garbage collection not available');
+      }
+    }
+  };
+
   // Cleanup object URLs on unmount to prevent memory leaks
   useEffect(() => {
     return () => {
@@ -55,7 +73,7 @@ export const PhotoUploadPage: React.FC = () => {
     };
   }, []);
 
-  const processImageFile = async (file: File): Promise<string> => {
+  const processImageFile = async (file: File, isFirstCapture: boolean = false): Promise<string> => {
     // Validate file type
     if (!file.type.startsWith('image/')) {
       throw new Error(`Invalid file type: ${file.type}. Please select an image file.`);
@@ -67,21 +85,37 @@ export const PhotoUploadPage: React.FC = () => {
     }
 
     // Check available memory (optional feature for performance optimization)
+    let useConservativeSettings = false;
     try {
       const nav = navigator as any;
       if (nav.deviceMemory && nav.deviceMemory < 2) {
         console.warn('Low device memory detected, using higher compression');
+        useConservativeSettings = true;
       }
     } catch (e) {
       // deviceMemory not supported, continue normally
+    }
+
+    // Use extra conservative settings for first capture to prevent memory issues
+    if (isFirstCapture) {
+      console.log('Using memory-safe compression settings for first capture');
+      useConservativeSettings = true;
     }
 
     setCurrentProcessingFile(file.name);
     setCompressionProgress(0);
 
     try {
+      // Use more conservative compression settings for first capture or low memory
+      const compressionOptions = useConservativeSettings ? {
+        quality: 0.7, // Lower quality for first capture
+        maxWidth: 1280, // Smaller max dimensions
+        maxHeight: 720,
+        format: 'jpeg' as const
+      } : {};
+
       // Compress the image using our compression utility
-      const result = await compressImage(file, {}, (progress) => {
+      const result = await compressImage(file, compressionOptions, (progress) => {
         setCompressionProgress(progress);
       });
 
@@ -89,7 +123,8 @@ export const PhotoUploadPage: React.FC = () => {
         `Image compressed successfully: ${file.name}`,
         `Original: ${formatFileSize(result.originalSize)}`,
         `Compressed: ${formatFileSize(result.compressedSize)}`,
-        `Reduction: ${result.compressionRatio.toFixed(1)}%`
+        `Reduction: ${result.compressionRatio.toFixed(1)}%`,
+        `First capture: ${isFirstCapture}`
       );
 
       return result.dataUrl;
@@ -151,8 +186,21 @@ export const PhotoUploadPage: React.FC = () => {
     const filesCopy = Array.from(files);
     console.log('Files copied successfully:', filesCopy.length);
     
+    // Check if this is the first capture and handle memory carefully
+    const isFirstCapture = isFirstCaptureRef.current;
+    if (isFirstCapture) {
+      console.log('First camera capture detected - using memory-safe processing');
+      isFirstCaptureRef.current = false;
+      
+      // Force garbage collection before first capture
+      forceGarbageCollection();
+      
+      // Add a small delay to let any pending operations complete
+      await new Promise(resolve => setTimeout(resolve, 200));
+    }
+    
     setIsProcessingPhoto(true);
-    console.log('Camera files captured:', filesCopy.length);
+    console.log('Camera files captured:', filesCopy.length, 'First capture:', isFirstCapture);
     
     try {
       const processedPhotos: string[] = [];
@@ -161,9 +209,26 @@ export const PhotoUploadPage: React.FC = () => {
       for (const file of filesCopy) {
         try {
           console.log(`Processing camera file: ${file.name}, Size: ${formatFileSize(file.size)}, Type: ${file.type}`);
-          const dataUrl = await processImageFile(file);
+          
+          // For first capture, use more conservative memory management
+          if (isFirstCapture) {
+            // Add additional memory cleanup before processing
+            const w = window as any;
+            if (w.gc) {
+              console.log('Running garbage collection before first photo processing');
+              w.gc();
+            }
+          }
+          
+          const dataUrl = await processImageFile(file, isFirstCapture);
           processedPhotos.push(dataUrl);
           trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
+          
+          // Force cleanup after first photo to prevent memory buildup
+          if (isFirstCapture) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            forceGarbageCollection();
+          }
         } catch (error) {
           console.error('Error processing camera file:', error);
           alert(error instanceof Error ? error.message : 'Failed to process camera photo. Please try again.');
@@ -185,6 +250,13 @@ export const PhotoUploadPage: React.FC = () => {
       setTimeout(() => {
         event.target.value = '';
       }, 100);
+      
+      // Final cleanup for first capture
+      if (isFirstCapture) {
+        setTimeout(() => {
+          forceGarbageCollection();
+        }, 500);
+      }
     }
   };
 
