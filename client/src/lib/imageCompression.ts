@@ -82,44 +82,7 @@ function getImageOrientation(file: File): Promise<number> {
   });
 }
 
-/**
- * Apply EXIF orientation to canvas context
- */
-function applyOrientation(ctx: CanvasRenderingContext2D, orientation: number, width: number, height: number) {
-  switch (orientation) {
-    case 2:
-      // Horizontal flip
-      ctx.transform(-1, 0, 0, 1, width, 0);
-      break;
-    case 3:
-      // 180° rotation
-      ctx.transform(-1, 0, 0, -1, width, height);
-      break;
-    case 4:
-      // Vertical flip
-      ctx.transform(1, 0, 0, -1, 0, height);
-      break;
-    case 5:
-      // 90° rotation + horizontal flip
-      ctx.transform(0, 1, 1, 0, 0, 0);
-      break;
-    case 6:
-      // 90° rotation
-      ctx.transform(0, 1, -1, 0, height, 0);
-      break;
-    case 7:
-      // 270° rotation + horizontal flip
-      ctx.transform(0, -1, -1, 0, height, width);
-      break;
-    case 8:
-      // 270° rotation
-      ctx.transform(0, -1, 1, 0, 0, width);
-      break;
-    default:
-      // No transformation needed (orientation 1)
-      break;
-  }
-}
+
 
 /**
  * Calculate new dimensions while maintaining aspect ratio
@@ -194,40 +157,87 @@ export async function compressImage(
 
         // Get EXIF orientation
         const orientation = await getImageOrientation(file);
+        console.log(`Image orientation detected: ${orientation} for file: ${file.name}`);
         onProgress?.(40); // Orientation detected
 
-        // Calculate new dimensions
-        const { width, height } = calculateDimensions(
+        // Calculate new dimensions based on original image size
+        let { width, height } = calculateDimensions(
           img.naturalWidth, 
           img.naturalHeight, 
           opts.maxWidth, 
           opts.maxHeight
         );
 
-        // Set canvas dimensions (swap width/height for rotated orientations)
+        // For orientations 5-8 (90/270 degree rotations), swap canvas dimensions
+        let canvasWidth = width;
+        let canvasHeight = height;
+        
         if (orientation >= 5 && orientation <= 8) {
-          canvas.width = height;
-          canvas.height = width;
-        } else {
-          canvas.width = width;
-          canvas.height = height;
+          canvasWidth = height;
+          canvasHeight = width;
         }
+
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
 
         onProgress?.(50); // Canvas prepared
 
-        // Apply orientation transformation
-        applyOrientation(ctx, orientation, canvas.width, canvas.height);
-
-        // Draw image with high quality
+        // Enable high-quality rendering
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-        
-        // Draw the image
-        if (orientation >= 5 && orientation <= 8) {
-          // Rotated orientations - swap dimensions
-          ctx.drawImage(img, 0, 0, height, width);
-        } else {
-          ctx.drawImage(img, 0, 0, width, height);
+
+        // Apply orientation transformations and draw image
+        switch (orientation) {
+          case 1:
+            // Normal - no transformation needed
+            ctx.drawImage(img, 0, 0, width, height);
+            break;
+          case 2:
+            // Horizontal flip
+            ctx.scale(-1, 1);
+            ctx.drawImage(img, -width, 0, width, height);
+            break;
+          case 3:
+            // 180° rotation
+            ctx.translate(width, height);
+            ctx.rotate(Math.PI);
+            ctx.drawImage(img, 0, 0, width, height);
+            break;
+          case 4:
+            // Vertical flip
+            ctx.scale(1, -1);
+            ctx.drawImage(img, 0, -height, width, height);
+            break;
+          case 5:
+            // 90° rotation + horizontal flip
+            ctx.translate(canvasWidth, 0);
+            ctx.rotate(Math.PI / 2);
+            ctx.scale(-1, 1);
+            ctx.drawImage(img, -height, 0, width, height);
+            break;
+          case 6:
+            // 90° clockwise rotation
+            ctx.translate(canvasWidth, 0);
+            ctx.rotate(Math.PI / 2);
+            ctx.drawImage(img, 0, 0, width, height);
+            break;
+          case 7:
+            // 270° rotation + horizontal flip
+            ctx.translate(0, canvasHeight);
+            ctx.rotate(-Math.PI / 2);
+            ctx.scale(-1, 1);
+            ctx.drawImage(img, -height, 0, width, height);
+            break;
+          case 8:
+            // 90° counter-clockwise rotation
+            ctx.translate(0, canvasHeight);
+            ctx.rotate(-Math.PI / 2);
+            ctx.drawImage(img, 0, 0, width, height);
+            break;
+          default:
+            // Fallback to normal
+            ctx.drawImage(img, 0, 0, width, height);
+            break;
         }
 
         onProgress?.(70); // Image drawn
