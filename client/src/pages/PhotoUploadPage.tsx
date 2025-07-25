@@ -84,8 +84,19 @@ export const PhotoUploadPage: React.FC = () => {
       throw new Error(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Maximum size is 50MB.`);
     }
 
-    // Check available memory (optional feature for performance optimization)
+    // Advanced file size-based processing strategy
     let useConservativeSettings = false;
+    let useUltraConservativeSettings = false;
+    
+    if (file.size > 10 * 1024 * 1024) { // >10MB
+      console.warn('Large file detected (>10MB), using ultra-conservative compression');
+      useUltraConservativeSettings = true;
+    } else if (file.size > 5 * 1024 * 1024) { // 5-10MB
+      console.warn('Medium file detected (5-10MB), using conservative compression');
+      useConservativeSettings = true;
+    }
+
+    // Check available memory
     try {
       const nav = navigator as any;
       if (nav.deviceMemory && nav.deviceMemory < 2) {
@@ -105,32 +116,97 @@ export const PhotoUploadPage: React.FC = () => {
     setCurrentProcessingFile(file.name);
     setCompressionProgress(0);
 
-    try {
-      // Use more conservative compression settings for first capture or low memory
-      const compressionOptions = useConservativeSettings ? {
-        quality: 0.7, // Lower quality for first capture
-        maxWidth: 1280, // Smaller max dimensions
-        maxHeight: 720,
-        format: 'jpeg' as const
-      } : {};
+    // Force garbage collection before compression starts
+    forceGarbageCollection();
 
-      // Compress the image using our compression utility
-      const result = await compressImage(file, compressionOptions, (progress) => {
-        setCompressionProgress(progress);
+    try {
+      // Determine compression settings based on file size and capture type
+      let compressionOptions = {};
+      
+      if (useUltraConservativeSettings) {
+        compressionOptions = {
+          quality: 0.6, // Lower quality for huge files
+          maxWidth: 1024, // Much smaller dimensions
+          maxHeight: 576,
+          format: 'jpeg' as const
+        };
+      } else if (useConservativeSettings || isFirstCapture) {
+        compressionOptions = {
+          quality: 0.7, // Lower quality for first capture
+          maxWidth: 1280, // Smaller max dimensions
+          maxHeight: 720,
+          format: 'jpeg' as const
+        };
+      }
+
+      console.log(`Starting compression with settings:`, compressionOptions);
+
+      // Create timeout promise for compression
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        setTimeout(() => {
+          reject(new Error('Compression timeout after 30 seconds'));
+        }, 30000);
       });
+
+      // Race compression against timeout
+      const compressionPromise = compressImage(file, compressionOptions, (progress) => {
+        // Throttle progress updates to prevent memory buildup
+        if (progress % 10 === 0 || progress === 100) {
+          setCompressionProgress(progress);
+        }
+      });
+
+      const result = await Promise.race([compressionPromise, timeoutPromise]);
 
       console.log(
         `Image compressed successfully: ${file.name}`,
         `Original: ${formatFileSize(result.originalSize)}`,
         `Compressed: ${formatFileSize(result.compressedSize)}`,
         `Reduction: ${result.compressionRatio.toFixed(1)}%`,
-        `First capture: ${isFirstCapture}`
+        `First capture: ${isFirstCapture}`,
+        `Conservative: ${useConservativeSettings}`,
+        `Ultra-conservative: ${useUltraConservativeSettings}`
       );
 
       return result.dataUrl;
+
+    } catch (error) {
+      console.error('Compression failed, attempting retry with lower settings:', error);
+      
+      // Retry mechanism: If first attempt fails, retry with ultra-conservative settings
+      if (!useUltraConservativeSettings) {
+        console.log('Retrying compression with ultra-conservative settings...');
+        
+        try {
+          const retryOptions = {
+            quality: 0.5, // Very low quality for retry
+            maxWidth: 800, // Very small dimensions
+            maxHeight: 450,
+            format: 'jpeg' as const
+          };
+          
+          const retryResult = await compressImage(file, retryOptions, (progress) => {
+            setCompressionProgress(progress);
+          });
+          
+          console.log('Retry compression successful');
+          return retryResult.dataUrl;
+          
+        } catch (retryError) {
+          console.error('Retry compression also failed:', retryError);
+          throw new Error('Image compression failed. Please try a smaller image or use gallery upload.');
+        }
+      }
+      
+      throw error;
     } finally {
       setCompressionProgress(0);
       setCurrentProcessingFile('');
+      
+      // Force cleanup after compression
+      setTimeout(() => {
+        forceGarbageCollection();
+      }, 500);
     }
   };
 
@@ -182,9 +258,29 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
     
-    // Make a copy of files before clearing input
+    // CRITICAL: Clear input immediately BEFORE processing starts
+    const input = event.target;
+    input.value = '';
+    console.log('Input cleared immediately to prevent value persistence issues');
+    
+    // Make a copy of files for processing
     const filesCopy = Array.from(files);
     console.log('Files copied successfully:', filesCopy.length);
+    
+    // Pre-validation: Check file sizes before any processing
+    for (const file of filesCopy) {
+      if (file.size > 15 * 1024 * 1024) { // 15MB limit for mobile
+        alert(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Please use a smaller image.`);
+        return;
+      }
+      console.log(`File pre-validation passed: ${file.name}, Size: ${formatFileSize(file.size)}`);
+    }
+    
+    // Prevent concurrent processing
+    if (isProcessingPhoto) {
+      console.log('Processing already in progress, ignoring new capture');
+      return;
+    }
     
     // Check if this is the first capture and handle memory carefully
     const isFirstCapture = isFirstCaptureRef.current;
@@ -195,13 +291,21 @@ export const PhotoUploadPage: React.FC = () => {
       // Force garbage collection before first capture
       forceGarbageCollection();
       
-      // Add a small delay to let any pending operations complete
-      await new Promise(resolve => setTimeout(resolve, 200));
+      // CRITICAL: Add processing delay to let camera file settle in memory
+      console.log('Adding 2-second delay before processing first capture...');
+      await new Promise(resolve => setTimeout(resolve, 2000));
     }
     
     setIsProcessingPhoto(true);
     console.log('Camera files captured:', filesCopy.length, 'First capture:', isFirstCapture);
     
+    // Add processing timeout at the top level
+    const processingTimeoutId = setTimeout(() => {
+      console.error('Camera processing timeout - cancelling operation');
+      setIsProcessingPhoto(false);
+      alert('Photo processing timed out. Please try again with a smaller image.');
+    }, 45000); // 45 second timeout for the entire operation
+
     try {
       const processedPhotos: string[] = [];
 
@@ -210,52 +314,111 @@ export const PhotoUploadPage: React.FC = () => {
         try {
           console.log(`Processing camera file: ${file.name}, Size: ${formatFileSize(file.size)}, Type: ${file.type}`);
           
-          // For first capture, use more conservative memory management
-          if (isFirstCapture) {
-            // Add additional memory cleanup before processing
-            const w = window as any;
-            if (w.gc) {
-              console.log('Running garbage collection before first photo processing');
-              w.gc();
+          // Monitor memory pressure during processing
+          try {
+            const memoryInfo = (performance as any).memory;
+            if (memoryInfo) {
+              const memoryUsageRatio = memoryInfo.usedJSHeapSize / memoryInfo.jsHeapSizeLimit;
+              console.log(`Memory usage: ${(memoryUsageRatio * 100).toFixed(1)}%`);
+              
+              if (memoryUsageRatio > 0.8) {
+                console.warn('High memory usage detected, forcing cleanup');
+                forceGarbageCollection();
+                await new Promise(resolve => setTimeout(resolve, 500));
+              }
             }
+          } catch (e) {
+            // Memory API not available, continue normally
           }
           
+          // For first capture, use more conservative memory management
+          if (isFirstCapture) {
+            console.log('Pre-processing memory cleanup for first capture');
+            forceGarbageCollection();
+            await new Promise(resolve => setTimeout(resolve, 200));
+          }
+          
+          const startTime = Date.now();
           const dataUrl = await processImageFile(file, isFirstCapture);
+          const processingTime = Date.now() - startTime;
+          
+          console.log(`Compression completed in ${processingTime}ms`);
+          
           processedPhotos.push(dataUrl);
           trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
           
-          // Force cleanup after first photo to prevent memory buildup
+          // Post-processing cleanup for first capture
           if (isFirstCapture) {
-            await new Promise(resolve => setTimeout(resolve, 100));
+            console.log('Post-processing cleanup for first capture');
+            await new Promise(resolve => setTimeout(resolve, 300));
             forceGarbageCollection();
           }
+          
         } catch (error) {
           console.error('Error processing camera file:', error);
-          alert(error instanceof Error ? error.message : 'Failed to process camera photo. Please try again.');
+          
+          // Enhanced error handling with recovery suggestions
+          if (error instanceof Error) {
+            if (error.message.includes('timeout')) {
+              alert('Photo processing timed out. Please try taking a smaller photo or use the gallery option.');
+            } else if (error.message.includes('memory') || error.message.includes('Memory')) {
+              alert('Insufficient memory to process this photo. Please try restarting the app or use a smaller image.');
+            } else {
+              alert(`Failed to process photo: ${error.message}\n\nTip: Try using the gallery upload option instead.`);
+            }
+          } else {
+            alert('Failed to process camera photo. Please try the gallery upload option instead.');
+          }
+          
+          // Force cleanup after error
+          forceGarbageCollection();
+          break; // Don't continue processing if one fails
         }
       }
+
+      // Clear timeout if we completed successfully
+      clearTimeout(processingTimeoutId);
 
       if (processedPhotos.length > 0) {
         setUploadedPhotos(prev => [...prev, ...processedPhotos]);
         console.log(`Successfully processed ${processedPhotos.length} camera photos`);
+        
+        // Track success for analytics
+        trackEvent('interaction', 'photo_upload', isFirstCapture ? 'first_capture_success' : 'subsequent_capture_success');
       } else {
         console.log('No photos were successfully processed from camera');
+        trackEvent('interaction', 'photo_upload', 'camera_capture_failed');
       }
     } catch (error) {
+      clearTimeout(processingTimeoutId);
       console.error('Unexpected error in camera capture:', error);
-      alert('Failed to process camera photo. Please try again.');
-    } finally {
-      setIsProcessingPhoto(false);
-      // Clear the input value after processing to allow taking another photo
-      setTimeout(() => {
-        event.target.value = '';
-      }, 100);
       
-      // Final cleanup for first capture
-      if (isFirstCapture) {
-        setTimeout(() => {
-          forceGarbageCollection();
-        }, 500);
+      // Enhanced error reporting
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+      console.error('Full error details:', {
+        message: errorMessage,
+        isFirstCapture,
+        fileCount: filesCopy.length,
+        fileSizes: filesCopy.map(f => f.size),
+        userAgent: navigator.userAgent,
+        deviceMemory: (navigator as any).deviceMemory || 'unknown'
+      });
+      
+      alert('An unexpected error occurred during photo processing. Please try using the gallery upload option.');
+      trackEvent('interaction', 'photo_upload', 'camera_capture_error');
+      
+    } finally {
+      clearTimeout(processingTimeoutId);
+      setIsProcessingPhoto(false);
+      
+      // Final comprehensive cleanup
+      console.log('Performing final cleanup...');
+      forceGarbageCollection();
+      
+      // Reset first capture flag if needed (in case of error)
+      if (isFirstCapture && uploadedPhotos.length === 0) {
+        console.log('Resetting first capture flag due to failure');
+        isFirstCaptureRef.current = true;
       }
     }
   };

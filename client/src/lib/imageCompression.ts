@@ -254,6 +254,26 @@ export async function compressImage(
 
         onProgress?.(100); // Finished
 
+        // CRITICAL: Cleanup memory immediately after compression
+        try {
+          // Clear canvas context
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          
+          // Reset canvas size to minimal
+          canvas.width = 1;
+          canvas.height = 1;
+          
+          // Clear image source
+          img.src = '';
+          
+          // Remove canvas from memory
+          canvas.remove();
+          
+          console.log('Canvas and image memory cleaned up successfully');
+        } catch (cleanupError) {
+          console.warn('Failed to cleanup canvas memory:', cleanupError);
+        }
+
         resolve({
           dataUrl,
           originalSize,
@@ -262,24 +282,66 @@ export async function compressImage(
         });
 
       } catch (error) {
+        // Cleanup on error as well
+        try {
+          ctx?.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.width = 1;
+          canvas.height = 1;
+          img.src = '';
+          canvas.remove();
+        } catch (cleanupError) {
+          console.warn('Failed to cleanup canvas memory after error:', cleanupError);
+        }
+        
         reject(new Error(`Compression failed: ${error}`));
       }
     };
 
     img.onerror = () => {
+      // Cleanup on image load error
+      try {
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.width = 1;
+        canvas.height = 1;
+        img.src = '';
+        canvas.remove();
+      } catch (cleanupError) {
+        console.warn('Failed to cleanup canvas memory after image error:', cleanupError);
+      }
+      
       reject(new Error('Failed to load image'));
     };
+
+    // Add image loading timeout
+    const imageLoadTimeout = setTimeout(() => {
+      // Cleanup on timeout
+      try {
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.width = 1;
+        canvas.height = 1;
+        img.src = '';
+        canvas.remove();
+      } catch (cleanupError) {
+        console.warn('Failed to cleanup canvas memory after timeout:', cleanupError);
+      }
+      
+      reject(new Error('Image loading timeout after 10 seconds'));
+    }, 10000);
 
     // Load the image
     const reader = new FileReader();
     reader.onload = (e) => {
+      clearTimeout(imageLoadTimeout);
       if (e.target?.result) {
         img.src = e.target.result as string;
       } else {
         reject(new Error('Failed to read file'));
       }
     };
-    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.onerror = () => {
+      clearTimeout(imageLoadTimeout);
+      reject(new Error('Failed to read file'));
+    };
     reader.readAsDataURL(file);
   });
 }
