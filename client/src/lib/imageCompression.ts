@@ -205,8 +205,8 @@ export async function compressImage(
             ctx.drawImage(img, -width, 0, width, height);
             break;
           case 3:
-            // 180° rotation
-            ctx.translate(width, height);
+            // 180° rotation - use canvas dimensions for translation
+            ctx.translate(canvasWidth, canvasHeight);
             ctx.rotate(Math.PI);
             ctx.drawImage(img, 0, 0, width, height);
             break;
@@ -220,26 +220,26 @@ export async function compressImage(
             ctx.translate(canvasWidth, 0);
             ctx.rotate(Math.PI / 2);
             ctx.scale(-1, 1);
-            ctx.drawImage(img, -height, 0, width, height);
+            ctx.drawImage(img, -width, 0, height, width);
             break;
           case 6:
             // 90° clockwise rotation
             ctx.translate(canvasWidth, 0);
             ctx.rotate(Math.PI / 2);
-            ctx.drawImage(img, 0, 0, width, height);
+            ctx.drawImage(img, 0, 0, height, width);
             break;
           case 7:
             // 270° rotation + horizontal flip
             ctx.translate(0, canvasHeight);
             ctx.rotate(-Math.PI / 2);
             ctx.scale(-1, 1);
-            ctx.drawImage(img, -height, 0, width, height);
+            ctx.drawImage(img, -width, 0, height, width);
             break;
           case 8:
             // 90° counter-clockwise rotation
             ctx.translate(0, canvasHeight);
             ctx.rotate(-Math.PI / 2);
-            ctx.drawImage(img, 0, 0, width, height);
+            ctx.drawImage(img, 0, 0, height, width);
             break;
           default:
             // Fallback to normal
@@ -267,6 +267,9 @@ export async function compressImage(
 
         // CRITICAL: Cleanup memory immediately after compression
         try {
+          // Clean up object URL
+          cleanup();
+          
           // Clear canvas context first
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           
@@ -294,6 +297,7 @@ export async function compressImage(
       } catch (error) {
         // Cleanup on error as well
         try {
+          cleanup();
           ctx?.clearRect(0, 0, canvas.width, canvas.height);
           img.src = '';
           img.onload = null;
@@ -328,6 +332,7 @@ export async function compressImage(
     const imageLoadTimeout = setTimeout(() => {
       // Cleanup on timeout
       try {
+        cleanup();
         ctx?.clearRect(0, 0, canvas.width, canvas.height);
         img.src = '';
         img.onload = null;
@@ -341,24 +346,22 @@ export async function compressImage(
       reject(new Error('Image loading timeout after 15 seconds'));
     }, 15000);
 
-    // Load the image
-    const reader = new FileReader();
-    reader.onload = (e) => {
+    // Load the image using object URL to preserve EXIF data
+    const objectUrl = URL.createObjectURL(file);
+    img.src = objectUrl;
+    
+    // Clean up object URL after image loads or fails
+    const cleanup = () => {
       clearTimeout(imageLoadTimeout);
-      if (e.target?.result) {
-        // Set the image source to load the file
-        img.src = e.target.result as string;
-      } else {
-        reject(new Error('Failed to read file'));
-      }
-    };
-    reader.onerror = () => {
-      clearTimeout(imageLoadTimeout);
-      reject(new Error('Failed to read file'));
+      URL.revokeObjectURL(objectUrl);
     };
     
-    // Read as data URL to preserve EXIF data during compression
-    reader.readAsDataURL(file);
+    // Override the existing error handler to include cleanup
+    const originalErrorHandler = img.onerror;
+    img.onerror = () => {
+      cleanup();
+      reject(new Error('Failed to load image'));
+    };
   });
 }
 
