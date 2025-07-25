@@ -1,0 +1,326 @@
+// Client-side image compression utility
+// Matches server-side compression settings: 80% quality, max 1920x1080, JPEG format
+
+export interface CompressionOptions {
+  quality: number;
+  maxWidth: number;
+  maxHeight: number;
+  format: 'jpeg' | 'webp';
+}
+
+export interface CompressionResult {
+  dataUrl: string;
+  originalSize: number;
+  compressedSize: number;
+  compressionRatio: number;
+}
+
+// Default compression settings matching batch compression script
+const DEFAULT_OPTIONS: CompressionOptions = {
+  quality: 0.8, // 80% quality
+  maxWidth: 1920,
+  maxHeight: 1080,
+  format: 'jpeg'
+};
+
+/**
+ * Get image orientation from EXIF data
+ * Returns orientation value (1-8) or 1 if not found
+ */
+function getImageOrientation(file: File): Promise<number> {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const view = new DataView(e.target?.result as ArrayBuffer);
+      if (view.getUint16(0, false) !== 0xFFD8) {
+        resolve(1); // Not a JPEG
+        return;
+      }
+
+      let offset = 2;
+      let marker;
+      const length = view.byteLength;
+
+      while (offset < length) {
+        marker = view.getUint16(offset, false);
+        offset += 2;
+
+        if (marker === 0xFFE1) { // EXIF marker
+          const exifLength = view.getUint16(offset, false);
+          offset += 2;
+
+          if (view.getUint32(offset, false) === 0x45786966) { // "Exif"
+            const tiffOffset = offset + 6;
+            const byteOrder = view.getUint16(tiffOffset, false);
+            const bigEndian = byteOrder === 0x4D4D;
+
+            const ifdOffset = view.getUint32(tiffOffset + 4, !bigEndian) + tiffOffset;
+            const tagCount = view.getUint16(ifdOffset, !bigEndian);
+
+            for (let i = 0; i < tagCount; i++) {
+              const tagOffset = ifdOffset + 2 + (i * 12);
+              const tag = view.getUint16(tagOffset, !bigEndian);
+
+              if (tag === 0x0112) { // Orientation tag
+                const orientation = view.getUint16(tagOffset + 8, !bigEndian);
+                resolve(orientation);
+                return;
+              }
+            }
+          }
+          break;
+        } else if ((marker & 0xFF00) !== 0xFF00) {
+          break;
+        } else {
+          offset += view.getUint16(offset, false);
+        }
+      }
+      resolve(1); // No orientation found, default to 1
+    };
+    reader.onerror = () => resolve(1);
+    reader.readAsArrayBuffer(file.slice(0, 64 * 1024)); // Read first 64KB for EXIF
+  });
+}
+
+/**
+ * Apply EXIF orientation to canvas context
+ */
+function applyOrientation(ctx: CanvasRenderingContext2D, orientation: number, width: number, height: number) {
+  switch (orientation) {
+    case 2:
+      // Horizontal flip
+      ctx.transform(-1, 0, 0, 1, width, 0);
+      break;
+    case 3:
+      // 180° rotation
+      ctx.transform(-1, 0, 0, -1, width, height);
+      break;
+    case 4:
+      // Vertical flip
+      ctx.transform(1, 0, 0, -1, 0, height);
+      break;
+    case 5:
+      // 90° rotation + horizontal flip
+      ctx.transform(0, 1, 1, 0, 0, 0);
+      break;
+    case 6:
+      // 90° rotation
+      ctx.transform(0, 1, -1, 0, height, 0);
+      break;
+    case 7:
+      // 270° rotation + horizontal flip
+      ctx.transform(0, -1, -1, 0, height, width);
+      break;
+    case 8:
+      // 270° rotation
+      ctx.transform(0, -1, 1, 0, 0, width);
+      break;
+    default:
+      // No transformation needed (orientation 1)
+      break;
+  }
+}
+
+/**
+ * Calculate new dimensions while maintaining aspect ratio
+ */
+function calculateDimensions(originalWidth: number, originalHeight: number, maxWidth: number, maxHeight: number): { width: number; height: number } {
+  let { width, height } = { width: originalWidth, height: originalHeight };
+
+  // Only resize if image is larger than maximum dimensions
+  if (width > maxWidth || height > maxHeight) {
+    const aspectRatio = width / height;
+
+    if (width > height) {
+      width = Math.min(width, maxWidth);
+      height = width / aspectRatio;
+    } else {
+      height = Math.min(height, maxHeight);
+      width = height * aspectRatio;
+    }
+
+    // Ensure neither dimension exceeds the maximum
+    if (width > maxWidth) {
+      width = maxWidth;
+      height = width / aspectRatio;
+    }
+    if (height > maxHeight) {
+      height = maxHeight;
+      width = height * aspectRatio;
+    }
+  }
+
+  return {
+    width: Math.round(width),
+    height: Math.round(height)
+  };
+}
+
+/**
+ * Compress a single image file
+ */
+export async function compressImage(
+  file: File, 
+  options: Partial<CompressionOptions> = {},
+  onProgress?: (progress: number) => void
+): Promise<CompressionResult> {
+  const opts = { ...DEFAULT_OPTIONS, ...options };
+  
+  return new Promise((resolve, reject) => {
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      reject(new Error(`Invalid file type: ${file.type}. Please select an image file.`));
+      return;
+    }
+
+    onProgress?.(10); // Starting compression
+
+    // Get original file size
+    const originalSize = file.size;
+    
+    // Create image element
+    const img = new Image();
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    if (!ctx) {
+      reject(new Error('Canvas not supported'));
+      return;
+    }
+
+    img.onload = async () => {
+      try {
+        onProgress?.(30); // Image loaded
+
+        // Get EXIF orientation
+        const orientation = await getImageOrientation(file);
+        onProgress?.(40); // Orientation detected
+
+        // Calculate new dimensions
+        const { width, height } = calculateDimensions(
+          img.naturalWidth, 
+          img.naturalHeight, 
+          opts.maxWidth, 
+          opts.maxHeight
+        );
+
+        // Set canvas dimensions (swap width/height for rotated orientations)
+        if (orientation >= 5 && orientation <= 8) {
+          canvas.width = height;
+          canvas.height = width;
+        } else {
+          canvas.width = width;
+          canvas.height = height;
+        }
+
+        onProgress?.(50); // Canvas prepared
+
+        // Apply orientation transformation
+        applyOrientation(ctx, orientation, canvas.width, canvas.height);
+
+        // Draw image with high quality
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        
+        // Draw the image
+        if (orientation >= 5 && orientation <= 8) {
+          // Rotated orientations - swap dimensions
+          ctx.drawImage(img, 0, 0, height, width);
+        } else {
+          ctx.drawImage(img, 0, 0, width, height);
+        }
+
+        onProgress?.(70); // Image drawn
+
+        // Convert to compressed format
+        const mimeType = opts.format === 'jpeg' ? 'image/jpeg' : 'image/webp';
+        const dataUrl = canvas.toDataURL(mimeType, opts.quality);
+        
+        onProgress?.(90); // Compression complete
+
+        // Calculate compressed size (approximate)
+        const compressedSize = Math.round((dataUrl.length - 22) * 0.75); // Base64 overhead
+        const compressionRatio = ((originalSize - compressedSize) / originalSize) * 100;
+
+        onProgress?.(100); // Finished
+
+        resolve({
+          dataUrl,
+          originalSize,
+          compressedSize,
+          compressionRatio: Math.max(0, compressionRatio)
+        });
+
+      } catch (error) {
+        reject(new Error(`Compression failed: ${error}`));
+      }
+    };
+
+    img.onerror = () => {
+      reject(new Error('Failed to load image'));
+    };
+
+    // Load the image
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      if (e.target?.result) {
+        img.src = e.target.result as string;
+      } else {
+        reject(new Error('Failed to read file'));
+      }
+    };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Compress multiple images sequentially
+ */
+export async function compressImages(
+  files: File[], 
+  options: Partial<CompressionOptions> = {},
+  onProgress?: (fileIndex: number, fileProgress: number, overallProgress: number) => void
+): Promise<CompressionResult[]> {
+  const results: CompressionResult[] = [];
+  
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    
+    try {
+      const result = await compressImage(file, options, (progress) => {
+        const overallProgress = ((i / files.length) * 100) + ((progress / files.length));
+        onProgress?.(i, progress, overallProgress);
+      });
+      
+      results.push(result);
+      
+      // Small delay to prevent UI blocking
+      await new Promise(resolve => setTimeout(resolve, 10));
+      
+    } catch (error) {
+      console.error(`Failed to compress file ${file.name}:`, error);
+      throw error;
+    }
+  }
+  
+  return results;
+}
+
+/**
+ * Get estimated file size from data URL
+ */
+export function getDataUrlSize(dataUrl: string): number {
+  return Math.round((dataUrl.length - 22) * 0.75); // Approximate size after base64 decoding
+}
+
+/**
+ * Format file size in human readable format
+ */
+export function formatFileSize(bytes: number): string {
+  if (bytes === 0) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+}

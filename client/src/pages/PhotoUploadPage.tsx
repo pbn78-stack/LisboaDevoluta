@@ -6,6 +6,7 @@ import { useLocation } from 'wouter';
 import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { compressImage, compressImages, formatFileSize } from '../lib/imageCompression';
 
 export const PhotoUploadPage: React.FC = () => {
   const [, setLocation] = useLocation();
@@ -13,6 +14,8 @@ export const PhotoUploadPage: React.FC = () => {
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [isProcessingPhoto, setIsProcessingPhoto] = useState<boolean>(false);
+  const [compressionProgress, setCompressionProgress] = useState<number>(0);
+  const [currentProcessingFile, setCurrentProcessingFile] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const objectUrlsRef = useRef<Set<string>>(new Set());
@@ -33,56 +36,47 @@ export const PhotoUploadPage: React.FC = () => {
   }, []);
 
   const processImageFile = async (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      // Validate file type
-      if (!file.type.startsWith('image/')) {
-        reject(new Error(`Invalid file type: ${file.type}. Please select an image file.`));
-        return;
-      }
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      throw new Error(`Invalid file type: ${file.type}. Please select an image file.`);
+    }
 
-      // Check file size (50MB limit)
-      if (file.size > 50 * 1024 * 1024) {
-        reject(new Error(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Maximum size is 50MB.`));
-        return;
-      }
+    // Check file size (50MB limit)
+    if (file.size > 50 * 1024 * 1024) {
+      throw new Error(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Maximum size is 50MB.`);
+    }
 
-      // Check available memory (optional feature for performance optimization)
-      try {
-        const nav = navigator as any;
-        if (nav.deviceMemory && nav.deviceMemory < 2) {
-          console.warn('Low device memory detected, processing smaller images');
-        }
-      } catch (e) {
-        // deviceMemory not supported, continue normally
+    // Check available memory (optional feature for performance optimization)
+    try {
+      const nav = navigator as any;
+      if (nav.deviceMemory && nav.deviceMemory < 2) {
+        console.warn('Low device memory detected, using higher compression');
       }
+    } catch (e) {
+      // deviceMemory not supported, continue normally
+    }
 
-      const reader = new FileReader();
-      
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          const dataUrl = e.target.result as string;
-          console.log(`Image processed successfully: ${file.name}, Size: ${(file.size / 1024).toFixed(1)}KB`);
-          resolve(dataUrl);
-        } else {
-          reject(new Error('Failed to read file result'));
-        }
-      };
-      
-      reader.onerror = () => {
-        reject(new Error(`Failed to read file: ${file.name}`));
-      };
-      
-      reader.onabort = () => {
-        reject(new Error(`File reading was aborted: ${file.name}`));
-      };
-      
-      // Start reading the file
-      try {
-        reader.readAsDataURL(file);
-      } catch (error) {
-        reject(new Error(`Error starting file read: ${error}`));
-      }
-    });
+    setCurrentProcessingFile(file.name);
+    setCompressionProgress(0);
+
+    try {
+      // Compress the image using our compression utility
+      const result = await compressImage(file, {}, (progress) => {
+        setCompressionProgress(progress);
+      });
+
+      console.log(
+        `Image compressed successfully: ${file.name}`,
+        `Original: ${formatFileSize(result.originalSize)}`,
+        `Compressed: ${formatFileSize(result.compressedSize)}`,
+        `Reduction: ${result.compressionRatio.toFixed(1)}%`
+      );
+
+      return result.dataUrl;
+    } finally {
+      setCompressionProgress(0);
+      setCurrentProcessingFile('');
+    }
   };
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -124,7 +118,7 @@ export const PhotoUploadPage: React.FC = () => {
     }
   };
 
-  const handleCameraCapture = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCameraCapture = async (event: React.ChangeEvent<HTMLInputElement>) => {
     console.log('Camera capture triggered');
     const files = event.target.files;
     
@@ -136,38 +130,37 @@ export const PhotoUploadPage: React.FC = () => {
     setIsProcessingPhoto(true);
     console.log('Camera files captured:', files.length);
     
-    // Process each file
-    Array.from(files).forEach((file, index) => {
-      console.log(`Processing camera file ${index + 1}:`, file.name, 'Size:', file.size);
-      
-      const reader = new FileReader();
-      
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          console.log(`Camera photo ${index + 1} processed successfully`);
+    try {
+      const fileArray = Array.from(files);
+      const processedPhotos: string[] = [];
+
+      // Process files sequentially to avoid memory issues
+      for (const file of fileArray) {
+        try {
+          console.log(`Processing camera file: ${file.name}, Size: ${formatFileSize(file.size)}`);
+          const dataUrl = await processImageFile(file);
+          processedPhotos.push(dataUrl);
           trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
-          setUploadedPhotos(prev => {
-            const newPhotos = [...prev, e.target!.result as string];
-            console.log('Total photos after camera capture:', newPhotos.length);
-            return newPhotos;
-          });
+        } catch (error) {
+          console.error('Error processing camera file:', error);
+          alert(error instanceof Error ? error.message : 'Failed to process camera photo. Please try again.');
         }
-      };
-      
-      reader.onerror = (e) => {
-        console.error('Error reading camera file:', e);
-        alert('Failed to process camera photo. Please try again.');
-      };
-      
-      reader.readAsDataURL(file);
-    });
-    
-    setIsProcessingPhoto(false);
-    
-    // Clear the input value to allow taking another photo
-    setTimeout(() => {
-      event.target.value = '';
-    }, 100);
+      }
+
+      if (processedPhotos.length > 0) {
+        setUploadedPhotos(prev => [...prev, ...processedPhotos]);
+        console.log(`Successfully processed ${processedPhotos.length} camera photos`);
+      }
+    } catch (error) {
+      console.error('Unexpected error in camera capture:', error);
+      alert('Failed to process camera photo. Please try again.');
+    } finally {
+      setIsProcessingPhoto(false);
+      // Clear the input value to allow taking another photo
+      setTimeout(() => {
+        event.target.value = '';
+      }, 100);
+    }
   };
 
   const removePhoto = (index: number) => {
@@ -327,7 +320,13 @@ export const PhotoUploadPage: React.FC = () => {
                 <span className={`font-['Work_Sans',Helvetica] text-sm text-center ${
                   isProcessingPhoto ? 'text-gray-300' : 'text-gray-500'
                 }`}>
-                  {isProcessingPhoto ? 'Processing...' : t('photo.take')}
+                  {isProcessingPhoto 
+                    ? (compressionProgress > 0 
+                      ? `Compressing... ${Math.round(compressionProgress)}%` 
+                      : 'Processing...'
+                    ) 
+                    : t('photo.take')
+                  }
                 </span>
               </div>
 
@@ -350,10 +349,34 @@ export const PhotoUploadPage: React.FC = () => {
                 <span className={`font-['Work_Sans',Helvetica] text-sm text-center ${
                   isProcessingPhoto ? 'text-gray-300' : 'text-gray-500'
                 }`}>
-                  {isProcessingPhoto ? 'Processing...' : t('photo.gallery')}
+                  {isProcessingPhoto 
+                    ? (compressionProgress > 0 
+                      ? `Compressing... ${Math.round(compressionProgress)}%` 
+                      : 'Processing...'
+                    ) 
+                    : t('photo.gallery')
+                  }
                 </span>
               </div>
             </div>
+
+            {/* Compression progress bar */}
+            {isProcessingPhoto && compressionProgress > 0 && (
+              <div className="mb-4">
+                <div className="flex justify-between items-center mb-1">
+                  <span className="text-sm font-medium text-gray-700">
+                    {currentProcessingFile ? `Compressing ${currentProcessingFile}` : 'Compressing...'}
+                  </span>
+                  <span className="text-sm text-gray-500">{Math.round(compressionProgress)}%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div 
+                    className="bg-blue-600 h-2 rounded-full transition-all duration-300 ease-out"
+                    style={{ width: `${compressionProgress}%` }}
+                  ></div>
+                </div>
+              </div>
+            )}
 
             {/* Display uploaded photos with delete option */}
             {uploadedPhotos.length > 0 ? (
@@ -409,8 +432,13 @@ export const PhotoUploadPage: React.FC = () => {
                 : 'bg-[#ffbc12] hover:bg-[#e6a610] text-black'
             }`}
           >
-            {isProcessingPhoto 
-              ? 'Processing photos...' 
+{isProcessingPhoto 
+              ? (compressionProgress > 0 
+                ? `Compressing photos... ${Math.round(compressionProgress)}%`
+                : currentProcessingFile 
+                  ? `Processing ${currentProcessingFile}...`
+                  : 'Processing photos...'
+              )
               : isUploading 
                 ? t('photo.uploading') 
                 : uploadedPhotos.length === 0 
