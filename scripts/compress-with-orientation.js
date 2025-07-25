@@ -49,8 +49,7 @@ async function compressWithOrientation() {
   // Get all buildings with photos
   const buildingsWithPhotos = await db
     .select()
-    .from(buildings)
-    .where(`photos IS NOT NULL AND photos != '[]'`);
+    .from(buildings);
   
   const totalPhotos = buildingsWithPhotos.reduce((sum, building) => {
     const photos = typeof building.photos === 'string' 
