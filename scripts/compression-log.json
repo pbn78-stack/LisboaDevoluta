@@ -1,0 +1,14 @@
+{
+  "startTime": "2025-07-25T10:15:12.793Z",
+  "totalBuildings": 0,
+  "totalPhotos": 0,
+  "processed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "totalSizeBefore": 0,
+  "totalSizeAfter": 0,
+  "buildingResults": [],
+  "endTime": "2025-07-25T10:15:15.217Z",
+  "duration": 2,
+  "lastUpdate": "2025-07-25T10:15:15.219Z"
+}

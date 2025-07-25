@@ -85,15 +85,15 @@ class SafeImageCompressor {
     console.log('🔍 Querying buildings with photos...');
     const result = await this.db
       .select()
-      .from(buildings)
-      .where('photos IS NOT NULL AND photos != \'[]\'');
+      .from(buildings);
     
     return result.filter(building => {
       try {
         const photos = typeof building.photos === 'string' 
           ? JSON.parse(building.photos) 
           : building.photos;
-        return Array.isArray(photos) && photos.length > 0;
+        return Array.isArray(photos) && photos.length > 0 && 
+               photos.some(photo => photo && typeof photo === 'string' && photo.length > 100);
       } catch {
         return false;
       }

@@ -5,7 +5,7 @@
  * Safety: Only processes a few buildings to verify everything works
  */
 
-import { SafeImageCompressor } from './compress-images.ts';
+import { SafeImageCompressor } from './compress-images.js';
 
 class TestCompression extends SafeImageCompressor {
   constructor() {
