@@ -6,8 +6,6 @@ import { useLocation } from 'wouter';
 import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
-import { compressImages, CompressionResult, CompressionProgress as CompressionProgressType } from '../lib/imageCompression';
-import { CompressionProgress } from '@/components/CompressionProgress';
 
 export const PhotoUploadPage: React.FC = () => {
   const [, setLocation] = useLocation();
@@ -15,15 +13,6 @@ export const PhotoUploadPage: React.FC = () => {
   const [comments, setComments] = useState<string>('');
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [isProcessingPhoto, setIsProcessingPhoto] = useState<boolean>(false);
-  const [compressionProgress, setCompressionProgress] = useState({
-    isVisible: false,
-    overallProgress: 0,
-    currentFile: '',
-    currentPhase: '',
-    currentProgress: 0,
-    totalFiles: 0,
-    processedFiles: 0
-  });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const objectUrlsRef = useRef<Set<string>>(new Set());
@@ -43,51 +32,57 @@ export const PhotoUploadPage: React.FC = () => {
     };
   }, []);
 
-  const processImageFiles = async (files: File[]) => {
-    setIsProcessingPhoto(true);
-    setCompressionProgress({
-      isVisible: true,
-      overallProgress: 0,
-      currentFile: '',
-      currentPhase: '',
-      currentProgress: 0,
-      totalFiles: files.length,
-      processedFiles: 0
-    });
+  const processImageFile = async (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      // Validate file type
+      if (!file.type.startsWith('image/')) {
+        reject(new Error(`Invalid file type: ${file.type}. Please select an image file.`));
+        return;
+      }
 
-    try {
-      const results = await compressImages(files, (overallProgress, currentFile, currentProgress) => {
-        setCompressionProgress(prev => ({
-          ...prev,
-          overallProgress,
-          currentFile,
-          currentPhase: currentProgress.message,
-          currentProgress: currentProgress.progress,
-          processedFiles: Math.floor((overallProgress / 100) * files.length)
-        }));
-      });
+      // Check file size (50MB limit)
+      if (file.size > 50 * 1024 * 1024) {
+        reject(new Error(`File too large: ${(file.size / 1024 / 1024).toFixed(1)}MB. Maximum size is 50MB.`));
+        return;
+      }
 
-      // Add compressed images to the uploaded photos
-      const compressedDataUrls = results.map(result => result.dataUrl);
-      setUploadedPhotos(prev => [...prev, ...compressedDataUrls]);
+      // Check available memory (optional feature for performance optimization)
+      try {
+        const nav = navigator as any;
+        if (nav.deviceMemory && nav.deviceMemory < 2) {
+          console.warn('Low device memory detected, processing smaller images');
+        }
+      } catch (e) {
+        // deviceMemory not supported, continue normally
+      }
 
-      // Log compression statistics
-      const totalOriginal = results.reduce((sum, r) => sum + r.originalSize, 0);
-      const totalCompressed = results.reduce((sum, r) => sum + r.compressedSize, 0);
-      const avgCompression = ((totalOriginal - totalCompressed) / totalOriginal * 100).toFixed(1);
+      const reader = new FileReader();
       
-      console.log(`Successfully compressed ${files.length} photos:`);
-      console.log(`Total size: ${(totalOriginal/1024/1024).toFixed(1)}MB → ${(totalCompressed/1024/1024).toFixed(1)}MB (${avgCompression}% saved)`);
-
-      trackEvent('interaction', 'photo_upload', 'photos_compressed', files.length);
-
-    } catch (error) {
-      console.error('Error during image compression:', error);
-      alert(error instanceof Error ? error.message : 'Failed to process images. Please try again.');
-    } finally {
-      setIsProcessingPhoto(false);
-      setCompressionProgress(prev => ({ ...prev, isVisible: false }));
-    }
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          const dataUrl = e.target.result as string;
+          console.log(`Image processed successfully: ${file.name}, Size: ${(file.size / 1024).toFixed(1)}KB`);
+          resolve(dataUrl);
+        } else {
+          reject(new Error('Failed to read file result'));
+        }
+      };
+      
+      reader.onerror = () => {
+        reject(new Error(`Failed to read file: ${file.name}`));
+      };
+      
+      reader.onabort = () => {
+        reject(new Error(`File reading was aborted: ${file.name}`));
+      };
+      
+      // Start reading the file
+      try {
+        reader.readAsDataURL(file);
+      } catch (error) {
+        reject(new Error(`Error starting file read: ${error}`));
+      }
+    });
   };
 
   const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -97,22 +92,39 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
 
+    setIsProcessingPhoto(true);
     console.log('Gallery files selected:', files.length);
-    
+
     try {
       const fileArray = Array.from(files);
-      await processImageFiles(fileArray);
-      console.log(`Successfully processed ${fileArray.length} gallery photos`);
-      trackEvent('interaction', 'photo_upload', 'gallery_photos_uploaded');
+      const processedPhotos: string[] = [];
+
+      // Process files sequentially to avoid memory issues
+      for (const file of fileArray) {
+        try {
+          const dataUrl = await processImageFile(file);
+          processedPhotos.push(dataUrl);
+        } catch (error) {
+          console.error('Error processing gallery file:', error);
+          alert(error instanceof Error ? error.message : 'Failed to process image. Please try again.');
+        }
+      }
+
+      if (processedPhotos.length > 0) {
+        setUploadedPhotos(prev => [...prev, ...processedPhotos]);
+        console.log(`Successfully processed ${processedPhotos.length} gallery photos`);
+      }
     } catch (error) {
-      console.error('Error processing gallery files:', error);
+      console.error('Unexpected error in file upload:', error);
+      alert('Failed to process images. Please try again.');
     } finally {
+      setIsProcessingPhoto(false);
       // Clear the input value to allow selecting the same files again
       event.target.value = '';
     }
   };
 
-  const handleCameraCapture = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCameraCapture = (event: React.ChangeEvent<HTMLInputElement>) => {
     console.log('Camera capture triggered');
     const files = event.target.files;
     
@@ -121,21 +133,41 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
     
+    setIsProcessingPhoto(true);
     console.log('Camera files captured:', files.length);
     
-    try {
-      const fileArray = Array.from(files);
-      await processImageFiles(fileArray);
-      console.log(`Successfully processed ${fileArray.length} camera photos`);
-      trackEvent('interaction', 'photo_upload', 'camera_photos_captured');
-    } catch (error) {
-      console.error('Error processing camera files:', error);
-    } finally {
-      // Clear the input value to allow taking another photo
-      setTimeout(() => {
-        event.target.value = '';
-      }, 100);
-    }
+    // Process each file
+    Array.from(files).forEach((file, index) => {
+      console.log(`Processing camera file ${index + 1}:`, file.name, 'Size:', file.size);
+      
+      const reader = new FileReader();
+      
+      reader.onload = (e) => {
+        if (e.target?.result) {
+          console.log(`Camera photo ${index + 1} processed successfully`);
+          trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
+          setUploadedPhotos(prev => {
+            const newPhotos = [...prev, e.target!.result as string];
+            console.log('Total photos after camera capture:', newPhotos.length);
+            return newPhotos;
+          });
+        }
+      };
+      
+      reader.onerror = (e) => {
+        console.error('Error reading camera file:', e);
+        alert('Failed to process camera photo. Please try again.');
+      };
+      
+      reader.readAsDataURL(file);
+    });
+    
+    setIsProcessingPhoto(false);
+    
+    // Clear the input value to allow taking another photo
+    setTimeout(() => {
+      event.target.value = '';
+    }, 100);
   };
 
   const removePhoto = (index: number) => {
@@ -378,7 +410,7 @@ export const PhotoUploadPage: React.FC = () => {
             }`}
           >
             {isProcessingPhoto 
-              ? `Compressing ${compressionProgress.processedFiles}/${compressionProgress.totalFiles} photos...`
+              ? 'Processing photos...' 
               : isUploading 
                 ? t('photo.uploading') 
                 : uploadedPhotos.length === 0 
@@ -405,17 +437,6 @@ export const PhotoUploadPage: React.FC = () => {
           onChange={handleCameraCapture}
           disabled={isProcessingPhoto}
           className="hidden"
-        />
-
-        {/* Compression Progress Modal */}
-        <CompressionProgress
-          isVisible={compressionProgress.isVisible}
-          overallProgress={compressionProgress.overallProgress}
-          currentFile={compressionProgress.currentFile}
-          currentPhase={compressionProgress.currentPhase}
-          currentProgress={compressionProgress.currentProgress}
-          totalFiles={compressionProgress.totalFiles}
-          processedFiles={compressionProgress.processedFiles}
         />
       </div>
     </div>
