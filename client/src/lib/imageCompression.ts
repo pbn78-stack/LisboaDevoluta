@@ -158,6 +158,7 @@ export async function compressImage(
         // Get EXIF orientation
         const orientation = await getImageOrientation(file);
         console.log(`Image orientation detected: ${orientation} for file: ${file.name}`);
+        console.log(`Original image dimensions: ${img.naturalWidth}x${img.naturalHeight}`);
         onProgress?.(40); // Orientation detected
 
         // Calculate new dimensions based on original image size
@@ -179,12 +180,18 @@ export async function compressImage(
 
         canvas.width = canvasWidth;
         canvas.height = canvasHeight;
+        
+        console.log(`Canvas dimensions set to: ${canvasWidth}x${canvasHeight} for orientation ${orientation}`);
+        console.log(`Target draw dimensions: ${width}x${height}`);
 
         onProgress?.(50); // Canvas prepared
 
         // Enable high-quality rendering
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
+
+        // Save the canvas context before applying transformations
+        ctx.save();
 
         // Apply orientation transformations and draw image
         switch (orientation) {
@@ -236,9 +243,13 @@ export async function compressImage(
             break;
           default:
             // Fallback to normal
+            console.warn(`Unknown orientation ${orientation}, using default`);
             ctx.drawImage(img, 0, 0, width, height);
             break;
         }
+
+        // Restore the canvas context after drawing
+        ctx.restore();
 
         onProgress?.(70); // Image drawn
 
@@ -335,6 +346,7 @@ export async function compressImage(
     reader.onload = (e) => {
       clearTimeout(imageLoadTimeout);
       if (e.target?.result) {
+        // Set the image source to load the file
         img.src = e.target.result as string;
       } else {
         reject(new Error('Failed to read file'));
@@ -344,6 +356,8 @@ export async function compressImage(
       clearTimeout(imageLoadTimeout);
       reject(new Error('Failed to read file'));
     };
+    
+    // Read as data URL to preserve EXIF data during compression
     reader.readAsDataURL(file);
   });
 }
