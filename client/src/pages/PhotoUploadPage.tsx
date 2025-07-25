@@ -301,20 +301,21 @@ export const PhotoUploadPage: React.FC = () => {
             {/* Photo options - side by side */}
             <div className="grid grid-cols-2 gap-3 mb-6">
               {/* Take a photo option */}
-              <div 
-                onClick={() => {
+              <label 
+                htmlFor="cameraInput"
+                className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors touch-manipulation ${
+                  isProcessingPhoto 
+                    ? 'border-gray-200 cursor-not-allowed opacity-50' 
+                    : 'border-gray-300 hover:border-gray-400 active:border-gray-500'
+                }`}
+                onClick={(e) => {
                   if (isProcessingPhoto) {
+                    e.preventDefault();
                     alert('Please wait for the current photo to finish processing.');
                     return;
                   }
-                  console.log('Camera button clicked');
-                  cameraInputRef.current?.click();
+                  console.log('Camera label clicked');
                 }}
-                className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
-                  isProcessingPhoto 
-                    ? 'border-gray-200 cursor-not-allowed opacity-50' 
-                    : 'border-gray-300 hover:border-gray-400'
-                }`}
               >
                 <Camera className={`h-8 w-8 mb-2 ${isProcessingPhoto ? 'text-gray-300' : 'text-gray-400'}`} />
                 <span className={`font-['Work_Sans',Helvetica] text-sm text-center ${
@@ -328,22 +329,24 @@ export const PhotoUploadPage: React.FC = () => {
                     : t('photo.take')
                   }
                 </span>
-              </div>
+              </label>
 
               {/* Add photo from gallery option */}
-              <div 
-                onClick={() => {
+              <label 
+                htmlFor="galleryInput"
+                className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors touch-manipulation ${
+                  isProcessingPhoto 
+                    ? 'border-gray-200 cursor-not-allowed opacity-50' 
+                    : 'border-gray-300 hover:border-gray-400 active:border-gray-500'
+                }`}
+                onClick={(e) => {
                   if (isProcessingPhoto) {
+                    e.preventDefault();
                     alert('Please wait for the current photo to finish processing.');
                     return;
                   }
-                  fileInputRef.current?.click();
+                  console.log('Gallery label clicked');
                 }}
-                className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
-                  isProcessingPhoto 
-                    ? 'border-gray-200 cursor-not-allowed opacity-50' 
-                    : 'border-gray-300 hover:border-gray-400'
-                }`}
               >
                 <Plus className={`h-8 w-8 mb-2 ${isProcessingPhoto ? 'text-gray-300' : 'text-gray-400'}`} />
                 <span className={`font-['Work_Sans',Helvetica] text-sm text-center ${
@@ -357,7 +360,7 @@ export const PhotoUploadPage: React.FC = () => {
                     : t('photo.gallery')
                   }
                 </span>
-              </div>
+              </label>
             </div>
 
             {/* Compression progress bar */}
@@ -450,14 +453,17 @@ export const PhotoUploadPage: React.FC = () => {
 
         {/* Hidden file inputs */}
         <input
+          id="galleryInput"
           ref={fileInputRef}
           type="file"
           accept="image/*"
           multiple
           onChange={handleFileUpload}
           className="hidden"
+          style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
         />
         <input
+          id="cameraInput"
           ref={cameraInputRef}
           type="file"
           accept="image/*"
@@ -465,6 +471,7 @@ export const PhotoUploadPage: React.FC = () => {
           onChange={handleCameraCapture}
           disabled={isProcessingPhoto}
           className="hidden"
+          style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
         />
       </div>
     </div>
