@@ -21,6 +21,26 @@ export const PhotoUploadPage: React.FC = () => {
   const objectUrlsRef = useRef<Set<string>>(new Set());
   const { t } = useLanguage();
 
+  // Detect if we're on mobile for better camera handling
+  const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+  // Function to trigger camera with enhanced mobile support
+  const triggerCameraCapture = () => {
+    const input = cameraInputRef.current;
+    if (!input) return;
+    
+    console.log('Triggering camera capture - Mobile:', isMobile);
+    
+    if (isMobile) {
+      // Mobile-specific approach to ensure reliable first capture
+      input.value = '';
+      input.click();
+    } else {
+      // Desktop approach
+      input.click();
+    }
+  };
+
   // Cleanup object URLs on unmount to prevent memory leaks
   useEffect(() => {
     return () => {
@@ -119,25 +139,31 @@ export const PhotoUploadPage: React.FC = () => {
   };
 
   const handleCameraCapture = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    console.log('Camera capture triggered');
+    console.log('Camera capture triggered', event.target.files?.length || 0, 'files');
     const files = event.target.files;
     
-    if (!files || files.length === 0) {
-      console.log('No files captured from camera');
+    // Immediately clear the input to prevent value persistence issues on mobile
+    const input = event.target;
+    const filesCopy = files ? Array.from(files) : [];
+    
+    // Clear input value immediately to allow repeated captures
+    input.value = '';
+    
+    if (!files || files.length === 0 || filesCopy.length === 0) {
+      console.log('No files captured from camera - possibly cancelled or failed');
       return;
     }
     
     setIsProcessingPhoto(true);
-    console.log('Camera files captured:', files.length);
+    console.log('Camera files captured:', filesCopy.length);
     
     try {
-      const fileArray = Array.from(files);
       const processedPhotos: string[] = [];
 
       // Process files sequentially to avoid memory issues
-      for (const file of fileArray) {
+      for (const file of filesCopy) {
         try {
-          console.log(`Processing camera file: ${file.name}, Size: ${formatFileSize(file.size)}`);
+          console.log(`Processing camera file: ${file.name}, Size: ${formatFileSize(file.size)}, Type: ${file.type}`);
           const dataUrl = await processImageFile(file);
           processedPhotos.push(dataUrl);
           trackEvent('interaction', 'photo_upload', 'camera_photo_captured');
@@ -150,16 +176,14 @@ export const PhotoUploadPage: React.FC = () => {
       if (processedPhotos.length > 0) {
         setUploadedPhotos(prev => [...prev, ...processedPhotos]);
         console.log(`Successfully processed ${processedPhotos.length} camera photos`);
+      } else {
+        console.log('No photos were successfully processed from camera');
       }
     } catch (error) {
       console.error('Unexpected error in camera capture:', error);
       alert('Failed to process camera photo. Please try again.');
     } finally {
       setIsProcessingPhoto(false);
-      // Clear the input value to allow taking another photo
-      setTimeout(() => {
-        event.target.value = '';
-      }, 100);
     }
   };
 
@@ -314,7 +338,24 @@ export const PhotoUploadPage: React.FC = () => {
                     alert('Please wait for the current photo to finish processing.');
                     return;
                   }
-                  console.log('Camera label clicked');
+                  
+                  // Don't prevent default for mobile, let the label handle the click
+                  if (!isMobile) {
+                    console.log('Camera label clicked - Desktop');
+                    // For desktop, we can use our custom trigger
+                    e.preventDefault();
+                    triggerCameraCapture();
+                  } else {
+                    console.log('Camera label clicked - Mobile, using native label behavior');
+                    // For mobile, let the native label->input association work
+                    // but still reset the input value to ensure clean captures
+                    setTimeout(() => {
+                      const input = cameraInputRef.current;
+                      if (input) {
+                        input.value = '';
+                      }
+                    }, 10);
+                  }
                 }}
               >
                 <Camera className={`h-8 w-8 mb-2 ${isProcessingPhoto ? 'text-gray-300' : 'text-gray-400'}`} />
@@ -472,6 +513,8 @@ export const PhotoUploadPage: React.FC = () => {
           disabled={isProcessingPhoto}
           className="hidden"
           style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+          onFocus={() => console.log('Camera input focused')}
+          onBlur={() => console.log('Camera input blurred')}
         />
       </div>
     </div>
