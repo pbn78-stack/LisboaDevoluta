@@ -2,13 +2,13 @@
 🎉 COMPRESSION COMPLETE!
 
 📊 Final Statistics:
-• Buildings processed: 0/0
-• Photos processed: 0/0
-• Total size before: 0.0 MB
-• Total size after: 0.0 MB
-• Total savings: 0.0 MB (0%)
+• Buildings processed: 338/338
+• Photos processed: 411/411
+• Total size before: 975.0 MB
+• Total size after: 88.2 MB
+• Total savings: 886.8 MB (91.0%)
 • Errors encountered: 0
-• Duration: 2s
+• Duration: 290s
 
 💾 Backup Information:
 • All original data backed up to: /home/runner/workspace/scripts/image-backups
@@ -27,15 +27,3396 @@ Next Steps:
 
 Detailed Results:
 {
-  "startTime": "2025-07-25T10:15:12.793Z",
-  "totalBuildings": 0,
-  "totalPhotos": 0,
-  "processed": 0,
+  "startTime": "2025-07-25T10:24:21.224Z",
+  "totalBuildings": 338,
+  "totalPhotos": 411,
+  "processed": 338,
   "errors": 0,
   "skipped": 0,
-  "totalSizeBefore": 0,
-  "totalSizeAfter": 0,
-  "buildingResults": [],
-  "endTime": "2025-07-25T10:15:15.217Z",
-  "duration": 2
+  "totalSizeBefore": 1022368691,
+  "totalSizeAfter": 92516504,
+  "buildingResults": [
+    {
+      "id": 24,
+      "address": "Location: 38.705689, -9.196311",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 372109,
+      "totalCompressedSize": 372024,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-24-backup.json"
+    },
+    {
+      "id": 313,
+      "address": "Location: 38.697859, -9.194252",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 305096,
+      "totalCompressedSize": 305019,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-313-backup.json"
+    },
+    {
+      "id": 25,
+      "address": "Location: 38.705866, -9.196410",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3962246,
+      "totalCompressedSize": 306029,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-25-backup.json"
+    },
+    {
+      "id": 26,
+      "address": "Location: 38.705080, -9.196609",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3953535,
+      "totalCompressedSize": 336506,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-26-backup.json"
+    },
+    {
+      "id": 29,
+      "address": "Location: 38.712764, -9.143267",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4331889,
+      "totalCompressedSize": 322877,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-29-backup.json"
+    },
+    {
+      "id": 30,
+      "address": "Location: 38.712472, -9.144116",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4075640,
+      "totalCompressedSize": 182540,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-30-backup.json"
+    },
+    {
+      "id": 31,
+      "address": "Location: 38.712525, -9.144107",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4032206,
+      "totalCompressedSize": 184486,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-31-backup.json"
+    },
+    {
+      "id": 32,
+      "address": "Location: 38.712737, -9.144094",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2711055,
+      "totalCompressedSize": 278429,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-32-backup.json"
+    },
+    {
+      "id": 33,
+      "address": "Location: 38.712727, -9.143808",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1888595,
+      "totalCompressedSize": 235298,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-33-backup.json"
+    },
+    {
+      "id": 34,
+      "address": "Location: 38.712603, -9.143560",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1661706,
+      "totalCompressedSize": 218066,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-34-backup.json"
+    },
+    {
+      "id": 64,
+      "address": "Location: 38.704426, -9.195526",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1796305,
+      "totalCompressedSize": 214565,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-64-backup.json"
+    },
+    {
+      "id": 68,
+      "address": "Location: 38.702915, -9.194213",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2609270,
+      "totalCompressedSize": 249456,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-68-backup.json"
+    },
+    {
+      "id": 67,
+      "address": "Location: 38.703405, -9.193760",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2470845,
+      "totalCompressedSize": 247914,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-67-backup.json"
+    },
+    {
+      "id": 65,
+      "address": "Location: 38.703359, -9.193907",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6729143,
+      "totalCompressedSize": 363014,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-65-backup.json"
+    },
+    {
+      "id": 63,
+      "address": "Location: 38.704084, -9.193722",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5001217,
+      "totalCompressedSize": 213610,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-63-backup.json"
+    },
+    {
+      "id": 62,
+      "address": "Location: 38.704036, -9.193972",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4883621,
+      "totalCompressedSize": 207898,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-62-backup.json"
+    },
+    {
+      "id": 61,
+      "address": "Location: 38.703590, -9.193948",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2712286,
+      "totalCompressedSize": 115663,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-61-backup.json"
+    },
+    {
+      "id": 60,
+      "address": "Location: 38.703951, -9.193307",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1420198,
+      "totalCompressedSize": 171802,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-60-backup.json"
+    },
+    {
+      "id": 59,
+      "address": "Location: 38.704055, -9.193146",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1373014,
+      "totalCompressedSize": 152059,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-59-backup.json"
+    },
+    {
+      "id": 58,
+      "address": "Location: 38.703898, -9.193077",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1171790,
+      "totalCompressedSize": 132136,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-58-backup.json"
+    },
+    {
+      "id": 56,
+      "address": "Location: 38.704515, -9.192534",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6587475,
+      "totalCompressedSize": 621732,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-56-backup.json"
+    },
+    {
+      "id": 55,
+      "address": "Location: 38.708228, -9.193145",
+      "originalPhotoCount": 3,
+      "processedPhotoCount": 3,
+      "errors": [],
+      "totalOriginalSize": 10196456,
+      "totalCompressedSize": 698438,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-55-backup.json"
+    },
+    {
+      "id": 53,
+      "address": "Location: 38.708577, -9.193624",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2223823,
+      "totalCompressedSize": 203468,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-53-backup.json"
+    },
+    {
+      "id": 52,
+      "address": "Location: 38.708856, -9.194448",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2125044,
+      "totalCompressedSize": 251502,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-52-backup.json"
+    },
+    {
+      "id": 51,
+      "address": "Location: 38.709389, -9.195416",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1386690,
+      "totalCompressedSize": 156338,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-51-backup.json"
+    },
+    {
+      "id": 49,
+      "address": "Location: 38.710134, -9.196497",
+      "originalPhotoCount": 3,
+      "processedPhotoCount": 3,
+      "errors": [],
+      "totalOriginalSize": 7597103,
+      "totalCompressedSize": 739601,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-49-backup.json"
+    },
+    {
+      "id": 48,
+      "address": "Location: 38.709905, -9.196512",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4298901,
+      "totalCompressedSize": 469997,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-48-backup.json"
+    },
+    {
+      "id": 47,
+      "address": "Location: 38.709624, -9.196499",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3061309,
+      "totalCompressedSize": 277871,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-47-backup.json"
+    },
+    {
+      "id": 46,
+      "address": "Location: 38.708752, -9.197671",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3173537,
+      "totalCompressedSize": 301033,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-46-backup.json"
+    },
+    {
+      "id": 45,
+      "address": "Location: 38.708987, -9.197209",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1272017,
+      "totalCompressedSize": 137323,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-45-backup.json"
+    },
+    {
+      "id": 44,
+      "address": "Location: 38.709004, -9.196818",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3609149,
+      "totalCompressedSize": 381985,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-44-backup.json"
+    },
+    {
+      "id": 42,
+      "address": "Location: 38.708254, -9.196200",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2917111,
+      "totalCompressedSize": 261985,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-42-backup.json"
+    },
+    {
+      "id": 41,
+      "address": "Location: 38.708088, -9.196288",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1416438,
+      "totalCompressedSize": 164260,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-41-backup.json"
+    },
+    {
+      "id": 40,
+      "address": "Location: 38.706715, -9.196348",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1606368,
+      "totalCompressedSize": 173551,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-40-backup.json"
+    },
+    {
+      "id": 54,
+      "address": "Location: 38.708508, -9.193513",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1990254,
+      "totalCompressedSize": 204888,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-54-backup.json"
+    },
+    {
+      "id": 38,
+      "address": "Location: 38.705775, -9.196642",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1448846,
+      "totalCompressedSize": 131970,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-38-backup.json"
+    },
+    {
+      "id": 39,
+      "address": "Location: 38.705514, -9.196697",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2442288,
+      "totalCompressedSize": 226452,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-39-backup.json"
+    },
+    {
+      "id": 104,
+      "address": "Location: 38.704529, -9.199469",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4027571,
+      "totalCompressedSize": 174874,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-104-backup.json"
+    },
+    {
+      "id": 334,
+      "address": "Location: 38.706557, -9.178939",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6642729,
+      "totalCompressedSize": 393712,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-334-backup.json"
+    },
+    {
+      "id": 335,
+      "address": "Location: 38.732464, -9.145944",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3352417,
+      "totalCompressedSize": 160101,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-335-backup.json"
+    },
+    {
+      "id": 87,
+      "address": "Location: 38.704343, -9.196296",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1641016,
+      "totalCompressedSize": 165557,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-87-backup.json"
+    },
+    {
+      "id": 86,
+      "address": "Location: 38.697831, -9.198681",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1658875,
+      "totalCompressedSize": 209087,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-86-backup.json"
+    },
+    {
+      "id": 85,
+      "address": "Location: 38.698025, -9.196150",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2344946,
+      "totalCompressedSize": 224034,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-85-backup.json"
+    },
+    {
+      "id": 84,
+      "address": "Location: 38.698132, -9.194956",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2207438,
+      "totalCompressedSize": 230822,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-84-backup.json"
+    },
+    {
+      "id": 83,
+      "address": "Location: 38.698374, -9.195457",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2843773,
+      "totalCompressedSize": 278193,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-83-backup.json"
+    },
+    {
+      "id": 82,
+      "address": "Location: 38.699110, -9.195735",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2109935,
+      "totalCompressedSize": 243071,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-82-backup.json"
+    },
+    {
+      "id": 81,
+      "address": "Location: 38.699377, -9.195828",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2721952,
+      "totalCompressedSize": 267950,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-81-backup.json"
+    },
+    {
+      "id": 80,
+      "address": "Location: 38.700396, -9.196294",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2812012,
+      "totalCompressedSize": 265662,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-80-backup.json"
+    },
+    {
+      "id": 79,
+      "address": "Location: 38.700508, -9.196348",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2275809,
+      "totalCompressedSize": 234996,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-79-backup.json"
+    },
+    {
+      "id": 78,
+      "address": "Location: 38.701173, -9.196668",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2437146,
+      "totalCompressedSize": 259300,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-78-backup.json"
+    },
+    {
+      "id": 77,
+      "address": "Location: 38.701753, -9.196747",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1864186,
+      "totalCompressedSize": 169338,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-77-backup.json"
+    },
+    {
+      "id": 76,
+      "address": "Location: 38.701962, -9.196229",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3163583,
+      "totalCompressedSize": 307078,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-76-backup.json"
+    },
+    {
+      "id": 75,
+      "address": "Location: 38.702749, -9.195465",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1907293,
+      "totalCompressedSize": 182060,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-75-backup.json"
+    },
+    {
+      "id": 74,
+      "address": "Location: 38.702768, -9.195402",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1983837,
+      "totalCompressedSize": 194108,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-74-backup.json"
+    },
+    {
+      "id": 73,
+      "address": "Location: 38.702631, -9.195348",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2196690,
+      "totalCompressedSize": 218552,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-73-backup.json"
+    },
+    {
+      "id": 71,
+      "address": "Location: 38.702742, -9.194654",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1553505,
+      "totalCompressedSize": 178928,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-71-backup.json"
+    },
+    {
+      "id": 70,
+      "address": "Location: 38.702724, -9.194591",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1832814,
+      "totalCompressedSize": 211260,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-70-backup.json"
+    },
+    {
+      "id": 69,
+      "address": "Location: 38.702773, -9.194522",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2210077,
+      "totalCompressedSize": 206469,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-69-backup.json"
+    },
+    {
+      "id": 66,
+      "address": "Location: 38.703245, -9.193825",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1875988,
+      "totalCompressedSize": 161140,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-66-backup.json"
+    },
+    {
+      "id": 57,
+      "address": "Location: 38.703973, -9.192573",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1846937,
+      "totalCompressedSize": 177446,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-57-backup.json"
+    },
+    {
+      "id": 50,
+      "address": "Location: 38.710189, -9.196323",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1287509,
+      "totalCompressedSize": 138960,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-50-backup.json"
+    },
+    {
+      "id": 43,
+      "address": "Location: 38.708873, -9.196553",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3034200,
+      "totalCompressedSize": 338288,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-43-backup.json"
+    },
+    {
+      "id": 89,
+      "address": "Location: 38.701909, -9.194184",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5788719,
+      "totalCompressedSize": 352618,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-89-backup.json"
+    },
+    {
+      "id": 90,
+      "address": "Location: 38.702190, -9.194205",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 5187135,
+      "totalCompressedSize": 264378,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-90-backup.json"
+    },
+    {
+      "id": 91,
+      "address": "Location: 38.702359, -9.194335",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2707245,
+      "totalCompressedSize": 122244,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-91-backup.json"
+    },
+    {
+      "id": 88,
+      "address": "Location: 38.702437, -9.195368",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4113548,
+      "totalCompressedSize": 150526,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-88-backup.json"
+    },
+    {
+      "id": 101,
+      "address": "Location: 38.726669, -9.136163",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4896049,
+      "totalCompressedSize": 797779,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-101-backup.json"
+    },
+    {
+      "id": 102,
+      "address": "Location: 38.723085, -9.135106",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3097510,
+      "totalCompressedSize": 150055,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-102-backup.json"
+    },
+    {
+      "id": 105,
+      "address": "Location: 38.704377, -9.200517",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1490797,
+      "totalCompressedSize": 295000,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-105-backup.json"
+    },
+    {
+      "id": 106,
+      "address": "Location: 38.705707, -9.199796",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2594292,
+      "totalCompressedSize": 233163,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-106-backup.json"
+    },
+    {
+      "id": 107,
+      "address": "Location: 38.705212, -9.200092",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2387896,
+      "totalCompressedSize": 229317,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-107-backup.json"
+    },
+    {
+      "id": 108,
+      "address": "Location: 38.704289, -9.200206",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1911189,
+      "totalCompressedSize": 194403,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-108-backup.json"
+    },
+    {
+      "id": 109,
+      "address": "Location: 38.704968, -9.200338",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1258827,
+      "totalCompressedSize": 149247,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-109-backup.json"
+    },
+    {
+      "id": 110,
+      "address": "Location: 38.703740, -9.200277",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1804413,
+      "totalCompressedSize": 193394,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-110-backup.json"
+    },
+    {
+      "id": 111,
+      "address": "Location: 38.703948, -9.200820",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1326708,
+      "totalCompressedSize": 157879,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-111-backup.json"
+    },
+    {
+      "id": 148,
+      "address": "Location: 38.707263, -9.142728",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1409396,
+      "totalCompressedSize": 173113,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-148-backup.json"
+    },
+    {
+      "id": 149,
+      "address": "Location: 38.707598, -9.141891",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6239571,
+      "totalCompressedSize": 372122,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-149-backup.json"
+    },
+    {
+      "id": 150,
+      "address": "Location: 38.709927, -9.138296",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3071575,
+      "totalCompressedSize": 285016,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-150-backup.json"
+    },
+    {
+      "id": 152,
+      "address": "Location: 38.713697, -9.136198",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2994192,
+      "totalCompressedSize": 322133,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-152-backup.json"
+    },
+    {
+      "id": 153,
+      "address": "Location: 38.713233, -9.136073",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 5008435,
+      "totalCompressedSize": 205954,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-153-backup.json"
+    },
+    {
+      "id": 154,
+      "address": "Location: 38.712859, -9.136036",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2212855,
+      "totalCompressedSize": 283084,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-154-backup.json"
+    },
+    {
+      "id": 155,
+      "address": "Location: 38.712852, -9.135885",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6225997,
+      "totalCompressedSize": 278347,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-155-backup.json"
+    },
+    {
+      "id": 157,
+      "address": "Location: 38.713069, -9.135353",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1352578,
+      "totalCompressedSize": 150839,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-157-backup.json"
+    },
+    {
+      "id": 338,
+      "address": "Location: 38.724436, -9.135898",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1964628,
+      "totalCompressedSize": 206944,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-338-backup.json"
+    },
+    {
+      "id": 112,
+      "address": "Location: 38.705033, -9.201855",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1723466,
+      "totalCompressedSize": 206310,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-112-backup.json"
+    },
+    {
+      "id": 113,
+      "address": "Location: 38.705513, -9.201467",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1923375,
+      "totalCompressedSize": 181935,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-113-backup.json"
+    },
+    {
+      "id": 114,
+      "address": "Location: 38.705300, -9.202430",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1335387,
+      "totalCompressedSize": 158040,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-114-backup.json"
+    },
+    {
+      "id": 115,
+      "address": "Location: 38.705406, -9.202609",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2428510,
+      "totalCompressedSize": 226981,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-115-backup.json"
+    },
+    {
+      "id": 116,
+      "address": "Location: 38.702714, -9.204695",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4178048,
+      "totalCompressedSize": 379516,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-116-backup.json"
+    },
+    {
+      "id": 117,
+      "address": "Location: 38.703298, -9.204669",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2326561,
+      "totalCompressedSize": 217063,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-117-backup.json"
+    },
+    {
+      "id": 118,
+      "address": "Location: 38.703488, -9.204958",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1789859,
+      "totalCompressedSize": 214344,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-118-backup.json"
+    },
+    {
+      "id": 119,
+      "address": "Location: 38.703542, -9.204805",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1804835,
+      "totalCompressedSize": 221701,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-119-backup.json"
+    },
+    {
+      "id": 120,
+      "address": "Location: 38.703418, -9.204646",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3268990,
+      "totalCompressedSize": 279916,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-120-backup.json"
+    },
+    {
+      "id": 121,
+      "address": "Location: 38.703721, -9.203960",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2092948,
+      "totalCompressedSize": 193892,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-121-backup.json"
+    },
+    {
+      "id": 122,
+      "address": "Location: 38.704062, -9.203949",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1572999,
+      "totalCompressedSize": 188164,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-122-backup.json"
+    },
+    {
+      "id": 123,
+      "address": "Location: 38.703888, -9.204083",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2422282,
+      "totalCompressedSize": 245857,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-123-backup.json"
+    },
+    {
+      "id": 124,
+      "address": "Location: 38.703161, -9.203162",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2011025,
+      "totalCompressedSize": 248694,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-124-backup.json"
+    },
+    {
+      "id": 125,
+      "address": "Location: 38.703175, -9.202957",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1428840,
+      "totalCompressedSize": 178155,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-125-backup.json"
+    },
+    {
+      "id": 126,
+      "address": "Location: 38.702356, -9.203099",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1543747,
+      "totalCompressedSize": 183989,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-126-backup.json"
+    },
+    {
+      "id": 127,
+      "address": "Location: 38.701802, -9.201955",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1411279,
+      "totalCompressedSize": 174300,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-127-backup.json"
+    },
+    {
+      "id": 128,
+      "address": "Location: 38.701552, -9.201310",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1933618,
+      "totalCompressedSize": 219503,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-128-backup.json"
+    },
+    {
+      "id": 129,
+      "address": "Location: 38.701171, -9.200730",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1487371,
+      "totalCompressedSize": 174583,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-129-backup.json"
+    },
+    {
+      "id": 130,
+      "address": "Location: 38.701052, -9.200656",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1399370,
+      "totalCompressedSize": 173317,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-130-backup.json"
+    },
+    {
+      "id": 131,
+      "address": "Location: 38.700928, -9.200222",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1447729,
+      "totalCompressedSize": 178573,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-131-backup.json"
+    },
+    {
+      "id": 134,
+      "address": "Location: 38.708861, -9.199402",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2584607,
+      "totalCompressedSize": 276069,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-134-backup.json"
+    },
+    {
+      "id": 133,
+      "address": "Location: 38.708699, -9.198900",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2775763,
+      "totalCompressedSize": 298204,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-133-backup.json"
+    },
+    {
+      "id": 132,
+      "address": "Location: 38.708679, -9.198380",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3690019,
+      "totalCompressedSize": 319458,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-132-backup.json"
+    },
+    {
+      "id": 141,
+      "address": "Location: 38.713556, -9.132038",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2845606,
+      "totalCompressedSize": 330743,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-141-backup.json"
+    },
+    {
+      "id": 140,
+      "address": "Location: 38.713420, -9.132195",
+      "originalPhotoCount": 4,
+      "processedPhotoCount": 4,
+      "errors": [],
+      "totalOriginalSize": 13424563,
+      "totalCompressedSize": 1420447,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-140-backup.json"
+    },
+    {
+      "id": 139,
+      "address": "Location: 38.713308, -9.132417",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5192808,
+      "totalCompressedSize": 603860,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-139-backup.json"
+    },
+    {
+      "id": 138,
+      "address": "Location: 38.713001, -9.132763",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6658511,
+      "totalCompressedSize": 792477,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-138-backup.json"
+    },
+    {
+      "id": 145,
+      "address": "Location: 38.697356, -9.198219",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3113665,
+      "totalCompressedSize": 292908,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-145-backup.json"
+    },
+    {
+      "id": 144,
+      "address": "Location: 38.697377, -9.198058",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3486687,
+      "totalCompressedSize": 335778,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-144-backup.json"
+    },
+    {
+      "id": 143,
+      "address": "Location: 38.697382, -9.197831",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3103943,
+      "totalCompressedSize": 276491,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-143-backup.json"
+    },
+    {
+      "id": 142,
+      "address": "Location: 38.697438, -9.197696",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2237442,
+      "totalCompressedSize": 248416,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-142-backup.json"
+    },
+    {
+      "id": 146,
+      "address": "Location: 38.714775, -9.153770",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2572009,
+      "totalCompressedSize": 273765,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-146-backup.json"
+    },
+    {
+      "id": 147,
+      "address": "Location: 38.705281, -9.201746",
+      "originalPhotoCount": 3,
+      "processedPhotoCount": 3,
+      "errors": [],
+      "totalOriginalSize": 12078348,
+      "totalCompressedSize": 754800,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-147-backup.json"
+    },
+    {
+      "id": 151,
+      "address": "Location: 38.712143, -9.138991",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5338237,
+      "totalCompressedSize": 320017,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-151-backup.json"
+    },
+    {
+      "id": 156,
+      "address": "Location: 38.712957, -9.135390",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4401233,
+      "totalCompressedSize": 181300,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-156-backup.json"
+    },
+    {
+      "id": 158,
+      "address": "Location: 38.714588, -9.134824",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4393479,
+      "totalCompressedSize": 291822,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-158-backup.json"
+    },
+    {
+      "id": 159,
+      "address": "Location: 38.714768, -9.134555",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2358929,
+      "totalCompressedSize": 153305,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-159-backup.json"
+    },
+    {
+      "id": 160,
+      "address": "Location: 38.714998, -9.133453",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3885255,
+      "totalCompressedSize": 180133,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-160-backup.json"
+    },
+    {
+      "id": 161,
+      "address": "Location: 38.715406, -9.131324",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3484374,
+      "totalCompressedSize": 180835,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-161-backup.json"
+    },
+    {
+      "id": 162,
+      "address": "Location: 38.717251, -9.130357",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2348981,
+      "totalCompressedSize": 299786,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-162-backup.json"
+    },
+    {
+      "id": 163,
+      "address": "Location: 38.717538, -9.129690",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2355796,
+      "totalCompressedSize": 284199,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-163-backup.json"
+    },
+    {
+      "id": 164,
+      "address": "Location: 38.718603, -9.129683",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2451600,
+      "totalCompressedSize": 277377,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-164-backup.json"
+    },
+    {
+      "id": 165,
+      "address": "Location: 38.718850, -9.130020",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3202132,
+      "totalCompressedSize": 144833,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-165-backup.json"
+    },
+    {
+      "id": 166,
+      "address": "Location: 38.718943, -9.130022",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4238804,
+      "totalCompressedSize": 185276,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-166-backup.json"
+    },
+    {
+      "id": 167,
+      "address": "Location: 38.719180, -9.129792",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3330266,
+      "totalCompressedSize": 313583,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-167-backup.json"
+    },
+    {
+      "id": 168,
+      "address": "Location: 38.719251, -9.129770",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2454200,
+      "totalCompressedSize": 232769,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-168-backup.json"
+    },
+    {
+      "id": 169,
+      "address": "Location: 38.719429, -9.129738",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3219281,
+      "totalCompressedSize": 302184,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-169-backup.json"
+    },
+    {
+      "id": 170,
+      "address": "Location: 38.719505, -9.129659",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2646622,
+      "totalCompressedSize": 303425,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-170-backup.json"
+    },
+    {
+      "id": 171,
+      "address": "Location: 38.719712, -9.129674",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2854204,
+      "totalCompressedSize": 322091,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-171-backup.json"
+    },
+    {
+      "id": 173,
+      "address": "Location: 38.720419, -9.130170",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4610249,
+      "totalCompressedSize": 222199,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-173-backup.json"
+    },
+    {
+      "id": 174,
+      "address": "Location: 38.721103, -9.129993",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3329576,
+      "totalCompressedSize": 319857,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-174-backup.json"
+    },
+    {
+      "id": 175,
+      "address": "Location: 38.721351, -9.129852",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2730202,
+      "totalCompressedSize": 267870,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-175-backup.json"
+    },
+    {
+      "id": 176,
+      "address": "Location: 38.721511, -9.129408",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2422854,
+      "totalCompressedSize": 128080,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-176-backup.json"
+    },
+    {
+      "id": 177,
+      "address": "Location: 38.722380, -9.128577",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3525575,
+      "totalCompressedSize": 135519,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-177-backup.json"
+    },
+    {
+      "id": 179,
+      "address": "Location: 38.723541, -9.131990",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2489920,
+      "totalCompressedSize": 259170,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-179-backup.json"
+    },
+    {
+      "id": 180,
+      "address": "Location: 38.722797, -9.132402",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2276395,
+      "totalCompressedSize": 231217,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-180-backup.json"
+    },
+    {
+      "id": 181,
+      "address": "Location: 38.722156, -9.132765",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2445655,
+      "totalCompressedSize": 286975,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-181-backup.json"
+    },
+    {
+      "id": 182,
+      "address": "Location: 38.722043, -9.132819",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3594922,
+      "totalCompressedSize": 403050,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-182-backup.json"
+    },
+    {
+      "id": 184,
+      "address": "Location: 38.721374, -9.134323",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 5720306,
+      "totalCompressedSize": 188290,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-184-backup.json"
+    },
+    {
+      "id": 185,
+      "address": "Location: 38.721455, -9.134735",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3826112,
+      "totalCompressedSize": 169218,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-185-backup.json"
+    },
+    {
+      "id": 186,
+      "address": "Location: 38.721160, -9.134698",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6021928,
+      "totalCompressedSize": 353510,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-186-backup.json"
+    },
+    {
+      "id": 187,
+      "address": "Location: 38.720703, -9.134708",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 8220085,
+      "totalCompressedSize": 352330,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-187-backup.json"
+    },
+    {
+      "id": 188,
+      "address": "Location: 38.719485, -9.135905",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2755105,
+      "totalCompressedSize": 296092,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-188-backup.json"
+    },
+    {
+      "id": 190,
+      "address": "Location: 38.718574, -9.135537",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3011823,
+      "totalCompressedSize": 262650,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-190-backup.json"
+    },
+    {
+      "id": 191,
+      "address": "Location: 38.718579, -9.135893",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2024220,
+      "totalCompressedSize": 265447,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-191-backup.json"
+    },
+    {
+      "id": 192,
+      "address": "Location: 38.717791, -9.135636",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4740479,
+      "totalCompressedSize": 298680,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-192-backup.json"
+    },
+    {
+      "id": 193,
+      "address": "Location: 38.718200, -9.135600",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 5025239,
+      "totalCompressedSize": 446693,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-193-backup.json"
+    },
+    {
+      "id": 195,
+      "address": "Location: 38.717559, -9.136528",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2155272,
+      "totalCompressedSize": 262866,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-195-backup.json"
+    },
+    {
+      "id": 196,
+      "address": "Location: 38.717158, -9.136381",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2900972,
+      "totalCompressedSize": 295464,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-196-backup.json"
+    },
+    {
+      "id": 197,
+      "address": "Location: 38.714884, -9.138057",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4571579,
+      "totalCompressedSize": 206040,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-197-backup.json"
+    },
+    {
+      "id": 198,
+      "address": "Location: 38.704548, -9.160544",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4013613,
+      "totalCompressedSize": 114639,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-198-backup.json"
+    },
+    {
+      "id": 199,
+      "address": "Location: 38.704049, -9.162000",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2963450,
+      "totalCompressedSize": 160659,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-199-backup.json"
+    },
+    {
+      "id": 172,
+      "address": "Location: 38.719664, -9.129802",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2226889,
+      "totalCompressedSize": 229705,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-172-backup.json"
+    },
+    {
+      "id": 178,
+      "address": "Location: 38.724516, -9.126443",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1746914,
+      "totalCompressedSize": 138194,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-178-backup.json"
+    },
+    {
+      "id": 183,
+      "address": "Location: 38.722276, -9.132843",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5368569,
+      "totalCompressedSize": 302517,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-183-backup.json"
+    },
+    {
+      "id": 189,
+      "address": "Location: 38.719304, -9.135475",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1860158,
+      "totalCompressedSize": 235240,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-189-backup.json"
+    },
+    {
+      "id": 194,
+      "address": "Location: 38.718429, -9.135915",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2185725,
+      "totalCompressedSize": 245047,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-194-backup.json"
+    },
+    {
+      "id": 344,
+      "address": "Location: 38.713490, -9.139862",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1444245,
+      "totalCompressedSize": 182955,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-344-backup.json"
+    },
+    {
+      "id": 343,
+      "address": "Location: 38.715926, -9.137413",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1524996,
+      "totalCompressedSize": 180450,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-343-backup.json"
+    },
+    {
+      "id": 342,
+      "address": "Location: 38.723124, -9.135738",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3018134,
+      "totalCompressedSize": 140270,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-342-backup.json"
+    },
+    {
+      "id": 242,
+      "address": "Location: 38.704491, -9.190998",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1831499,
+      "totalCompressedSize": 193815,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-242-backup.json"
+    },
+    {
+      "id": 241,
+      "address": "Location: 38.704560, -9.190948",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5962155,
+      "totalCompressedSize": 591757,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-241-backup.json"
+    },
+    {
+      "id": 240,
+      "address": "Location: 38.706206, -9.189104",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2045037,
+      "totalCompressedSize": 252564,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-240-backup.json"
+    },
+    {
+      "id": 238,
+      "address": "Location: 38.706374, -9.190789",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2405316,
+      "totalCompressedSize": 280847,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-238-backup.json"
+    },
+    {
+      "id": 236,
+      "address": "Location: 38.706307, -9.190451",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1687485,
+      "totalCompressedSize": 213036,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-236-backup.json"
+    },
+    {
+      "id": 202,
+      "address": "Location: 38.756143, -9.143616",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1428557,
+      "totalCompressedSize": 180165,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-202-backup.json"
+    },
+    {
+      "id": 203,
+      "address": "Location: 38.743106, -9.101652",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1816668,
+      "totalCompressedSize": 206500,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-203-backup.json"
+    },
+    {
+      "id": 204,
+      "address": "Location: 38.742912, -9.101751",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 2639587,
+      "totalCompressedSize": 340419,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-204-backup.json"
+    },
+    {
+      "id": 205,
+      "address": "Location: 38.741403, -9.102713",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1957744,
+      "totalCompressedSize": 194150,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-205-backup.json"
+    },
+    {
+      "id": 206,
+      "address": "Location: 38.741295, -9.102711",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1834746,
+      "totalCompressedSize": 190297,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-206-backup.json"
+    },
+    {
+      "id": 207,
+      "address": "Location: 38.741330, -9.102490",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1973695,
+      "totalCompressedSize": 188307,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-207-backup.json"
+    },
+    {
+      "id": 208,
+      "address": "Location: 38.741012, -9.102895",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1466704,
+      "totalCompressedSize": 159615,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-208-backup.json"
+    },
+    {
+      "id": 209,
+      "address": "Location: 38.738956, -9.103044",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 2636850,
+      "totalCompressedSize": 261342,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-209-backup.json"
+    },
+    {
+      "id": 210,
+      "address": "Location: 38.738707, -9.103131",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1750658,
+      "totalCompressedSize": 174246,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-210-backup.json"
+    },
+    {
+      "id": 213,
+      "address": "Location: 38.708178, -9.195833",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2802793,
+      "totalCompressedSize": 252670,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-213-backup.json"
+    },
+    {
+      "id": 214,
+      "address": "Location: 38.704927, -9.191248",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1970132,
+      "totalCompressedSize": 198975,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-214-backup.json"
+    },
+    {
+      "id": 235,
+      "address": "Location: 38.709301, -9.195721",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2382934,
+      "totalCompressedSize": 265166,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-235-backup.json"
+    },
+    {
+      "id": 215,
+      "address": "Location: 38.704243, -9.191219",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4864294,
+      "totalCompressedSize": 438281,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-215-backup.json"
+    },
+    {
+      "id": 216,
+      "address": "Location: 38.704161, -9.191152",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2772180,
+      "totalCompressedSize": 261325,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-216-backup.json"
+    },
+    {
+      "id": 218,
+      "address": "Location: 38.702775, -9.187231",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2218022,
+      "totalCompressedSize": 206580,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-218-backup.json"
+    },
+    {
+      "id": 219,
+      "address": "Location: 38.704226, -9.161841",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 914996,
+      "totalCompressedSize": 102125,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-219-backup.json"
+    },
+    {
+      "id": 220,
+      "address": "Location: 38.704403, -9.191319",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1247868,
+      "totalCompressedSize": 141976,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-220-backup.json"
+    },
+    {
+      "id": 234,
+      "address": "Location: 38.707492, -9.195415",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1444145,
+      "totalCompressedSize": 155742,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-234-backup.json"
+    },
+    {
+      "id": 227,
+      "address": "Location: 38.725223, -9.148847",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3033769,
+      "totalCompressedSize": 252044,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-227-backup.json"
+    },
+    {
+      "id": 232,
+      "address": "Location: 38.725690, -9.137014",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6822572,
+      "totalCompressedSize": 463717,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-232-backup.json"
+    },
+    {
+      "id": 223,
+      "address": "Location: 38.724251, -9.137562",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3167473,
+      "totalCompressedSize": 207124,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-223-backup.json"
+    },
+    {
+      "id": 222,
+      "address": "Location: 38.725065, -9.143940",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3736659,
+      "totalCompressedSize": 170021,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-222-backup.json"
+    },
+    {
+      "id": 230,
+      "address": "Location: 38.713299, -9.176386",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2077143,
+      "totalCompressedSize": 293958,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-230-backup.json"
+    },
+    {
+      "id": 225,
+      "address": "Location: 38.721763, -9.226382",
+      "originalPhotoCount": 3,
+      "processedPhotoCount": 3,
+      "errors": [],
+      "totalOriginalSize": 5130355,
+      "totalCompressedSize": 257863,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-225-backup.json"
+    },
+    {
+      "id": 224,
+      "address": "Location: 38.721820, -9.226049",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3230875,
+      "totalCompressedSize": 239970,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-224-backup.json"
+    },
+    {
+      "id": 226,
+      "address": "Location: 38.790341, -9.325126",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 308673,
+      "totalCompressedSize": 197128,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-226-backup.json"
+    },
+    {
+      "id": 229,
+      "address": "Location: 38.700035, -9.325239",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 383128,
+      "totalCompressedSize": 165793,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-229-backup.json"
+    },
+    {
+      "id": 243,
+      "address": "Location: 38.705843, -9.189839",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4900601,
+      "totalCompressedSize": 583170,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-243-backup.json"
+    },
+    {
+      "id": 237,
+      "address": "Location: 38.706419, -9.190834",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6100747,
+      "totalCompressedSize": 659815,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-237-backup.json"
+    },
+    {
+      "id": 233,
+      "address": "Location: 38.712601, -9.166459",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 483904,
+      "totalCompressedSize": 66716,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-233-backup.json"
+    },
+    {
+      "id": 247,
+      "address": "Location: 38.725493, -9.137042",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 1628445,
+      "totalCompressedSize": 174769,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-247-backup.json"
+    },
+    {
+      "id": 256,
+      "address": "Location: 38.746100, -9.180358",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2985426,
+      "totalCompressedSize": 136835,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-256-backup.json"
+    },
+    {
+      "id": 246,
+      "address": "Location: 38.738410, -9.164050",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3337875,
+      "totalCompressedSize": 351970,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-246-backup.json"
+    },
+    {
+      "id": 245,
+      "address": "Location: 38.725582, -9.137045",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 1166260,
+      "totalCompressedSize": 129577,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-245-backup.json"
+    },
+    {
+      "id": 248,
+      "address": "Location: 38.713141, -9.176394",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 603615,
+      "totalCompressedSize": 63477,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-248-backup.json"
+    },
+    {
+      "id": 251,
+      "address": "Location: 38.704595, -9.199495",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2573010,
+      "totalCompressedSize": 293880,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-251-backup.json"
+    },
+    {
+      "id": 249,
+      "address": "Location: 38.697528, -9.198698",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2574358,
+      "totalCompressedSize": 238261,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-249-backup.json"
+    },
+    {
+      "id": 261,
+      "address": "Location: 38.713445, -9.140037",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1606606,
+      "totalCompressedSize": 200176,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-261-backup.json"
+    },
+    {
+      "id": 255,
+      "address": "Location: 38.756923, -9.152120",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4501837,
+      "totalCompressedSize": 150414,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-255-backup.json"
+    },
+    {
+      "id": 260,
+      "address": "Location: 38.771365, -9.175025",
+      "originalPhotoCount": 5,
+      "processedPhotoCount": 5,
+      "errors": [],
+      "totalOriginalSize": 23991216,
+      "totalCompressedSize": 432561,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-260-backup.json"
+    },
+    {
+      "id": 259,
+      "address": "Location: 38.732569, -9.139096",
+      "originalPhotoCount": 3,
+      "processedPhotoCount": 3,
+      "errors": [],
+      "totalOriginalSize": 12493357,
+      "totalCompressedSize": 1330300,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-259-backup.json"
+    },
+    {
+      "id": 258,
+      "address": "Location: 38.734772, -9.127202",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1408224,
+      "totalCompressedSize": 104506,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-258-backup.json"
+    },
+    {
+      "id": 257,
+      "address": "Location: 38.746243, -9.180511",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2502374,
+      "totalCompressedSize": 117329,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-257-backup.json"
+    },
+    {
+      "id": 254,
+      "address": "Location: 38.796066, -9.342217",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1350385,
+      "totalCompressedSize": 147677,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-254-backup.json"
+    },
+    {
+      "id": 253,
+      "address": "Location: 38.773433, -9.100565",
+      "originalPhotoCount": 3,
+      "processedPhotoCount": 3,
+      "errors": [],
+      "totalOriginalSize": 4910634,
+      "totalCompressedSize": 578733,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-253-backup.json"
+    },
+    {
+      "id": 272,
+      "address": "Location: 38.701334, -9.191731",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2277856,
+      "totalCompressedSize": 225355,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-272-backup.json"
+    },
+    {
+      "id": 273,
+      "address": "Location: 38.701171, -9.191943",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3918728,
+      "totalCompressedSize": 451692,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-273-backup.json"
+    },
+    {
+      "id": 271,
+      "address": "Location: 38.698980, -9.189947",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 8160300,
+      "totalCompressedSize": 455082,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-271-backup.json"
+    },
+    {
+      "id": 270,
+      "address": "Location: 38.698766, -9.189261",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2829085,
+      "totalCompressedSize": 247045,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-270-backup.json"
+    },
+    {
+      "id": 263,
+      "address": "Location: 38.719581, -9.146073",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1415554,
+      "totalCompressedSize": 188570,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-263-backup.json"
+    },
+    {
+      "id": 269,
+      "address": "Location: 38.698870, -9.187253",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1918681,
+      "totalCompressedSize": 241346,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-269-backup.json"
+    },
+    {
+      "id": 268,
+      "address": "Location: 38.699722, -9.185366",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4222888,
+      "totalCompressedSize": 448704,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-268-backup.json"
+    },
+    {
+      "id": 267,
+      "address": "Location: 38.700995, -9.182168",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4262460,
+      "totalCompressedSize": 447053,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-267-backup.json"
+    },
+    {
+      "id": 266,
+      "address": "Location: 38.706099, -9.175274",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1478701,
+      "totalCompressedSize": 167968,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-266-backup.json"
+    },
+    {
+      "id": 265,
+      "address": "Location: 38.706515, -9.173190",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6459323,
+      "totalCompressedSize": 704234,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-265-backup.json"
+    },
+    {
+      "id": 264,
+      "address": "Location: 38.719583, -9.146129",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1808381,
+      "totalCompressedSize": 222707,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-264-backup.json"
+    },
+    {
+      "id": 262,
+      "address": "Location: 38.716854, -9.143331",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4962643,
+      "totalCompressedSize": 617010,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-262-backup.json"
+    },
+    {
+      "id": 279,
+      "address": "Location: 38.814527, -9.215823",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2473160,
+      "totalCompressedSize": 94645,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-279-backup.json"
+    },
+    {
+      "id": 278,
+      "address": "Location: 38.719223, -9.136601",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2538265,
+      "totalCompressedSize": 394008,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-278-backup.json"
+    },
+    {
+      "id": 277,
+      "address": "Location: 38.719161, -9.136780",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3006547,
+      "totalCompressedSize": 276935,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-277-backup.json"
+    },
+    {
+      "id": 276,
+      "address": "Location: 38.719194, -9.136664",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2064537,
+      "totalCompressedSize": 407953,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-276-backup.json"
+    },
+    {
+      "id": 275,
+      "address": "Location: 38.719207, -9.136587",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2721027,
+      "totalCompressedSize": 430695,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-275-backup.json"
+    },
+    {
+      "id": 274,
+      "address": "Location: 38.715747, -9.137927",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4007061,
+      "totalCompressedSize": 327589,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-274-backup.json"
+    },
+    {
+      "id": 280,
+      "address": "Location: 38.703116, -9.199941",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1723675,
+      "totalCompressedSize": 164645,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-280-backup.json"
+    },
+    {
+      "id": 318,
+      "address": "Location: 38.697968, -9.194164",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1988713,
+      "totalCompressedSize": 198435,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-318-backup.json"
+    },
+    {
+      "id": 317,
+      "address": "Location: 38.697974, -9.194201",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1441239,
+      "totalCompressedSize": 175956,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-317-backup.json"
+    },
+    {
+      "id": 316,
+      "address": "Location: 38.697963, -9.194207",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2540769,
+      "totalCompressedSize": 270423,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-316-backup.json"
+    },
+    {
+      "id": 315,
+      "address": "Location: 38.697919, -9.194282",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2589015,
+      "totalCompressedSize": 230216,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-315-backup.json"
+    },
+    {
+      "id": 314,
+      "address": "Location: 38.697894, -9.194197",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2246398,
+      "totalCompressedSize": 256497,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-314-backup.json"
+    },
+    {
+      "id": 312,
+      "address": "Location: 38.714489, -9.161870",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1777290,
+      "totalCompressedSize": 224435,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-312-backup.json"
+    },
+    {
+      "id": 311,
+      "address": "Location: 38.713323, -9.159308",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1840923,
+      "totalCompressedSize": 229266,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-311-backup.json"
+    },
+    {
+      "id": 310,
+      "address": "Location: 38.713641, -9.159398",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2479558,
+      "totalCompressedSize": 259309,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-310-backup.json"
+    },
+    {
+      "id": 298,
+      "address": "Location: 38.708415, -9.420915",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 5642188,
+      "totalCompressedSize": 450269,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-298-backup.json"
+    },
+    {
+      "id": 297,
+      "address": "Location: 38.712387, -9.203909",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1288425,
+      "totalCompressedSize": 140567,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-297-backup.json"
+    },
+    {
+      "id": 296,
+      "address": "Location: 38.729262, -9.164820",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2955576,
+      "totalCompressedSize": 260882,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-296-backup.json"
+    },
+    {
+      "id": 295,
+      "address": "Location: 38.730653, -9.134777",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3431816,
+      "totalCompressedSize": 337347,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-295-backup.json"
+    },
+    {
+      "id": 294,
+      "address": "Location: 38.718645, -9.136437",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2388531,
+      "totalCompressedSize": 252160,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-294-backup.json"
+    },
+    {
+      "id": 302,
+      "address": "Location: 38.732027, -9.143859",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4357714,
+      "totalCompressedSize": 154816,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-302-backup.json"
+    },
+    {
+      "id": 293,
+      "address": "Location: 38.718388, -9.136678",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1619939,
+      "totalCompressedSize": 189906,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-293-backup.json"
+    },
+    {
+      "id": 292,
+      "address": "Location: 38.718056, -9.136494",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1938673,
+      "totalCompressedSize": 230963,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-292-backup.json"
+    },
+    {
+      "id": 291,
+      "address": "Location: 38.717957, -9.136555",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2892353,
+      "totalCompressedSize": 265072,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-291-backup.json"
+    },
+    {
+      "id": 290,
+      "address": "Location: 38.717582, -9.136742",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2778505,
+      "totalCompressedSize": 332803,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-290-backup.json"
+    },
+    {
+      "id": 288,
+      "address": "Location: 38.698828, -9.270339",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5539935,
+      "totalCompressedSize": 651910,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-288-backup.json"
+    },
+    {
+      "id": 287,
+      "address": "Location: 38.724370, -9.137438",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3211555,
+      "totalCompressedSize": 214819,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-287-backup.json"
+    },
+    {
+      "id": 286,
+      "address": "Location: 38.724346, -9.137544",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1873816,
+      "totalCompressedSize": 186900,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-286-backup.json"
+    },
+    {
+      "id": 284,
+      "address": "Location: 38.700668, -9.254278",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1244671,
+      "totalCompressedSize": 116691,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-284-backup.json"
+    },
+    {
+      "id": 283,
+      "address": "Location: 38.700088, -9.254042",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1317596,
+      "totalCompressedSize": 136973,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-283-backup.json"
+    },
+    {
+      "id": 282,
+      "address": "Location: 38.700787, -9.253747",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3769219,
+      "totalCompressedSize": 378043,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-282-backup.json"
+    },
+    {
+      "id": 285,
+      "address": "Location: 38.700205, -9.253431",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3192015,
+      "totalCompressedSize": 285166,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-285-backup.json"
+    },
+    {
+      "id": 281,
+      "address": "Location: 38.700428, -9.253770",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1748078,
+      "totalCompressedSize": 187947,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-281-backup.json"
+    },
+    {
+      "id": 301,
+      "address": "Location: 38.726831, -9.118810",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3133274,
+      "totalCompressedSize": 220446,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-301-backup.json"
+    },
+    {
+      "id": 299,
+      "address": "Location: 38.724170, -9.137419",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4367091,
+      "totalCompressedSize": 283747,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-299-backup.json"
+    },
+    {
+      "id": 300,
+      "address": "Location: 38.724092, -9.137461",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4287469,
+      "totalCompressedSize": 295584,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-300-backup.json"
+    },
+    {
+      "id": 309,
+      "address": "Location: 38.715416, -9.143782",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6553020,
+      "totalCompressedSize": 682222,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-309-backup.json"
+    },
+    {
+      "id": 308,
+      "address": "Location: 38.715781, -9.145524",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2708028,
+      "totalCompressedSize": 324216,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-308-backup.json"
+    },
+    {
+      "id": 307,
+      "address": "Location: 38.719801, -9.155075",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1969945,
+      "totalCompressedSize": 301174,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-307-backup.json"
+    },
+    {
+      "id": 306,
+      "address": "Location: 38.719733, -9.155357",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2355214,
+      "totalCompressedSize": 384772,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-306-backup.json"
+    },
+    {
+      "id": 305,
+      "address": "Location: 38.774042, -9.170046",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5967112,
+      "totalCompressedSize": 549246,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-305-backup.json"
+    },
+    {
+      "id": 304,
+      "address": "Location: 38.696932, -9.201849",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3274445,
+      "totalCompressedSize": 383032,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-304-backup.json"
+    },
+    {
+      "id": 303,
+      "address": "Location: 38.696931, -9.201900",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2350476,
+      "totalCompressedSize": 269547,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-303-backup.json"
+    },
+    {
+      "id": 325,
+      "address": "Location: 38.697383, -9.194356",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1109106,
+      "totalCompressedSize": 139912,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-325-backup.json"
+    },
+    {
+      "id": 323,
+      "address": "Location: 38.698034, -9.193837",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1614356,
+      "totalCompressedSize": 199357,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-323-backup.json"
+    },
+    {
+      "id": 322,
+      "address": "Location: 38.698015, -9.193895",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1230083,
+      "totalCompressedSize": 153405,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-322-backup.json"
+    },
+    {
+      "id": 321,
+      "address": "Location: 38.698013, -9.193947",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1442690,
+      "totalCompressedSize": 166625,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-321-backup.json"
+    },
+    {
+      "id": 319,
+      "address": "Location: 38.697995, -9.194075",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1619625,
+      "totalCompressedSize": 162374,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-319-backup.json"
+    },
+    {
+      "id": 349,
+      "address": "Location: 38.729721, -9.140328",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 5849480,
+      "totalCompressedSize": 515085,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-349-backup.json"
+    },
+    {
+      "id": 348,
+      "address": "Location: 38.697535, -9.197974",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5369401,
+      "totalCompressedSize": 639915,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-348-backup.json"
+    },
+    {
+      "id": 347,
+      "address": "Location: 38.725056, -9.146261",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3018941,
+      "totalCompressedSize": 302109,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-347-backup.json"
+    },
+    {
+      "id": 346,
+      "address": "Location: 38.712072, -9.138149",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2300096,
+      "totalCompressedSize": 233035,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-346-backup.json"
+    },
+    {
+      "id": 333,
+      "address": "Location: 38.697885, -9.192485",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3633647,
+      "totalCompressedSize": 323358,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-333-backup.json"
+    },
+    {
+      "id": 332,
+      "address": "Location: 38.697628, -9.192145",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1547819,
+      "totalCompressedSize": 172773,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-332-backup.json"
+    },
+    {
+      "id": 330,
+      "address": "Location: 38.698271, -9.192881",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 4782038,
+      "totalCompressedSize": 404640,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-330-backup.json"
+    },
+    {
+      "id": 331,
+      "address": "Location: 38.698860, -9.193193",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2302976,
+      "totalCompressedSize": 247987,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-331-backup.json"
+    },
+    {
+      "id": 329,
+      "address": "Location: 38.698115, -9.192528",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2346592,
+      "totalCompressedSize": 280650,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-329-backup.json"
+    },
+    {
+      "id": 328,
+      "address": "Location: 38.698108, -9.192551",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1832416,
+      "totalCompressedSize": 212290,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-328-backup.json"
+    },
+    {
+      "id": 327,
+      "address": "Location: 38.697583, -9.192376",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1406570,
+      "totalCompressedSize": 160853,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-327-backup.json"
+    },
+    {
+      "id": 326,
+      "address": "Location: 38.697432, -9.193459",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 2438163,
+      "totalCompressedSize": 285183,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-326-backup.json"
+    },
+    {
+      "id": 324,
+      "address": "Location: 38.698049, -9.193775",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1240123,
+      "totalCompressedSize": 144249,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-324-backup.json"
+    },
+    {
+      "id": 320,
+      "address": "Location: 38.698008, -9.193980",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1270546,
+      "totalCompressedSize": 132305,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-320-backup.json"
+    },
+    {
+      "id": 345,
+      "address": "Location: 38.712419, -9.138682",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1645528,
+      "totalCompressedSize": 212680,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-345-backup.json"
+    },
+    {
+      "id": 341,
+      "address": "Location: 38.723846, -9.135489",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1843306,
+      "totalCompressedSize": 220904,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-341-backup.json"
+    },
+    {
+      "id": 340,
+      "address": "Location: 38.723524, -9.135712",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3003466,
+      "totalCompressedSize": 305068,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-340-backup.json"
+    },
+    {
+      "id": 339,
+      "address": "Location: 38.723910, -9.136002",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2562133,
+      "totalCompressedSize": 260080,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-339-backup.json"
+    },
+    {
+      "id": 337,
+      "address": "Location: 38.725824, -9.136173",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2670093,
+      "totalCompressedSize": 127525,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-337-backup.json"
+    },
+    {
+      "id": 336,
+      "address": "Location: 38.729586, -9.135376",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1590373,
+      "totalCompressedSize": 188879,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-336-backup.json"
+    },
+    {
+      "id": 375,
+      "address": "Location: 38.705927, -9.170952",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2467565,
+      "totalCompressedSize": 223953,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-375-backup.json"
+    },
+    {
+      "id": 373,
+      "address": "Location: 38.705692, -9.171996",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1759450,
+      "totalCompressedSize": 180538,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-373-backup.json"
+    },
+    {
+      "id": 371,
+      "address": "Location: 38.706009, -9.171551",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2709257,
+      "totalCompressedSize": 313520,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-371-backup.json"
+    },
+    {
+      "id": 370,
+      "address": "Location: 38.706349, -9.171640",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 7649058,
+      "totalCompressedSize": 680414,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-370-backup.json"
+    },
+    {
+      "id": 369,
+      "address": "Location: 38.707108, -9.171804",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3320660,
+      "totalCompressedSize": 334214,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-369-backup.json"
+    },
+    {
+      "id": 367,
+      "address": "Location: 38.705241, -9.169432",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2854949,
+      "totalCompressedSize": 244178,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-367-backup.json"
+    },
+    {
+      "id": 368,
+      "address": "Location: 38.706238, -9.171498",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 10242581,
+      "totalCompressedSize": 550918,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-368-backup.json"
+    },
+    {
+      "id": 366,
+      "address": "Location: 38.705219, -9.169427",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2411214,
+      "totalCompressedSize": 215179,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-366-backup.json"
+    },
+    {
+      "id": 364,
+      "address": "Location: 38.705176, -9.169388",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2576010,
+      "totalCompressedSize": 245821,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-364-backup.json"
+    },
+    {
+      "id": 363,
+      "address": "Location: 38.705169, -9.169377",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1804678,
+      "totalCompressedSize": 209869,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-363-backup.json"
+    },
+    {
+      "id": 361,
+      "address": "Location: 38.704516, -9.167506",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2524799,
+      "totalCompressedSize": 270637,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-361-backup.json"
+    },
+    {
+      "id": 362,
+      "address": "Location: 38.704634, -9.168789",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3088906,
+      "totalCompressedSize": 300860,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-362-backup.json"
+    },
+    {
+      "id": 360,
+      "address": "Location: 38.704389, -9.166937",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 6051717,
+      "totalCompressedSize": 618018,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-360-backup.json"
+    },
+    {
+      "id": 358,
+      "address": "Location: 38.704586, -9.166558",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3194256,
+      "totalCompressedSize": 293013,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-358-backup.json"
+    },
+    {
+      "id": 357,
+      "address": "Location: 38.704531, -9.166114",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3532848,
+      "totalCompressedSize": 336952,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-357-backup.json"
+    },
+    {
+      "id": 356,
+      "address": "Location: 38.705061, -9.162878",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1938428,
+      "totalCompressedSize": 217390,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-356-backup.json"
+    },
+    {
+      "id": 355,
+      "address": "Location: 38.705242, -9.161943",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1476146,
+      "totalCompressedSize": 174456,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-355-backup.json"
+    },
+    {
+      "id": 354,
+      "address": "Location: 38.705158, -9.161502",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 2814263,
+      "totalCompressedSize": 324076,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-354-backup.json"
+    },
+    {
+      "id": 353,
+      "address": "Location: 38.705386, -9.160925",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 2406433,
+      "totalCompressedSize": 273498,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-353-backup.json"
+    },
+    {
+      "id": 351,
+      "address": "Location: 38.705644, -9.160317",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2014443,
+      "totalCompressedSize": 216660,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-351-backup.json"
+    },
+    {
+      "id": 350,
+      "address": "Location: 38.713170, -9.137910",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2441923,
+      "totalCompressedSize": 254051,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-350-backup.json"
+    },
+    {
+      "id": 378,
+      "address": "Location: 38.706097, -9.171332",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3114155,
+      "totalCompressedSize": 282433,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-378-backup.json"
+    },
+    {
+      "id": 377,
+      "address": "Location: 38.706074, -9.171276",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3428190,
+      "totalCompressedSize": 285088,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-377-backup.json"
+    },
+    {
+      "id": 376,
+      "address": "Location: 38.706037, -9.171161",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1688314,
+      "totalCompressedSize": 215911,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-376-backup.json"
+    },
+    {
+      "id": 379,
+      "address": "Location: 38.705727, -9.170652",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2286424,
+      "totalCompressedSize": 214797,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-379-backup.json"
+    },
+    {
+      "id": 380,
+      "address": "Location: 38.705638, -9.171301",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 3037569,
+      "totalCompressedSize": 295726,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-380-backup.json"
+    },
+    {
+      "id": 381,
+      "address": "Location: 38.706003, -9.172444",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2809674,
+      "totalCompressedSize": 291336,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-381-backup.json"
+    },
+    {
+      "id": 389,
+      "address": "Location: 38.705818, -9.173560",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3418032,
+      "totalCompressedSize": 429726,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-389-backup.json"
+    },
+    {
+      "id": 387,
+      "address": "Location: 38.705157, -9.172221",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 4919126,
+      "totalCompressedSize": 523526,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-387-backup.json"
+    },
+    {
+      "id": 386,
+      "address": "Location: 38.704822, -9.171868",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 5079204,
+      "totalCompressedSize": 471884,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-386-backup.json"
+    },
+    {
+      "id": 385,
+      "address": "Location: 38.704924, -9.172221",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1455604,
+      "totalCompressedSize": 174964,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-385-backup.json"
+    },
+    {
+      "id": 384,
+      "address": "Location: 38.704802, -9.172120",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 3294349,
+      "totalCompressedSize": 367613,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-384-backup.json"
+    },
+    {
+      "id": 383,
+      "address": "Location: 38.704948, -9.172329",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2186555,
+      "totalCompressedSize": 201223,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-383-backup.json"
+    },
+    {
+      "id": 382,
+      "address": "Location: 38.705513, -9.172636",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2241549,
+      "totalCompressedSize": 241397,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-382-backup.json"
+    },
+    {
+      "id": 374,
+      "address": "Location: 38.705903, -9.170905",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2559052,
+      "totalCompressedSize": 253603,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-374-backup.json"
+    },
+    {
+      "id": 372,
+      "address": "Location: 38.705828, -9.171808",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2199581,
+      "totalCompressedSize": 263049,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-372-backup.json"
+    },
+    {
+      "id": 365,
+      "address": "Location: 38.705195, -9.169403",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2795591,
+      "totalCompressedSize": 238781,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-365-backup.json"
+    },
+    {
+      "id": 359,
+      "address": "Location: 38.704469, -9.166563",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1736022,
+      "totalCompressedSize": 191404,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-359-backup.json"
+    },
+    {
+      "id": 352,
+      "address": "Location: 38.705410, -9.160782",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1593392,
+      "totalCompressedSize": 187833,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-352-backup.json"
+    },
+    {
+      "id": 391,
+      "address": "Location: 38.737228, -9.164619",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2694080,
+      "totalCompressedSize": 212132,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-391-backup.json"
+    },
+    {
+      "id": 390,
+      "address": "Location: 38.738808, -9.163930",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 1818156,
+      "totalCompressedSize": 124490,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-390-backup.json"
+    },
+    {
+      "id": 23,
+      "address": "Location: 38.705184, -9.196143",
+      "originalPhotoCount": 2,
+      "processedPhotoCount": 2,
+      "errors": [],
+      "totalOriginalSize": 261896,
+      "totalCompressedSize": 261964,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-23-backup.json"
+    },
+    {
+      "id": 392,
+      "address": "Location: 38.709103, -9.161114",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2910146,
+      "totalCompressedSize": 227352,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-392-backup.json"
+    },
+    {
+      "id": 393,
+      "address": "Location: 38.728563, -9.162268",
+      "originalPhotoCount": 1,
+      "processedPhotoCount": 1,
+      "errors": [],
+      "totalOriginalSize": 2820705,
+      "totalCompressedSize": 215736,
+      "backupFile": "/home/runner/workspace/scripts/image-backups/building-393-backup.json"
+    }
+  ],
+  "endTime": "2025-07-25T10:29:10.929Z",
+  "duration": 290
 }

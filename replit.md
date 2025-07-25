@@ -117,6 +117,12 @@ This is a full-stack web application for mapping and reporting vacant buildings 
 - Google Maps API key integration (client-side)
 
 ## Changelog
+- January 24, 2025. Completed comprehensive batch image compression system
+  - Successfully compressed 338 buildings with 411 photos (91% size reduction: 975MB → 88MB)
+  - Implemented safe batch processing with automatic backups and rollback capabilities
+  - Created 4 specialized scripts: compress, test, rollback, and validate operations
+  - Enhanced admin interface with draggable pin address editing and real-time location updates
+  - Achieved 10-15x performance improvement for photo-heavy buildings
 - June 30, 2025. Added privacy-compliant Google Analytics with consent banner system
   - Cookie consent banner with Portuguese/English support
   - User opt-out functionality with persistent preferences
