@@ -157,13 +157,28 @@ export async function compressImage(
 
         // Get EXIF orientation for debugging
         const orientation = await getImageOrientation(file);
-        console.log(`Image orientation detected: ${orientation} for file: ${file.name}`);
-        console.log(`Original image dimensions: ${img.naturalWidth}x${img.naturalHeight}`);
+        console.log(`=== PHOTO DEBUG INFO ===`);
+        console.log(`File: ${file.name}`);
+        console.log(`File size: ${(file.size / 1024 / 1024).toFixed(2)}MB`);
+        console.log(`File type: ${file.type}`);
+        console.log(`EXIF orientation: ${orientation}`);
+        console.log(`Natural dimensions: ${img.naturalWidth}x${img.naturalHeight}`);
+        console.log(`File lastModified: ${new Date(file.lastModified).toISOString()}`);
+        
+        // Check if this might be a camera photo (recent timestamp, typical camera filename patterns)
+        const isLikelyCamera = file.name.match(/^(IMG_|PHOTO_|image_|\d{8}_|\d{13})/i) || 
+                              (Date.now() - file.lastModified < 60000); // Modified within last minute
+        console.log(`Likely camera photo: ${isLikelyCamera}`);
+        console.log(`=========================`);
         onProgress?.(40); // Orientation detected
 
+        // Determine if we need manual orientation correction
+        // Some camera photos on mobile may need manual correction even with object URLs
+        const needsManualOrientation = isLikelyCamera && orientation !== 1 && (orientation === 6 || orientation === 8);
+        
+        console.log(`Manual orientation needed: ${needsManualOrientation}`);
+
         // Calculate new dimensions based on original image size
-        // Since we're using object URLs, browsers automatically apply EXIF orientation
-        // So we use the displayed (auto-corrected) dimensions for our calculations
         let { width, height } = calculateDimensions(
           img.naturalWidth, 
           img.naturalHeight, 
@@ -171,12 +186,20 @@ export async function compressImage(
           opts.maxHeight
         );
 
-        // Set canvas dimensions - no need to swap for orientation since browser handles it
-        canvas.width = width;
-        canvas.height = height;
+        // For orientations that need manual correction, swap canvas dimensions if rotating 90/270°
+        let canvasWidth = width;
+        let canvasHeight = height;
         
-        console.log(`Canvas dimensions set to: ${width}x${height}`);
-        console.log(`Browser auto-applies orientation ${orientation}, so no manual correction needed`);
+        if (needsManualOrientation && (orientation === 6 || orientation === 8)) {
+          canvasWidth = height;
+          canvasHeight = width;
+          console.log(`Swapped canvas dimensions for manual rotation: ${canvasWidth}x${canvasHeight}`);
+        }
+
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+        
+        console.log(`Canvas dimensions set to: ${canvasWidth}x${canvasHeight}`);
 
         onProgress?.(50); // Canvas prepared
 
@@ -184,10 +207,32 @@ export async function compressImage(
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
-        // Since we're using object URLs, the browser automatically applies EXIF orientation
-        // We just draw the image normally without any manual orientation corrections
-        ctx.drawImage(img, 0, 0, width, height);
-        console.log(`Image drawn without manual orientation correction (browser handles it automatically)`);
+        // Apply manual orientation correction for problematic camera photos
+        if (needsManualOrientation) {
+          console.log(`Applying manual orientation correction for camera photo (orientation ${orientation})`);
+          ctx.save();
+          
+          switch (orientation) {
+            case 6:
+              // 90° clockwise rotation
+              ctx.translate(canvasWidth, 0);
+              ctx.rotate(Math.PI / 2);
+              ctx.drawImage(img, 0, 0, height, width);
+              break;
+            case 8:
+              // 90° counter-clockwise rotation
+              ctx.translate(0, canvasHeight);
+              ctx.rotate(-Math.PI / 2);
+              ctx.drawImage(img, 0, 0, height, width);
+              break;
+          }
+          
+          ctx.restore();
+        } else {
+          // Standard drawing for gallery photos or normal orientation
+          console.log(`Drawing normally (browser handles orientation or orientation is 1)`);
+          ctx.drawImage(img, 0, 0, width, height);
+        }
 
 
 
