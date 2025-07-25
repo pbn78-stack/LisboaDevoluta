@@ -155,13 +155,15 @@ export async function compressImage(
       try {
         onProgress?.(30); // Image loaded
 
-        // Get EXIF orientation
+        // Get EXIF orientation for debugging
         const orientation = await getImageOrientation(file);
         console.log(`Image orientation detected: ${orientation} for file: ${file.name}`);
         console.log(`Original image dimensions: ${img.naturalWidth}x${img.naturalHeight}`);
         onProgress?.(40); // Orientation detected
 
         // Calculate new dimensions based on original image size
+        // Since we're using object URLs, browsers automatically apply EXIF orientation
+        // So we use the displayed (auto-corrected) dimensions for our calculations
         let { width, height } = calculateDimensions(
           img.naturalWidth, 
           img.naturalHeight, 
@@ -169,20 +171,12 @@ export async function compressImage(
           opts.maxHeight
         );
 
-        // For orientations 5-8 (90/270 degree rotations), swap canvas dimensions
-        let canvasWidth = width;
-        let canvasHeight = height;
+        // Set canvas dimensions - no need to swap for orientation since browser handles it
+        canvas.width = width;
+        canvas.height = height;
         
-        if (orientation >= 5 && orientation <= 8) {
-          canvasWidth = height;
-          canvasHeight = width;
-        }
-
-        canvas.width = canvasWidth;
-        canvas.height = canvasHeight;
-        
-        console.log(`Canvas dimensions set to: ${canvasWidth}x${canvasHeight} for orientation ${orientation}`);
-        console.log(`Target draw dimensions: ${width}x${height}`);
+        console.log(`Canvas dimensions set to: ${width}x${height}`);
+        console.log(`Browser auto-applies orientation ${orientation}, so no manual correction needed`);
 
         onProgress?.(50); // Canvas prepared
 
@@ -190,66 +184,12 @@ export async function compressImage(
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
-        // Save the canvas context before applying transformations
-        ctx.save();
+        // Since we're using object URLs, the browser automatically applies EXIF orientation
+        // We just draw the image normally without any manual orientation corrections
+        ctx.drawImage(img, 0, 0, width, height);
+        console.log(`Image drawn without manual orientation correction (browser handles it automatically)`);
 
-        // Apply orientation transformations and draw image
-        switch (orientation) {
-          case 1:
-            // Normal - no transformation needed
-            ctx.drawImage(img, 0, 0, width, height);
-            break;
-          case 2:
-            // Horizontal flip
-            ctx.scale(-1, 1);
-            ctx.drawImage(img, -width, 0, width, height);
-            break;
-          case 3:
-            // 180° rotation - use canvas dimensions for translation
-            ctx.translate(canvasWidth, canvasHeight);
-            ctx.rotate(Math.PI);
-            ctx.drawImage(img, 0, 0, width, height);
-            break;
-          case 4:
-            // Vertical flip
-            ctx.scale(1, -1);
-            ctx.drawImage(img, 0, -height, width, height);
-            break;
-          case 5:
-            // 90° rotation + horizontal flip
-            ctx.translate(canvasWidth, 0);
-            ctx.rotate(Math.PI / 2);
-            ctx.scale(-1, 1);
-            ctx.drawImage(img, -width, 0, height, width);
-            break;
-          case 6:
-            // 90° clockwise rotation
-            ctx.translate(canvasWidth, 0);
-            ctx.rotate(Math.PI / 2);
-            ctx.drawImage(img, 0, 0, height, width);
-            break;
-          case 7:
-            // 270° rotation + horizontal flip
-            ctx.translate(0, canvasHeight);
-            ctx.rotate(-Math.PI / 2);
-            ctx.scale(-1, 1);
-            ctx.drawImage(img, -width, 0, height, width);
-            break;
-          case 8:
-            // 90° counter-clockwise rotation
-            ctx.translate(0, canvasHeight);
-            ctx.rotate(-Math.PI / 2);
-            ctx.drawImage(img, 0, 0, height, width);
-            break;
-          default:
-            // Fallback to normal
-            console.warn(`Unknown orientation ${orientation}, using default`);
-            ctx.drawImage(img, 0, 0, width, height);
-            break;
-        }
 
-        // Restore the canvas context after drawing
-        ctx.restore();
 
         onProgress?.(70); // Image drawn
 
