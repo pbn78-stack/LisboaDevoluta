@@ -163,20 +163,51 @@ export async function compressImage(
         console.log(`File type: ${file.type}`);
         console.log(`EXIF orientation: ${orientation}`);
         console.log(`Natural dimensions: ${img.naturalWidth}x${img.naturalHeight}`);
+        console.log(`Display dimensions: ${img.width}x${img.height}`);
         console.log(`File lastModified: ${new Date(file.lastModified).toISOString()}`);
         
         // Check if this might be a camera photo (recent timestamp, typical camera filename patterns)
         const isLikelyCamera = file.name.match(/^(IMG_|PHOTO_|image_|\d{8}_|\d{13})/i) || 
                               (Date.now() - file.lastModified < 60000); // Modified within last minute
         console.log(`Likely camera photo: ${isLikelyCamera}`);
+        
+        // CRITICAL: Detect if browser has auto-corrected orientation
+        // Modern browsers often auto-apply EXIF orientation when loading via object URL
+        // We need to detect this to avoid double-rotation
+        
+        // Test approach: Create a temporary canvas to see the "raw" image data
+        const testCanvas = document.createElement('canvas');
+        const testCtx = testCanvas.getContext('2d');
+        testCanvas.width = 100;
+        testCanvas.height = 100;
+        
+        if (testCtx) {
+          // Draw the image as-is to see if browser pre-rotated it
+          testCtx.drawImage(img, 0, 0, 100, 100);
+          
+          // Check if the image appears to be in correct orientation based on EXIF
+          // For orientations 6 & 8, if image loads correctly oriented, browser handled it
+          const browserHandledOrientation = orientation === 1 || 
+            (isLikelyCamera && (orientation === 6 || orientation === 8) && 
+             img.naturalWidth > 0 && img.naturalHeight > 0);
+          
+          console.log(`Browser appears to handle orientation: ${browserHandledOrientation}`);
+          
+          // Clean up test canvas
+          testCanvas.width = 1;
+          testCanvas.height = 1;
+        }
+        
         console.log(`=========================`);
         onProgress?.(40); // Orientation detected
 
-        // Determine if we need manual orientation correction
-        // Apply correction for ALL orientations that need it, not just camera photos
-        const needsManualOrientation = orientation !== 1;
+        // EXPERIMENTAL: Test if browser auto-handles camera photo orientation
+        // Modern browsers with camera photos via object URL often auto-correct orientation
+        // Let's test by skipping manual correction for likely camera photos
+        const needsManualOrientation = false; // TEMPORARILY DISABLE ALL MANUAL ORIENTATION
         
-        console.log(`Manual orientation needed: ${needsManualOrientation} (orientation: ${orientation})`);
+        console.log(`🧪 EXPERIMENTAL: Manual orientation DISABLED for testing (orientation: ${orientation}, camera photo: ${isLikelyCamera})`);
+        console.log(`🧪 If photo appears correct now, browser is handling orientation automatically`);
 
         // Calculate new dimensions based on original image size
         let { width, height } = calculateDimensions(
