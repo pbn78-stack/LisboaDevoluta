@@ -45,6 +45,67 @@ export const PhotoUploadPage: React.FC = () => {
   };
 
   // Force garbage collection if available (for first capture memory management)
+  // EMERGENCY: Ultra-minimal first capture processing - bypass all heavy operations
+  const emergencyFirstCaptureProcess = async (file: File): Promise<string> => {
+    console.log('🚨 EMERGENCY FIRST CAPTURE - Minimal processing only');
+    
+    return new Promise((resolve, reject) => {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      
+      if (!ctx) {
+        reject(new Error('Canvas not supported'));
+        return;
+      }
+      
+      // Set very aggressive timeout for first capture
+      const timeout = setTimeout(() => {
+        reject(new Error('First capture timeout'));
+      }, 3000); // 3 second timeout
+      
+      img.onload = () => {
+        try {
+          clearTimeout(timeout);
+          
+          // Extremely small size for first capture to prevent memory issues
+          const maxDimension = 300;
+          const scale = Math.min(maxDimension / img.width, maxDimension / img.height);
+          const newWidth = Math.max(50, Math.floor(img.width * scale));
+          const newHeight = Math.max(50, Math.floor(img.height * scale));
+          
+          canvas.width = newWidth;
+          canvas.height = newHeight;
+          
+          console.log(`Emergency resize: ${img.width}x${img.height} → ${newWidth}x${newHeight}`);
+          
+          // Draw with minimal quality
+          ctx.drawImage(img, 0, 0, newWidth, newHeight);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.4); // Very low quality
+          
+          // Immediate cleanup
+          canvas.width = canvas.height = 1;
+          URL.revokeObjectURL(img.src);
+          
+          console.log('✅ Emergency first capture success');
+          resolve(dataUrl);
+        } catch (err) {
+          clearTimeout(timeout);
+          console.error('Emergency capture failed:', err);
+          reject(new Error('Emergency capture failed'));
+        }
+      };
+      
+      img.onerror = () => {
+        clearTimeout(timeout);
+        reject(new Error('Image load failed'));
+      };
+      
+      // Use object URL - most memory efficient approach
+      img.src = URL.createObjectURL(file);
+    });
+  };
+
   const forceGarbageCollection = () => {
     if (typeof window !== 'undefined') {
       try {
@@ -107,55 +168,8 @@ export const PhotoUploadPage: React.FC = () => {
       // deviceMemory not supported, continue normally
     }
 
-    // CRITICAL: Ultra-lightweight processing for first capture to prevent memory crash
-    if (isFirstCapture) {
-      console.log('🚨 FIRST CAPTURE - Using minimal processing to prevent memory crash');
-      
-      // Skip complex processing entirely for first photo - just basic resize
-      try {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        const img = new Image();
-        
-        return new Promise((resolve, reject) => {
-          img.onload = () => {
-            try {
-              // Ultra-minimal canvas size for first capture
-              const maxSize = 400; // Even smaller to save memory
-              const ratio = Math.min(maxSize / img.width, maxSize / img.height);
-              const newWidth = Math.max(1, Math.floor(img.width * ratio));
-              const newHeight = Math.max(1, Math.floor(img.height * ratio));
-              
-              canvas.width = newWidth;
-              canvas.height = newHeight;
-              
-              console.log(`First capture resizing: ${img.width}x${img.height} → ${newWidth}x${newHeight}`);
-              
-              ctx?.drawImage(img, 0, 0, newWidth, newHeight);
-              const dataUrl = canvas.toDataURL('image/jpeg', 0.5); // Lower quality
-              
-              // Immediate cleanup
-              canvas.width = 1;
-              canvas.height = 1;
-              URL.revokeObjectURL(img.src);
-              
-              console.log('✅ First capture completed with ultra-minimal processing');
-              resolve(dataUrl);
-            } catch (err) {
-              console.error('First capture canvas error:', err);
-              const message = err instanceof Error ? err.message : 'Unknown error';
-              reject(new Error(`First capture failed: ${message}`));
-            }
-          };
-          
-          img.onerror = () => reject(new Error('Failed to load image'));
-          img.src = URL.createObjectURL(file);
-        });
-      } catch (error) {
-        console.error('First capture failed:', error);
-        throw new Error('First photo capture failed. Please try again.');
-      }
-    }
+    // Note: First capture now handled by separate emergency function
+    // This function only handles subsequent photos
 
     setCurrentProcessingFile(file.name);
     setCompressionProgress(0);
@@ -364,8 +378,16 @@ export const PhotoUploadPage: React.FC = () => {
         try {
           console.log(`Processing camera file ${i + 1}/${filesCopy.length}: ${file.name}`);
           
-          // Process the image with orientation preservation
-          const dataUrl = await processImageFile(file, isFirstCapture && i === 0);
+          // CRITICAL: Use different processing for first capture vs subsequent photos
+          let dataUrl: string;
+          
+          if (isFirstCapture && i === 0) {
+            console.log('🚨 FIRST PHOTO - Using emergency lightweight processing');
+            dataUrl = await emergencyFirstCaptureProcess(file);
+          } else {
+            console.log('📸 Regular photo processing');
+            dataUrl = await processImageFile(file, false);
+          }
           processedPhotos.push(dataUrl);
           
           console.log(`Camera photo ${i + 1} processed successfully`);
