@@ -264,9 +264,13 @@ export const PhotoUploadPage: React.FC = () => {
       return;
     }
     
-    // Make a copy of files for processing
+    // Make a copy of files for processing before clearing input
     const filesCopy = Array.from(files);
     console.log('Camera files captured:', filesCopy.length);
+    
+    // Clear input value IMMEDIATELY to allow taking another photo
+    event.target.value = '';
+    console.log('Input value cleared immediately after capture');
     
     // Basic file validation
     for (const file of filesCopy) {
@@ -326,8 +330,8 @@ export const PhotoUploadPage: React.FC = () => {
             alert('Failed to process camera photo. Please try again.');
           }
           
-          // Stop processing on error to prevent crashes
-          break;
+          // Continue processing other photos instead of stopping completely
+          console.log('Continuing with next photo after error');
         }
       }
 
@@ -340,6 +344,12 @@ export const PhotoUploadPage: React.FC = () => {
       } else {
         console.log('No photos were successfully processed from camera');
         trackEvent('interaction', 'photo_upload', 'camera_capture_failed');
+        
+        // Reset first capture flag if no photos were processed
+        if (isFirstCapture) {
+          console.log('Resetting first capture flag due to processing failure');
+          isFirstCaptureRef.current = true;
+        }
       }
     } catch (error) {
       console.error('Unexpected error in camera capture:', error);
@@ -358,19 +368,14 @@ export const PhotoUploadPage: React.FC = () => {
       alert('An unexpected error occurred during photo processing. Please try using the gallery upload option.');
       trackEvent('interaction', 'photo_upload', 'camera_capture_error');
       
-    } finally {
-      setIsProcessingPhoto(false);
-      
-      // Clear input value AFTER processing completes successfully
-      const input = event.target;
-      input.value = '';
-      console.log('Input cleared after processing completion');
-      
-      // Reset first capture flag if needed (in case of error)
-      if (isFirstCapture && uploadedPhotos.length === 0) {
-        console.log('Resetting first capture flag due to failure');
+      // Reset first capture flag on unexpected error
+      if (isFirstCapture) {
+        console.log('Resetting first capture flag due to unexpected error');
         isFirstCaptureRef.current = true;
       }
+      
+    } finally {
+      setIsProcessingPhoto(false);
     }
   };
 
@@ -464,7 +469,19 @@ export const PhotoUploadPage: React.FC = () => {
         localStorage.removeItem('selectedAddress');
 
         trackEvent('form_submission', 'photo_upload', 'building_submitted');
-        setLocation('/?submission=success');
+        
+        // Show success message without leaving the page
+        alert('Building submitted successfully! Thank you for your contribution.');
+        
+        // Reset the form to allow submitting another building
+        setUploadedPhotos([]);
+        setComments('');
+        isFirstCaptureRef.current = true;
+        
+        // Optional: navigate to home after a delay to let user see the success
+        setTimeout(() => {
+          setLocation('/?submission=success');
+        }, 2000);
       } else {
         const errorData = await response.text();
         console.error('Failed to submit building:', errorData);
