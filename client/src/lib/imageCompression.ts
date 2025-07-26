@@ -201,13 +201,13 @@ export async function compressImage(
         console.log(`=========================`);
         onProgress?.(40); // Orientation detected
 
-        // EXPERIMENTAL: Test if browser auto-handles camera photo orientation
-        // Modern browsers with camera photos via object URL often auto-correct orientation
-        // Let's test by skipping manual correction for likely camera photos
-        const needsManualOrientation = false; // TEMPORARILY DISABLE ALL MANUAL ORIENTATION
+        // SOLUTION: Modern browsers auto-handle camera photo EXIF orientation via object URLs
+        // Only apply manual orientation correction for gallery photos or when browser doesn't handle it
+        const needsManualOrientation = orientation !== 1 && !isLikelyCamera;
         
-        console.log(`🧪 EXPERIMENTAL: Manual orientation DISABLED for testing (orientation: ${orientation}, camera photo: ${isLikelyCamera})`);
-        console.log(`🧪 If photo appears correct now, browser is handling orientation automatically`);
+        console.log(`Manual orientation needed: ${needsManualOrientation} (orientation: ${orientation}, camera photo: ${isLikelyCamera})`);
+        console.log(`✅ Camera photos: Browser handles orientation automatically`);
+        console.log(`🔄 Gallery photos: Manual correction applied when needed`);
 
         // Calculate new dimensions based on original image size
         let { width, height } = calculateDimensions(

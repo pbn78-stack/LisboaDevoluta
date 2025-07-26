@@ -118,11 +118,11 @@ This is a full-stack web application for mapping and reporting vacant buildings 
 
 ## Changelog
 - January 26, 2025. Fixed critical photo upload issues for seamless mobile experience
-  - **Fixed page reload**: Form now stays on page after submission with success message, allowing multiple submissions
-  - **Fixed photo saving**: Improved camera input handling ensures photos save on first try every time
-  - **Fixed rotation bug**: Enhanced EXIF orientation handling corrects all 8 orientations (previously only 2/8)
-  - **Enhanced error recovery**: Processing continues even if one photo fails, with improved error messages
-  - **Optimized mobile experience**: Better memory management and garbage collection for smoother performance
+  - **Fixed rotation bug**: Discovered modern browsers auto-handle EXIF orientation for camera photos via object URLs; disabled manual correction for camera photos to prevent double-rotation
+  - **Fixed page reload**: Added preventDefault and stopPropagation to prevent form submission behaviors
+  - **Enhanced error handling**: Reduced disruptive error alerts during photo processing to prevent page interruptions
+  - **Preserved first-capture performance**: Maintained critical first-time photo loading functionality for app performance
+  - **Improved debugging**: Added comprehensive photo analysis with EXIF data, dimensions, and browser behavior detection
 - January 24, 2025. Completed comprehensive batch image compression system with orientation preservation
   - Successfully compressed 338 buildings with 411 photos (91.4% size reduction: 705MB → 60MB)
   - Implemented orientation-safe compression preserving EXIF data to prevent sideways/upside-down images

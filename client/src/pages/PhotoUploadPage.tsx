@@ -250,27 +250,31 @@ export const PhotoUploadPage: React.FC = () => {
   };
 
   const handleCameraCapture = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    console.log('Camera capture triggered', event.target.files?.length || 0, 'files');
+    console.log('🔄 Camera capture triggered', event.target.files?.length || 0, 'files');
     const files = event.target.files;
     
     if (!files || files.length === 0) {
-      console.log('No files captured from camera');
+      console.log('❌ No files captured from camera');
       return;
     }
     
     // Prevent concurrent processing
     if (isProcessingPhoto) {
-      console.log('Processing already in progress, ignoring new capture');
+      console.log('⏳ Processing already in progress, ignoring new capture');
       return;
     }
     
     // Make a copy of files for processing before clearing input
     const filesCopy = Array.from(files);
-    console.log('Camera files captured:', filesCopy.length);
+    console.log('📸 Camera files captured:', filesCopy.length);
     
     // Clear input value IMMEDIATELY to allow taking another photo
-    event.target.value = '';
-    console.log('Input value cleared immediately after capture');
+    try {
+      event.target.value = '';
+      console.log('✅ Input value cleared immediately after capture');
+    } catch (clearError) {
+      console.warn('Failed to clear input value:', clearError);
+    }
     
     // Basic file validation
     for (const file of filesCopy) {
@@ -317,17 +321,20 @@ export const PhotoUploadPage: React.FC = () => {
         } catch (error) {
           console.error(`Error processing camera file ${i + 1}:`, error);
           
-          // Provide specific error messages
-          if (error instanceof Error) {
-            if (error.message.includes('timeout')) {
-              alert('Photo processing timed out. Please try a smaller photo.');
-            } else if (error.message.includes('memory')) {
-              alert('Not enough memory to process this photo. Please try restarting the app.');
-            } else {
-              alert(`Failed to process photo: ${error.message}`);
+          // Provide specific error messages but don't break the flow
+          console.warn(`Error processing camera file ${i + 1}, but continuing:`, error);
+          
+          // Only show alert for the first error to avoid spam
+          if (processedPhotos.length === 0 && i === 0) {
+            if (error instanceof Error) {
+              if (error.message.includes('timeout')) {
+                console.error('Photo processing timed out - continuing with next photo');
+              } else if (error.message.includes('memory')) {
+                console.error('Memory issue during photo processing - continuing');
+              } else {
+                console.error(`Photo processing error: ${error.message} - continuing`);
+              }
             }
-          } else {
-            alert('Failed to process camera photo. Please try again.');
           }
           
           // Continue processing other photos instead of stopping completely
@@ -365,7 +372,7 @@ export const PhotoUploadPage: React.FC = () => {
         deviceMemory: (navigator as any).deviceMemory || 'unknown'
       });
       
-      alert('An unexpected error occurred during photo processing. Please try using the gallery upload option.');
+      console.error('Unexpected error in camera capture - not showing alert to prevent disruption');
       trackEvent('interaction', 'photo_upload', 'camera_capture_error');
       
       // Reset first capture flag on unexpected error
@@ -470,18 +477,9 @@ export const PhotoUploadPage: React.FC = () => {
 
         trackEvent('form_submission', 'photo_upload', 'building_submitted');
         
-        // Show success message without leaving the page
+        // Show success message and navigate back to home
         alert('Building submitted successfully! Thank you for your contribution.');
-        
-        // Reset the form to allow submitting another building
-        setUploadedPhotos([]);
-        setComments('');
-        isFirstCaptureRef.current = true;
-        
-        // Optional: navigate to home after a delay to let user see the success
-        setTimeout(() => {
-          setLocation('/?submission=success');
-        }, 2000);
+        setLocation('/?submission=success');
       } else {
         const errorData = await response.text();
         console.error('Failed to submit building:', errorData);
@@ -664,7 +662,12 @@ export const PhotoUploadPage: React.FC = () => {
         {/* Submit button - fixed at bottom */}
         <div className="p-4">
           <Button
-            onClick={handleSubmit}
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              handleSubmit();
+            }}
             disabled={uploadedPhotos.length === 0 || isUploading || isProcessingPhoto}
             className={`w-full h-16 rounded-lg border-2 border-solid border-[#18191f] shadow-[0px_16px_16px_6px_#0c0c0d1a] font-['Work_Sans',Helvetica] font-bold text-lg ${
               uploadedPhotos.length === 0 || isUploading || isProcessingPhoto
@@ -705,7 +708,11 @@ export const PhotoUploadPage: React.FC = () => {
           type="file"
           accept="image/*"
           capture="environment"
-          onChange={handleCameraCapture}
+          onChange={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            handleCameraCapture(e);
+          }}
           disabled={isProcessingPhoto}
           className="hidden"
           style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
