@@ -107,10 +107,54 @@ export const PhotoUploadPage: React.FC = () => {
       // deviceMemory not supported, continue normally
     }
 
-    // Use extra conservative settings for first capture to prevent memory issues
+    // CRITICAL: Ultra-lightweight processing for first capture to prevent memory crash
     if (isFirstCapture) {
-      console.log('Using memory-safe compression settings for first capture');
-      useConservativeSettings = true;
+      console.log('🚨 FIRST CAPTURE - Using minimal processing to prevent memory crash');
+      
+      // Skip complex processing entirely for first photo - just basic resize
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        
+        return new Promise((resolve, reject) => {
+          img.onload = () => {
+            try {
+              // Ultra-minimal canvas size for first capture
+              const maxSize = 400; // Even smaller to save memory
+              const ratio = Math.min(maxSize / img.width, maxSize / img.height);
+              const newWidth = Math.max(1, Math.floor(img.width * ratio));
+              const newHeight = Math.max(1, Math.floor(img.height * ratio));
+              
+              canvas.width = newWidth;
+              canvas.height = newHeight;
+              
+              console.log(`First capture resizing: ${img.width}x${img.height} → ${newWidth}x${newHeight}`);
+              
+              ctx?.drawImage(img, 0, 0, newWidth, newHeight);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.5); // Lower quality
+              
+              // Immediate cleanup
+              canvas.width = 1;
+              canvas.height = 1;
+              URL.revokeObjectURL(img.src);
+              
+              console.log('✅ First capture completed with ultra-minimal processing');
+              resolve(dataUrl);
+            } catch (err) {
+              console.error('First capture canvas error:', err);
+              const message = err instanceof Error ? err.message : 'Unknown error';
+              reject(new Error(`First capture failed: ${message}`));
+            }
+          };
+          
+          img.onerror = () => reject(new Error('Failed to load image'));
+          img.src = URL.createObjectURL(file);
+        });
+      } catch (error) {
+        console.error('First capture failed:', error);
+        throw new Error('First photo capture failed. Please try again.');
+      }
     }
 
     setCurrentProcessingFile(file.name);
@@ -130,11 +174,19 @@ export const PhotoUploadPage: React.FC = () => {
           maxHeight: 576,
           format: 'jpeg' as const
         };
-      } else if (useConservativeSettings || isFirstCapture) {
+      } else if (useConservativeSettings) {
         compressionOptions = {
-          quality: 0.7, // Lower quality for first capture
-          maxWidth: 1280, // Smaller max dimensions
+          quality: 0.7,
+          maxWidth: 1280,
           maxHeight: 720,
+          format: 'jpeg' as const
+        };
+      } else {
+        // Default settings for regular photos
+        compressionOptions = {
+          quality: 0.8,
+          maxWidth: 1920,
+          maxHeight: 1080,
           format: 'jpeg' as const
         };
       }
@@ -288,11 +340,17 @@ export const PhotoUploadPage: React.FC = () => {
       }
     }
     
-    // Check if this is the first capture
+    // Check if this is the first capture - CRITICAL for memory management
     const isFirstCapture = isFirstCaptureRef.current;
     if (isFirstCapture) {
-      console.log('First camera capture detected');
+      console.log('🚨 FIRST CAMERA CAPTURE - Applying special memory-safe processing');
       isFirstCaptureRef.current = false;
+      
+      // Force garbage collection before first capture
+      forceGarbageCollection();
+      
+      // Add small delay to ensure memory is cleared
+      await new Promise(resolve => setTimeout(resolve, 100));
     }
     
     setIsProcessingPhoto(true);
