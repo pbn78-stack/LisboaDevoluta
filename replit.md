@@ -117,12 +117,13 @@ This is a full-stack web application for mapping and reporting vacant buildings 
 - Google Maps API key integration (client-side)
 
 ## Changelog
-- January 26, 2025. Fixed critical photo upload issues for seamless mobile experience
-  - **Fixed rotation bug**: Discovered modern browsers auto-handle EXIF orientation for camera photos via object URLs; disabled manual correction for camera photos to prevent double-rotation
-  - **Fixed page reload**: Added preventDefault and stopPropagation to prevent form submission behaviors
-  - **Enhanced error handling**: Reduced disruptive error alerts during photo processing to prevent page interruptions
-  - **Preserved first-capture performance**: Maintained critical first-time photo loading functionality for app performance
-  - **Improved debugging**: Added comprehensive photo analysis with EXIF data, dimensions, and browser behavior detection
+- January 30, 2025. Fixed critical first photo capture crashes and improved user experience
+  - **Fixed first capture crashes**: Implemented emergency ultra-lightweight processing for first photo to prevent memory crashes
+  - **Removed intrusive alerts**: Eliminated browser alert popups, now using proper SuccessModal component
+  - **Enhanced memory management**: Added aggressive garbage collection and 3-second timeout for first capture
+  - **Bypassed heavy operations**: First photo skips EXIF processing and uses minimal 300px compression
+  - **Fixed rotation bug**: Modern browsers auto-handle EXIF orientation for camera photos via object URLs
+  - **Preserved user flow**: Seamless navigation without page reloads or disruptive error messages
 - January 24, 2025. Completed comprehensive batch image compression system with orientation preservation
   - Successfully compressed 338 buildings with 411 photos (91.4% size reduction: 705MB → 60MB)
   - Implemented orientation-safe compression preserving EXIF data to prevent sideways/upside-down images

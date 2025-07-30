@@ -558,7 +558,6 @@ export const PhotoUploadPage: React.FC = () => {
         trackEvent('form_submission', 'photo_upload', 'building_submitted');
         
         // Show success message and navigate back to home
-        alert('Building submitted successfully! Thank you for your contribution.');
         setLocation('/?submission=success');
       } else {
         const errorData = await response.text();
