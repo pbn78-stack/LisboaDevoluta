@@ -121,7 +121,7 @@ This is a full-stack web application for mapping and reporting vacant buildings 
   - **Fixed first capture crashes**: Implemented emergency ultra-lightweight processing for first photo to prevent memory crashes
   - **Removed intrusive alerts**: Eliminated browser alert popups, now using proper SuccessModal component
   - **Enhanced memory management**: Added aggressive garbage collection and 3-second timeout for first capture
-  - **Bypassed heavy operations**: First photo skips EXIF processing and uses minimal 300px compression
+  - **Improved photo quality**: Increased compression quality from 40% to 75% and max size from 300px to 800px for better viewing
   - **Fixed rotation bug**: Modern browsers auto-handle EXIF orientation for camera photos via object URLs
   - **Preserved user flow**: Seamless navigation without page reloads or disruptive error messages
 - January 24, 2025. Completed comprehensive batch image compression system with orientation preservation

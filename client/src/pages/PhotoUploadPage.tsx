@@ -68,20 +68,20 @@ export const PhotoUploadPage: React.FC = () => {
         try {
           clearTimeout(timeout);
           
-          // Extremely small size for first capture to prevent memory issues
-          const maxDimension = 300;
+          // Balanced size for first capture - good quality but memory safe
+          const maxDimension = 800; // Increased from 300 for better quality
           const scale = Math.min(maxDimension / img.width, maxDimension / img.height);
-          const newWidth = Math.max(50, Math.floor(img.width * scale));
-          const newHeight = Math.max(50, Math.floor(img.height * scale));
+          const newWidth = Math.max(200, Math.floor(img.width * scale));
+          const newHeight = Math.max(200, Math.floor(img.height * scale));
           
           canvas.width = newWidth;
           canvas.height = newHeight;
           
-          console.log(`Emergency resize: ${img.width}x${img.height} → ${newWidth}x${newHeight}`);
+          console.log(`First capture resize: ${img.width}x${img.height} → ${newWidth}x${newHeight}`);
           
-          // Draw with minimal quality
+          // Draw with good quality
           ctx.drawImage(img, 0, 0, newWidth, newHeight);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.4); // Very low quality
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.75); // Higher quality
           
           // Immediate cleanup
           canvas.width = canvas.height = 1;
@@ -183,24 +183,24 @@ export const PhotoUploadPage: React.FC = () => {
       
       if (useUltraConservativeSettings) {
         compressionOptions = {
-          quality: 0.6, // Lower quality for huge files
-          maxWidth: 1024, // Much smaller dimensions
-          maxHeight: 576,
+          quality: 0.75, // Improved quality for huge files
+          maxWidth: 1200, // Larger dimensions for better viewing
+          maxHeight: 800,
           format: 'jpeg' as const
         };
       } else if (useConservativeSettings) {
         compressionOptions = {
-          quality: 0.7,
-          maxWidth: 1280,
-          maxHeight: 720,
+          quality: 0.8, // Higher quality
+          maxWidth: 1600, // Larger dimensions
+          maxHeight: 1200,
           format: 'jpeg' as const
         };
       } else {
         // Default settings for regular photos
         compressionOptions = {
-          quality: 0.8,
+          quality: 0.85, // Higher quality
           maxWidth: 1920,
-          maxHeight: 1080,
+          maxHeight: 1440, // Increased height
           format: 'jpeg' as const
         };
       }
@@ -245,9 +245,9 @@ export const PhotoUploadPage: React.FC = () => {
         
         try {
           const retryOptions = {
-            quality: 0.5, // Very low quality for retry
-            maxWidth: 800, // Very small dimensions
-            maxHeight: 450,
+            quality: 0.7, // Better quality for retry
+            maxWidth: 1000, // Larger dimensions for retry
+            maxHeight: 750,
             format: 'jpeg' as const
           };
           
