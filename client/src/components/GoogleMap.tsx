@@ -146,7 +146,7 @@ export const GoogleMap: React.FC<GoogleMapProps> = ({
         const callbackName = `initGoogleMapsCallback_${Date.now()}`;
         
         const script = document.createElement('script');
-        script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDDzYQKdbTFMF7LfSwuNGaUNRslVG_cC2w&callback=${callbackName}`;
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${import.meta.env.VITE_GOOGLE_MAPS_API_KEY}&callback=${callbackName}`;
         script.async = true;
         script.defer = true;
 
