@@ -738,6 +738,30 @@ export const PhotoUploadPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Processing indicator - shown above submit button when compressing */}
+        {isProcessingPhoto && (
+          <div className="px-4 pb-2">
+            <div className="bg-blue-100 border border-blue-300 rounded-lg p-3">
+              <div className="text-sm text-blue-800 font-medium">
+                {compressionProgress > 0 
+                  ? `Compressing photos... ${Math.round(compressionProgress)}%`
+                  : currentProcessingFile 
+                    ? `Processing ${currentProcessingFile}...`
+                    : 'Processing photos...'
+                }
+              </div>
+              {compressionProgress > 0 && (
+                <div className="mt-2 bg-blue-200 rounded-full h-2">
+                  <div 
+                    className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
+                    style={{ width: `${compressionProgress}%` }}
+                  ></div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Submit button - fixed at bottom */}
         <div className="p-4">
           <Button
@@ -754,18 +778,11 @@ export const PhotoUploadPage: React.FC = () => {
                 : 'bg-[#ffbc12] hover:bg-[#e6a610] text-black'
             }`}
           >
-{isProcessingPhoto 
-              ? (compressionProgress > 0 
-                ? `Compressing photos... ${Math.round(compressionProgress)}%`
-                : currentProcessingFile 
-                  ? `Processing ${currentProcessingFile}...`
-                  : 'Processing photos...'
-              )
-              : isUploading 
-                ? t('photo.uploading') 
-                : uploadedPhotos.length === 0 
-                  ? t('photo.upload.required') 
-                  : t('photo.submit')
+            {isUploading 
+              ? t('photo.uploading') 
+              : uploadedPhotos.length === 0 
+                ? t('photo.upload.required') 
+                : t('photo.submit')
             }
           </Button>
         </div>
